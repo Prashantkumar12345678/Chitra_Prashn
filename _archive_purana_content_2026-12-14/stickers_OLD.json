@@ -1,0 +1,200 @@
+[
+  {
+    "screen": "T1",
+    "text": "देखकर",
+    "sticker": "t1-dekhkar-sticker.png",
+    "gif": "t1-dekhkar-in-hand.gif"
+  },
+  {
+    "screen": "T1",
+    "text": "सोचकर",
+    "sticker": "t1-sochkar-sticker.png",
+    "gif": "t1-sochkar-in-hand.gif"
+  },
+  {
+    "screen": "T2",
+    "text": "छाता",
+    "sequence": 1,
+    "sticker": "t2-chhata-sticker.png",
+    "gif": "t2-chhata-in-hand.gif"
+  },
+  {
+    "screen": "T2",
+    "text": "बारिश हो रही है।",
+    "sequence": 2,
+    "sticker": "t2-baarish-sticker.png",
+    "gif": "t2-baarish-in-hand.gif"
+  },
+  {
+    "screen": "T3",
+    "text": "करेला",
+    "sequence": 1,
+    "sticker": "t3-karela-sticker.png",
+    "gif": "t3-karela-in-hand.gif"
+  },
+  {
+    "screen": "T3",
+    "text": "अच्छा नहीं लग रहा।",
+    "sequence": 2,
+    "sticker": "t3-napasand-sticker.png",
+    "gif": "t3-napasand-in-hand.gif"
+  },
+  {
+    "screen": "G1",
+    "text": "केक",
+    "sticker": "g1-cake-sticker.png",
+    "gif": "g1-cake-in-hand.gif"
+  },
+  {
+    "screen": "G2",
+    "text": "किसी का जन्मदिन",
+    "sticker": "g2-janmdin-sticker.png",
+    "gif": "g2-janmdin-in-hand.gif"
+  },
+  {
+    "screen": "G3",
+    "text": "थर्मामीटर",
+    "sequence": 1,
+    "sticker": "g3-thermometer-sticker.png",
+    "gif": "g3-thermometer-in-hand.gif"
+  },
+  {
+    "screen": "G3",
+    "text": "गीला कपड़ा",
+    "sequence": 2,
+    "sticker": "g3-geela-kapda-sticker.png",
+    "gif": "g3-geela-kapda-in-hand.gif"
+  },
+  {
+    "screen": "G3",
+    "text": "दवा",
+    "sequence": 3,
+    "sticker": "g3-dawa-sticker.png",
+    "gif": "g3-dawa-in-hand.gif"
+  },
+  {
+    "screen": "G4",
+    "text": "खुश",
+    "sticker": "g4-khush-sticker.png",
+    "gif": "g4-khush-in-hand.gif"
+  },
+  {
+    "screen": "G5",
+    "text": "आइसक्रीम",
+    "sticker": "g5-icecream-sticker.png",
+    "gif": "g5-icecream-in-hand.gif"
+  },
+  {
+    "screen": "G6",
+    "text": "आम टोकरी में रखेगा",
+    "sticker": "g6-aam-tokri-sticker.png",
+    "gif": "g6-aam-tokri-in-hand.gif"
+  },
+  {
+    "screen": "G7",
+    "text": "कुत्ते ने",
+    "sticker": "g7-kutta-sticker.png",
+    "gif": "g7-kutta-in-hand.gif"
+  },
+  {
+    "screen": "G8",
+    "text": "उगता सूरज",
+    "sequence": 1,
+    "sticker": "g8-ugta-sooraj-sticker.png",
+    "gif": "g8-ugta-sooraj-in-hand.gif"
+  },
+  {
+    "screen": "G8",
+    "text": "बस्ते वाला बच्चा",
+    "sequence": 2,
+    "sticker": "g8-basta-wala-bachcha-sticker.png",
+    "gif": "g8-basta-wala-bachcha-in-hand.gif"
+  },
+  {
+    "screen": "G9",
+    "text": "फसल",
+    "sticker": "g9-fasal-sticker.png",
+    "gif": "g9-fasal-in-hand.gif"
+  },
+  {
+    "screen": "A1",
+    "text": "गुब्बारा",
+    "sticker": "a1-gubbara-sticker.png",
+    "gif": "a1-gubbara-in-hand.gif"
+  },
+  {
+    "screen": "A2",
+    "text": "फूलदान",
+    "sticker": "a2-phooldaan-sticker.png",
+    "gif": "a2-phooldaan-in-hand.gif"
+  },
+  {
+    "screen": "A3",
+    "text": "खाना",
+    "sticker": "a3-khana-sticker.png",
+    "gif": "a3-khana-in-hand.gif"
+  },
+  {
+    "screen": "B1",
+    "text": "उसे चोट लगी है।",
+    "sticker": "b1-chot-sticker.png",
+    "gif": "b1-chot-in-hand.gif"
+  },
+  {
+    "screen": "B2",
+    "text": "उसे नींद आ रही है।",
+    "sticker": "b2-neend-sticker.png",
+    "gif": "b2-neend-in-hand.gif"
+  },
+  {
+    "screen": "B3",
+    "text": "बहुत ठंड हो रही है।",
+    "sticker": "b3-thand-sticker.png",
+    "gif": "b3-thand-in-hand.gif"
+  },
+  {
+    "screen": "B4",
+    "text": "बच्चा गीले फर्श पर फिसल सकता है।",
+    "sticker": "b4-geela-farsh-sticker.png",
+    "gif": "b4-geela-farsh-in-hand.gif"
+  },
+  {
+    "screen": "C1",
+    "text": "सब मिलकर खाना खाएँगे",
+    "sticker": "c1-saath-khana-sticker.png",
+    "gif": "c1-saath-khana-in-hand.gif"
+  },
+  {
+    "screen": "C2",
+    "text": "वह सो जाएगा",
+    "sticker": "c2-so-jayega-sticker.png",
+    "gif": "c2-so-jayega-in-hand.gif"
+  },
+  {
+    "screen": "C3",
+    "text": "हाथ सेंकेंगे",
+    "sticker": "c3-haath-sekenge-sticker.png",
+    "gif": "c3-haath-sekenge-in-hand.gif"
+  },
+  {
+    "screen": "D1",
+    "text": "झुका हुआ पेड़",
+    "sequence": 1,
+    "sticker": "d1-jhuka-ped-sticker.png",
+    "gif": "d1-jhuka-ped-in-hand.gif"
+  },
+  {
+    "screen": "D1",
+    "text": "उड़ती पतंग",
+    "sequence": 2,
+    "sticker": "d1-udti-patang-sticker.png",
+    "gif": "d1-udti-patang-in-hand.gif"
+  },
+  {
+    "screen": "D2",
+    "text": "गीले पंजों वाली बिल्ली",
+    "sequence": 1,
+    "sticker": "d2-geele-panje-wali-billi-sticker.png",
+    "gif": "d2-geele-panje-wali-billi-in-hand.gif"
+  }
+]

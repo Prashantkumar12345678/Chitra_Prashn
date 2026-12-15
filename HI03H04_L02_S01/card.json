@@ -1,0 +1,991 @@
+{
+ "version": "0.2",
+ "skill_code": "HI03H04_L02_S01",
+ "lo_code": "HI03H04_L02",
+ "grade": "03",
+ "attribute": "H04",
+ "skill_type": "CORE",
+ "part_label": "",
+ "medium": "hi",
+ "title": {
+  "hi": "चित्र देखकर प्रश्नों के उत्तर",
+  "en": "Reading pictures: simple and inference questions"
+ },
+ "landing_title_hi": "चित्र प्रश्न",
+ "subtitle_hi": "",
+ "theme": "toybox",
+ "skill_description_hi": "चित्र को देखकर/समझकर उससे जुड़े सरल व अनुमान-आधारित प्रश्नों के उत्तर देना।",
+ "landing_audio": "vo_landing",
+ "landing_hero": {
+  "kind": "concept_strip",
+  "balloon_colors": [],
+  "start_during_greeting": false,
+  "cells": [
+   {
+    "type": "image",
+    "label": "क्या?",
+    "src": "assets/Images/ld_kya.webp",
+    "audio": "vo_ld_kya"
+   },
+   {
+    "type": "image",
+    "label": "कौन?",
+    "src": "assets/Images/ld_kaun.webp",
+    "audio": "vo_ld_kaun"
+   },
+   {
+    "type": "image",
+    "label": "कहाँ?",
+    "src": "assets/Images/ld_kahan.webp",
+    "audio": "vo_ld_kahan"
+   },
+   {
+    "type": "image",
+    "label": "क्यों?",
+    "src": "assets/Images/ld_kyon.webp",
+    "audio": "vo_ld_kyon"
+   }
+  ]
+ },
+ "phase_transition_audio": {
+  "tutorial": "vo_pt_tutorial",
+  "guided": "vo_pt_guided"
+ },
+ "phase_transition_title": {
+  "tutorial": "चलिए, शुरू करें!",
+  "guided": "साथ में करें!"
+ },
+ "phase_distribution": {
+  "tutorial": 3,
+  "guided": 9
+ },
+ "ui_sfx": {
+  "play": "sfx_play_button",
+  "next": "sfx_next_button"
+ },
+ "gate": {
+  "title_cue_ms": {
+   "tutorial": 0,
+   "guided": 0
+  }
+ },
+ "scaffold_rules": {
+  "nudge_timeout_ms": {
+   "tutorial": 13000,
+   "guided": 13000,
+   "practice": 13000
+  },
+  "idle_vo_replay_ms": 13000,
+  "idle_hint_ms": 9000,
+  "max_attempts": 3,
+  "hint_levels": 3,
+  "hand_on_attempt": 3,
+  "hand_on_hint3": true,
+  "lock_after_hint3": true,
+  "reveal_on_attempt": null,
+  "silent_on_late_correct": true
+ },
+ "signals_expected": [
+  "slide_entered",
+  "slide_completed",
+  "pic_qa_item",
+  "pic_qa_complete",
+  "sentence_complete",
+  "mini_game_complete",
+  "answer_wrong",
+  "hint_shown",
+  "idle_cue",
+  "phase_transition",
+  "mastery_score",
+  "lesson_completed"
+ ],
+ "_emoji_fallback": {
+  "obj_aankh": "👁️",
+  "obj_soch": "🤔",
+  "scn_kapde": "🌧️",
+  "scn_gamla": "🪴",
+  "scn_patang_ped": "🪁",
+  "scn_icecream": "🍦",
+  "obj_kitab": "📘",
+  "obj_icecream": "🍦",
+  "obj_topi": "🧢"
+ },
+ "assets": {
+  "audio": {
+   "vo_cel_prompt": "assets/Audio/vo_cel_prompt.ogg",
+   "vo_g1_correct": "assets/Audio/vo_g1_correct.ogg",
+   "vo_g1_hint1": "assets/Audio/vo_g1_hint1.ogg",
+   "vo_g1_hint2": "assets/Audio/vo_g1_hint2.ogg",
+   "vo_g1_hint3": "assets/Audio/vo_g1_hint3.ogg",
+   "vo_g1_prompt": "assets/Audio/vo_g1_prompt.ogg",
+   "vo_g2_correct": "assets/Audio/vo_g2_correct.ogg",
+   "vo_g2_hint1": "assets/Audio/vo_g2_hint1.ogg",
+   "vo_g2_hint2": "assets/Audio/vo_g2_hint2.ogg",
+   "vo_g2_hint3": "assets/Audio/vo_g2_hint3.ogg",
+   "vo_g2_prompt": "assets/Audio/vo_g2_prompt.ogg",
+   "vo_g3_correct": "assets/Audio/vo_g3_correct.ogg",
+   "vo_g3_hint1": "assets/Audio/vo_g3_hint1.ogg",
+   "vo_g3_hint2": "assets/Audio/vo_g3_hint2.ogg",
+   "vo_g3_hint3": "assets/Audio/vo_g3_hint3.ogg",
+   "vo_g3_prompt": "assets/Audio/vo_g3_prompt.ogg",
+   "vo_g4_correct": "assets/Audio/vo_g4_correct.ogg",
+   "vo_g4_hint1": "assets/Audio/vo_g4_hint1.ogg",
+   "vo_g4_hint2": "assets/Audio/vo_g4_hint2.ogg",
+   "vo_g4_hint3": "assets/Audio/vo_g4_hint3.ogg",
+   "vo_g4_prompt": "assets/Audio/vo_g4_prompt.ogg",
+   "vo_g5_correct": "assets/Audio/vo_g5_correct.ogg",
+   "vo_g5_hint1": "assets/Audio/vo_g5_hint1.ogg",
+   "vo_g5_hint2": "assets/Audio/vo_g5_hint2.ogg",
+   "vo_g5_hint3": "assets/Audio/vo_g5_hint3.ogg",
+   "vo_g5_prompt": "assets/Audio/vo_g5_prompt.ogg",
+   "vo_g6_correct": "assets/Audio/vo_g6_correct.ogg",
+   "vo_g6_hint1": "assets/Audio/vo_g6_hint1.ogg",
+   "vo_g6_hint2": "assets/Audio/vo_g6_hint2.ogg",
+   "vo_g6_hint3": "assets/Audio/vo_g6_hint3.ogg",
+   "vo_g6_prompt": "assets/Audio/vo_g6_prompt.ogg",
+   "vo_g7_correct": "assets/Audio/vo_g7_correct.ogg",
+   "vo_g7_hint1": "assets/Audio/vo_g7_hint1.ogg",
+   "vo_g7_hint2": "assets/Audio/vo_g7_hint2.ogg",
+   "vo_g7_hint3": "assets/Audio/vo_g7_hint3.ogg",
+   "vo_g7_prompt": "assets/Audio/vo_g7_prompt.ogg",
+   "vo_landing": "assets/Audio/vo_landing.ogg",
+   "vo_ld_kahan": "assets/Audio/vo_ld_kahan.ogg",
+   "vo_ld_kaun": "assets/Audio/vo_ld_kaun.ogg",
+   "vo_ld_kya": "assets/Audio/vo_ld_kya.ogg",
+   "vo_ld_kyon": "assets/Audio/vo_ld_kyon.ogg",
+   "vo_name_icecream": "assets/Audio/vo_name_icecream.ogg",
+   "vo_name_kitab": "assets/Audio/vo_name_kitab.ogg",
+   "vo_name_topi": "assets/Audio/vo_name_topi.ogg",
+   "vo_nav_nudge": "assets/Audio/vo_nav_nudge.ogg",
+   "vo_pt_guided": "assets/Audio/vo_pt_guided.ogg",
+   "vo_pt_tutorial": "assets/Audio/vo_pt_tutorial.ogg",
+   "vo_sent_g5_icecream": "assets/Audio/vo_sent_g5_icecream.ogg",
+   "vo_sent_g5_kitab": "assets/Audio/vo_sent_g5_kitab.ogg",
+   "vo_sent_g5_topi": "assets/Audio/vo_sent_g5_topi.ogg",
+   "vo_t1_c1": "assets/Audio/vo_t1_c1.ogg",
+   "vo_t1_c2": "assets/Audio/vo_t1_c2.ogg",
+   "vo_t1_prompt": "assets/Audio/vo_t1_prompt.ogg",
+   "vo_t1_rule": "assets/Audio/vo_t1_rule.ogg",
+   "vo_t2_a1": "assets/Audio/vo_t2_a1.ogg",
+   "vo_t2_a2": "assets/Audio/vo_t2_a2.ogg",
+   "vo_t2_o1": "assets/Audio/vo_t2_o1.ogg",
+   "vo_t2_prompt": "assets/Audio/vo_t2_prompt.ogg",
+   "vo_t2_q1": "assets/Audio/vo_t2_q1.ogg",
+   "vo_t2_q2": "assets/Audio/vo_t2_q2.ogg",
+   "vo_t2_summary": "assets/Audio/vo_t2_summary.ogg",
+   "vo_t3_a1": "assets/Audio/vo_t3_a1.ogg",
+   "vo_t3_o2": "assets/Audio/vo_t3_o2.ogg",
+   "vo_t3_prompt": "assets/Audio/vo_t3_prompt.ogg",
+   "vo_t3_q1": "assets/Audio/vo_t3_q1.ogg",
+   "vo_t3_summary": "assets/Audio/vo_t3_summary.ogg",
+   "vo_try_again": "assets/Audio/vo_try_again.ogg",
+   "sfx_celebrate": "assets/Audio/sfx_celebrate.ogg",
+   "sfx_correct": "assets/Audio/sfx_correct.ogg",
+   "sfx_wrong": "assets/Audio/sfx_wrong.ogg",
+   "sfx_tap": "assets/Audio/sfx_tap.ogg",
+   "sfx_pop": "assets/Audio/sfx_pop.ogg",
+   "sfx_fb_correct": "assets/Audio/sfx_fb_correct.ogg",
+   "sfx_fb_incorrect": "assets/Audio/sfx_fb_incorrect.ogg",
+   "sfx_play_button": "assets/Audio/sfx_play_button.ogg",
+   "sfx_next_button": "assets/Audio/sfx_next_button.ogg",
+   "sfx_train_move": "assets/Audio/sfx_train_move.ogg",
+   "sfx_whistle": "assets/Audio/sfx_whistle.ogg",
+   "sfx_balloon_up": "assets/Audio/sfx_balloon_up.ogg",
+   "sfx_whoosh": "assets/Audio/sfx_whoosh.ogg",
+   "bgm_lesson": "assets/Audio/bgm_lesson.ogg",
+   "sfx_k_pop": "assets/Audio/sfx_k_pop.ogg",
+   "sfx_k_correct": "assets/Audio/sfx_k_correct.ogg",
+   "sfx_k_wrong": "assets/Audio/sfx_k_wrong.ogg",
+   "sfx_k_tap": "assets/Audio/sfx_k_tap.ogg",
+   "sfx_k_sparkle": "assets/Audio/sfx_k_sparkle.ogg",
+   "sfx_k_land": "assets/Audio/sfx_k_land.ogg",
+   "sfx_k_flap": "assets/Audio/sfx_k_flap.ogg"
+  },
+  "audio_text": {
+   "vo_t2_prompt": "आइए, इस चित्र को देखते हैं।",
+   "vo_t2_q1": "माँ तार से क्या उतार रही हैं?",
+   "vo_t2_o1": "फूल, कपड़े, पतंग या खिलौने?",
+   "vo_t2_a1": "कपड़े। यह चित्र में सीधे दिख रहा है।",
+   "vo_t2_q2": "बाहर कैसा मौसम है?",
+   "vo_t2_a2": "बारिश का मौसम। काले बादल और हवा चलना इसका सुराग है।",
+   "vo_t2_summary": "पहले प्रश्न का उत्तर चित्र में दिखता है। दूसरे प्रश्न का उत्तर हमने सुराग देखकर सोचा।",
+   "vo_t3_prompt": "आइए, एक और प्रश्न देखें।",
+   "vo_t3_q1": "माँ जल्दी-जल्दी कपड़े क्यों उतार रही हैं?",
+   "vo_t3_a1": "कपड़ों को बारिश में भीगने से बचाने के लिए।",
+   "vo_t3_summary": "चित्र के सुराग देखिए और सोचिए, ऐसे मौसम में क्या करते हैं? इस तरह हम चित्र देखकर प्रश्नों के उत्तर देते हैं।",
+   "vo_t1_prompt": "चित्र देखकर हमने जाना कि प्रश्नों के उत्तर कैसे देते हैं।",
+   "vo_t1_c1": "कुछ प्रश्नों के उत्तर चित्र में सीधे दिखते हैं। जैसे, क्या है, कौन है, कहाँ है।",
+   "vo_t1_c2": "कुछ प्रश्नों के उत्तर चित्र में सीधे नहीं दिखते। चित्र के सुराग देखकर हम अनुमान लगाते हैं।",
+   "vo_t1_rule": "उत्तर हमेशा चित्र को देखकर दीजिए, अपने मन से नहीं।",
+   "vo_g1_prompt": "चित्र देखिए। आँगन में कौन-सी वस्तु टूटी हुई है?",
+   "vo_g1_correct": "शाबाश! आँगन में गमला टूटा हुआ पड़ा है।",
+   "vo_g1_hint1": "चित्र ध्यान से देखिए।",
+   "vo_g1_hint2": "कुर्सी, गमला, खिड़की।",
+   "vo_g1_hint3": "आँगन में गमला टूटा हुआ पड़ा है। यह सही उत्तर है, इस पर टैप कीजिए।",
+   "vo_g2_prompt": "चित्र देखिए। टूटे हुए गमले के पास क्या पड़ा है?",
+   "vo_g2_correct": "शाबाश! गमले के पास फुटबॉल पड़ी है।",
+   "vo_g2_hint1": "चित्र ध्यान से देखिए।",
+   "vo_g2_hint2": "फुटबॉल, किताब, रस्सी।",
+   "vo_g2_hint3": "गमले के पास फुटबॉल पड़ी है। यह सही उत्तर है, इस पर टैप कीजिए।",
+   "vo_g3_prompt": "चित्र देखिए। दूसरा बच्चा झाड़ू लेकर क्यों आ रहा है?",
+   "vo_g3_correct": "शाबाश! बिखरी मिट्टी और गमले के टुकड़े साफ़ करने के लिए।",
+   "vo_g3_hint1": "सोचिए, झाड़ू का इस्तेमाल किसलिए किया जाता है?",
+   "vo_g3_hint2": "फुटबॉल खेलने के लिए। बिखरी मिट्टी और गमले के टुकड़े साफ़ करने के लिए। पौधों को पानी देने के लिए।",
+   "vo_g3_hint3": "बिखरी मिट्टी और गमले के टुकड़े साफ़ करने के लिए। यह सही उत्तर है, इस पर टैप कीजिए।",
+   "vo_g4_prompt": "चित्र देखिए। पतंग कहाँ फँसी हुई है?",
+   "vo_g4_correct": "शाबाश! पतंग पेड़ की डाल पर फँसी हुई है।",
+   "vo_g4_hint1": "चित्र ध्यान से देखिए।",
+   "vo_g4_hint2": "छत पर, पेड़ की डाल पर, झाड़ी में।",
+   "vo_g4_hint3": "पतंग पेड़ की डाल पर फँसी हुई है। यह सही उत्तर है, इस पर टैप कीजिए।",
+   "vo_g5_prompt": "चित्र देखिए। बच्चे ने हाथ में क्या पकड़ा हुआ है?",
+   "vo_g5_correct": "शाबाश! बच्चे ने हाथ में चरखी पकड़ी हुई है।",
+   "vo_g5_hint1": "चित्र ध्यान से देखिए।",
+   "vo_g5_hint2": "बल्ला, डंडा, चरखी।",
+   "vo_g5_hint3": "बच्चे ने हाथ में चरखी पकड़ी हुई है। यह सही उत्तर है, इस पर टैप कीजिए।",
+   "vo_g6_prompt": "चित्र में बच्चा कैसा दिख रहा है?",
+   "vo_g6_correct": "शाबाश! चित्र में बच्चा उदास दिख रहा है।",
+   "vo_g6_hint1": "चित्र ध्यान से देखिए।",
+   "vo_g6_hint2": "खुश, उदास, रोता हुआ।",
+   "vo_g6_hint3": "चित्र में बच्चा उदास दिख रहा है। यह सही उत्तर है, इस पर टैप कीजिए।",
+   "vo_g7_prompt": "चित्र देखकर सही शब्द चुनकर वाक्य पूरा कीजिए। शब्द को खाली जगह में डालिए।",
+   "vo_g7_hint1": "फिर से देखिए। चित्र देखकर सही शब्द चुनकर वाक्य पूरा कीजिए।",
+   "vo_g7_hint3": "चित्र में बच्ची की आइसक्रीम ज़मीन पर गिरी है। आइसक्रीम शब्द को खाली जगह में डालिए।",
+   "vo_g7_correct": "शाबाश! बच्ची उदास है क्योंकि उसकी आइसक्रीम गिर गई।",
+   "vo_g7_hint2": "बच्ची उदास है क्योंकि उसकी आइसक्रीम गिर गई।",
+   "vo_name_kitab": "किताब",
+   "vo_sent_g5_kitab": "बच्ची उदास है क्योंकि उसकी किताब गिर गई।",
+   "vo_name_icecream": "आइसक्रीम",
+   "vo_sent_g5_icecream": "बच्ची उदास है क्योंकि उसकी आइसक्रीम गिर गई।",
+   "vo_name_topi": "टोपी",
+   "vo_sent_g5_topi": "बच्ची उदास है क्योंकि उसकी टोपी गिर गई।",
+   "vo_try_again": "एक बार फिर सुनिए।",
+   "vo_pt_tutorial": "चलिए, शुरू करें!",
+   "vo_ld_kya": "क्या?",
+   "vo_ld_kaun": "कौन?",
+   "vo_ld_kahan": "कहाँ?",
+   "vo_ld_kyon": "क्यों?",
+   "vo_nav_nudge": "इस बटन पर टैप कीजिए।",
+   "vo_landing": "नमस्ते दोस्त! मैं हूँ स्विफ्टी। आज हम चित्र देखकर प्रश्नों के उत्तर देंगे।",
+   "vo_cel_prompt": "बहुत बढ़िया, दोस्त! आपने कमाल कर दिया!",
+   "vo_t3_o2": "कपड़ों को बारिश में भीगने से बचाने के लिए, कपड़ों को धूप में सुखाने के लिए।",
+   "vo_pt_guided": "चलिए, साथ में करें!"
+  },
+  "image": {
+   "obj_aankh": "assets/Images/obj_aankh.webp",
+   "obj_icecream": "assets/Images/obj_icecream.webp",
+   "obj_kitab": "assets/Images/obj_kitab.webp",
+   "obj_soch": "assets/Images/obj_soch.webp",
+   "obj_topi": "assets/Images/obj_topi.webp",
+   "scn_gamla": "assets/Images/scn_gamla.webp",
+   "scn_icecream": "assets/Images/scn_icecream.webp",
+   "scn_kapde_layers": "assets/Images/scn_kapde_layers.webp",
+   "scn_patang_ped": "assets/Images/scn_patang_ped.webp"
+  },
+  "audio_ext": "ogg",
+  "img_ext": "webp"
+ },
+ "slides": [
+  {
+   "id": "T2",
+   "phase": "tutorial",
+   "eis": "iconic",
+   "type": "PIC_QA",
+   "prompt_hi": "",
+   "audio": {
+    "prompt": "vo_t2_prompt",
+    "summary": "vo_t2_summary"
+   },
+   "data": {
+    "auto": true,
+    "demo": [
+     {
+      "kind": "देखकर",
+      "q": "माँ तार से क्या उतार रही हैं?",
+      "motion": "scn_kapde_layers_taar",
+      "a": "कपड़े",
+      "clue": {
+       "x": 63,
+       "y": 49,
+       "r": 10
+      },
+      "audio_q": "vo_t2_q1",
+      "audio_a": "vo_t2_a1",
+      "options": [
+       "फूल",
+       "कपड़े",
+       "पतंग",
+       "खिलौने"
+      ],
+      "audio_opts": "vo_t2_o1"
+     },
+     {
+      "kind": "सोचकर",
+      "q": "बाहर कैसा मौसम है?",
+      "motion": "scn_kapde_layers_mausam",
+      "a": "बारिश का मौसम",
+      "clue": {
+       "x": 64,
+       "y": 18,
+       "r": 12
+      },
+      "audio_q": "vo_t2_q2",
+      "audio_a": "vo_t2_a2"
+     }
+    ],
+    "img": "scn_kapde_layers",
+    "scene_sound": "scn_kapde",
+    "emoji": "🌧️",
+    "no_heading": true
+   }
+  },
+  {
+   "id": "T3",
+   "phase": "tutorial",
+   "eis": "iconic",
+   "type": "PIC_QA",
+   "prompt_hi": "",
+   "audio": {
+    "prompt": "vo_t3_prompt",
+    "summary": "vo_t3_summary"
+   },
+   "data": {
+    "auto": true,
+    "demo": [
+     {
+      "kind": "सोचकर",
+      "q": "माँ जल्दी-जल्दी कपड़े क्यों उतार रही हैं?",
+      "motion": "scn_kapde_layers_utaarti",
+      "hold_motion": true,
+      "a": "कपड़ों को बारिश में भीगने से बचाने के लिए।",
+      "clue": {
+       "x": 68,
+       "y": 22,
+       "r": 15.5
+      },
+      "audio_q": "vo_t3_q1",
+      "audio_a": "vo_t3_a1",
+      "options": [
+       "कपड़ों को बारिश में भीगने से बचाने के लिए।",
+       "कपड़ों को धूप में सुखाने के लिए।"
+      ],
+      "audio_opts": "vo_t3_o2"
+     }
+    ],
+    "img": "scn_kapde_layers",
+    "scene_sound": "scn_kapde",
+    "emoji": "🌧️",
+    "no_heading": true
+   }
+  },
+  {
+   "id": "T1",
+   "phase": "tutorial",
+   "eis": "iconic",
+   "type": "PIC_MEET",
+   "prompt_hi": "",
+   "audio": {
+    "prompt": "vo_t1_prompt"
+   },
+   "data": {
+    "cards": [
+     {
+      "cat": "देखकर",
+      "word": "क्या? कौन? कहाँ?",
+      "img": "obj_aankh",
+      "emoji": "👁️",
+      "audio": "vo_t1_c1"
+     },
+     {
+      "cat": "सोचकर",
+      "word": "क्यों? आगे क्या होगा?",
+      "img": "obj_soch",
+      "emoji": "🤔",
+      "audio": "vo_t1_c2"
+     }
+    ],
+    "rule": "उत्तर हमेशा चित्र में ढूँढिए, अपने मन से नहीं।",
+    "rule_audio": "vo_t1_rule",
+    "no_heading": true
+   }
+  },
+  {
+   "id": "G1",
+   "phase": "guided",
+   "eis": "symbolic",
+   "type": "PIC_QA",
+   "prompt_hi": "चित्र देखकर प्रश्न का उत्तर दीजिए।",
+   "audio": {
+    "prompt": "vo_g1_prompt",
+    "hint1": "vo_g1_hint1",
+    "hint2": "vo_g1_hint2",
+    "hint3": "vo_g1_hint3",
+    "correct": "vo_g1_correct"
+   },
+   "data": {
+    "mode": "pick",
+    "kind": "देखकर",
+    "q": "आँगन में कौन-सी वस्तु टूटी हुई है?",
+    "options": [
+     {
+      "t": "कुर्सी"
+     },
+     {
+      "t": "गमला"
+     },
+     {
+      "t": "खिड़की"
+     }
+    ],
+    "answer": "गमला",
+    "clue": {
+     "x": 43,
+     "y": 79,
+     "r": 8.8
+    },
+    "hint3_hand": true,
+    "img": "scn_gamla",
+    "emoji": "🪴",
+    "auto_next": true
+   }
+  },
+  {
+   "id": "G2",
+   "phase": "guided",
+   "eis": "symbolic",
+   "type": "PIC_QA",
+   "prompt_hi": "चित्र देखकर प्रश्न का उत्तर दीजिए।",
+   "audio": {
+    "prompt": "vo_g2_prompt",
+    "hint1": "vo_g2_hint1",
+    "hint2": "vo_g2_hint2",
+    "hint3": "vo_g2_hint3",
+    "correct": "vo_g2_correct"
+   },
+   "data": {
+    "mode": "pick",
+    "kind": "देखकर",
+    "q": "टूटे हुए गमले के पास क्या पड़ा है?",
+    "options": [
+     {
+      "t": "फुटबॉल"
+     },
+     {
+      "t": "किताब"
+     },
+     {
+      "t": "रस्सी"
+     }
+    ],
+    "answer": "फुटबॉल",
+    "clue": {
+     "x": 29,
+     "y": 80,
+     "r": 5.9
+    },
+    "hint3_hand": true,
+    "img": "scn_gamla",
+    "emoji": "⚽",
+    "auto_next": true
+   }
+  },
+  {
+   "id": "G3",
+   "phase": "guided",
+   "eis": "symbolic",
+   "type": "PIC_QA",
+   "prompt_hi": "चित्र देखकर प्रश्न का उत्तर दीजिए।",
+   "audio": {
+    "prompt": "vo_g3_prompt",
+    "hint1": "vo_g3_hint1",
+    "hint2": "vo_g3_hint2",
+    "hint3": "vo_g3_hint3",
+    "correct": "vo_g3_correct"
+   },
+   "data": {
+    "mode": "pick",
+    "kind": "सोचकर",
+    "q": "दूसरा बच्चा झाड़ू लेकर क्यों आ रहा है?",
+    "options": [
+     {
+      "t": "फुटबॉल खेलने के लिए।"
+     },
+     {
+      "t": "बिखरी मिट्टी और गमले के टुकड़े साफ़ करने के लिए।"
+     },
+     {
+      "t": "पौधों को पानी देने के लिए।"
+     }
+    ],
+    "answer": "बिखरी मिट्टी और गमले के टुकड़े साफ़ करने के लिए।",
+    "clue": {
+     "x": 72,
+     "y": 63,
+     "r": 12.4
+    },
+    "hint3_hand": true,
+    "img": "scn_gamla",
+    "emoji": "🧹",
+    "auto_next": true
+   }
+  },
+  {
+   "id": "G4",
+   "phase": "guided",
+   "eis": "symbolic",
+   "type": "PIC_QA",
+   "prompt_hi": "चित्र देखकर प्रश्न का उत्तर दीजिए।",
+   "audio": {
+    "prompt": "vo_g4_prompt",
+    "hint1": "vo_g4_hint1",
+    "hint2": "vo_g4_hint2",
+    "hint3": "vo_g4_hint3",
+    "correct": "vo_g4_correct"
+   },
+   "data": {
+    "mode": "pick",
+    "kind": "देखकर",
+    "q": "पतंग कहाँ फँसी हुई है?",
+    "options": [
+     {
+      "t": "छत पर"
+     },
+     {
+      "t": "पेड़ की डाल पर"
+     },
+     {
+      "t": "झाड़ी में"
+     }
+    ],
+    "answer": "पेड़ की डाल पर",
+    "clue": {
+     "x": 82,
+     "y": 14,
+     "r": 7.6
+    },
+    "hint3_hand": true,
+    "img": "scn_patang_ped",
+    "emoji": "🪁",
+    "auto_next": true
+   }
+  },
+  {
+   "id": "G5",
+   "phase": "guided",
+   "eis": "symbolic",
+   "type": "PIC_QA",
+   "prompt_hi": "चित्र देखकर प्रश्न का उत्तर दीजिए।",
+   "audio": {
+    "prompt": "vo_g5_prompt",
+    "hint1": "vo_g5_hint1",
+    "hint2": "vo_g5_hint2",
+    "hint3": "vo_g5_hint3",
+    "correct": "vo_g5_correct"
+   },
+   "data": {
+    "mode": "pick",
+    "kind": "देखकर",
+    "q": "बच्चे ने हाथ में क्या पकड़ा हुआ है?",
+    "options": [
+     {
+      "t": "बल्ला"
+     },
+     {
+      "t": "डंडा"
+     },
+     {
+      "t": "चरखी"
+     }
+    ],
+    "answer": "चरखी",
+    "clue": {
+     "x": 49,
+     "y": 80,
+     "r": 5.7
+    },
+    "hint3_hand": true,
+    "img": "scn_patang_ped",
+    "emoji": "🧵",
+    "auto_next": true
+   }
+  },
+  {
+   "id": "G6",
+   "phase": "guided",
+   "eis": "symbolic",
+   "type": "PIC_QA",
+   "prompt_hi": "चित्र देखकर प्रश्न का उत्तर दीजिए।",
+   "audio": {
+    "prompt": "vo_g6_prompt",
+    "hint1": "vo_g6_hint1",
+    "hint2": "vo_g6_hint2",
+    "hint3": "vo_g6_hint3",
+    "correct": "vo_g6_correct"
+   },
+   "data": {
+    "mode": "pick",
+    "kind": "सोचकर",
+    "q": "चित्र में बच्चा कैसा दिख रहा है?",
+    "options": [
+     {
+      "t": "खुश"
+     },
+     {
+      "t": "उदास"
+     },
+     {
+      "t": "रोता हुआ"
+     }
+    ],
+    "answer": "उदास",
+    "clue": {
+     "x": 42,
+     "y": 57,
+     "r": 6.2
+    },
+    "hint3_hand": true,
+    "img": "scn_patang_ped",
+    "emoji": "😟",
+    "auto_next": true
+   }
+  },
+  {
+   "id": "G7",
+   "phase": "guided",
+   "eis": "symbolic",
+   "type": "SENTENCE_COMPLETE",
+   "prompt_hi": "सही शब्द चुनकर वाक्य पूरा कीजिए।",
+   "audio": {
+    "prompt": "vo_g7_prompt",
+    "hint1": "vo_g7_hint1",
+    "hint2": "vo_g7_hint2",
+    "hint3": "vo_g7_hint3",
+    "correct": "vo_g7_correct"
+   },
+   "data": {
+    "sentence_pre": "बच्ची उदास है क्योंकि उसकी ",
+    "sentence_post": " गिर गई।",
+    "answer": "आइसक्रीम",
+    "hint3_hand": false,
+    "picture_qa_layout": true,
+    "scene_img": "scn_icecream",
+    "scene_emoji": "🍦",
+    "options": [
+     {
+      "word": "किताब",
+      "img": "obj_kitab",
+      "emoji": "📘",
+      "audio": "vo_name_kitab",
+      "sentence_audio": "vo_sent_g5_kitab"
+     },
+     {
+      "word": "आइसक्रीम",
+      "img": "obj_icecream",
+      "emoji": "🍦",
+      "audio": "vo_name_icecream",
+      "sentence_audio": "vo_sent_g5_icecream"
+     },
+     {
+      "word": "टोपी",
+      "img": "obj_topi",
+      "emoji": "🧢",
+      "audio": "vo_name_topi",
+      "sentence_audio": "vo_sent_g5_topi"
+     }
+    ],
+    "auto_next": true
+   }
+  },
+  {
+   "id": "GAME",
+   "phase": "guided",
+   "eis": "enactive",
+   "type": "GAME_FRAME",
+   "prompt_hi": "आइए अब चित्र देखकर इन प्रश्नों के उत्तर दीजिए और चित्र पहेली सुलझाइए।",
+   "audio": {},
+   "data": {
+    "src": "Swiftee_Chitra_Jasoos/index.html?v=ea481fca42af",
+    "auto_next": true
+   }
+  },
+  {
+   "id": "CEL",
+   "phase": "guided",
+   "eis": "iconic",
+   "type": "CELEBRATION",
+   "prompt_hi": "बहुत बढ़िया, दोस्त! आपने चित्र देखकर प्रश्नों के उत्तर देना सीख लिया!",
+   "audio": {
+    "prompt": "vo_cel_prompt"
+   },
+   "data": {}
+  }
+ ],
+ "picture_motion": {},
+ "clue_stickers": {
+  "T1": {
+   "देखकर": "t1-dekhkar",
+   "सोचकर": "t1-sochkar"
+  },
+  "G7": {
+   "आइसक्रीम": "g5-icecream"
+  },
+  "A1": {
+   "गुब्बारा": "a1-gubbara"
+  },
+  "A3": {
+   "खाना": "a3-khana"
+  },
+  "B1": {
+   "उसे चोट लगी है।": "b1-chot"
+  },
+  "B2": {
+   "उसे नींद आ रही है।": "b2-neend"
+  },
+  "B3": {
+   "बहुत ठंड हो रही है।": "b3-thand"
+  },
+  "B4": {
+   "बच्चा गीले फर्श पर फिसल सकता है।": "b4-geela-farsh"
+  },
+  "T2": {
+   "कपड़े": "t2-kapde",
+   "बारिश का मौसम": "t2-baarish-mausam"
+  },
+  "T3": {
+   "कपड़ों को बारिश में भीगने से बचाने के लिए।": "t3-bheegne-se-bachana"
+  },
+  "G1": {
+   "गमला": "g1-gamla"
+  },
+  "G2": {
+   "फुटबॉल": "g2-football"
+  },
+  "G3": {
+   "बिखरी मिट्टी और गमले के टुकड़े साफ़ करने के लिए।": "g3-jhaadu-safai"
+  },
+  "G4": {
+   "पेड़ की डाल पर": "g4-patang-daal"
+  },
+  "G5": {
+   "चरखी": "g5-charkhi"
+  },
+  "G6": {
+   "उदास": "g6-udaas"
+  },
+  "A2": {
+   "बिल्ली": "a2-billi"
+  }
+ },
+ "pic_anims": {
+  "ld_kahan": {
+   "ms": 4286,
+   "once": false,
+   "board": [
+    15.3,
+    65.5,
+    69.8,
+    30.0
+   ]
+  },
+  "ld_kaun": {
+   "ms": 4286,
+   "once": false,
+   "board": [
+    18.3,
+    63.3,
+    62.2,
+    31.4
+   ]
+  },
+  "ld_kya": {
+   "ms": 4286,
+   "once": false,
+   "board": [
+    14.7,
+    55.7,
+    68.1,
+    38.8
+   ]
+  },
+  "ld_kyon": {
+   "ms": 4286,
+   "once": false,
+   "board": [
+    12.3,
+    71.2,
+    70.3,
+    25.7
+   ]
+  },
+  "obj_aankh": {
+   "ms": 4286,
+   "once": false
+  },
+  "obj_icecream": {
+   "ms": 4286,
+   "once": false
+  },
+  "obj_kitab": {
+   "ms": 4286,
+   "once": false
+  },
+  "obj_soch": {
+   "ms": 4286,
+   "once": false
+  },
+  "obj_topi": {
+   "ms": 4286,
+   "once": false
+  },
+  "scn_gamla": {
+   "ms": 2583,
+   "once": true
+  },
+  "scn_icecream": {
+   "ms": 2583,
+   "once": true
+  },
+  "scn_kapde": {
+   "ms": 2583,
+   "once": true
+  },
+  "scn_kapde_layers_mausam": {
+   "ms": 2583,
+   "once": true
+  },
+  "scn_kapde_layers_taar": {
+   "ms": 2583,
+   "once": true
+  },
+  "scn_kapde_layers_utaarti": {
+   "ms": 2583,
+   "once": true
+  },
+  "scn_kapde_mausam": {
+   "ms": 2583,
+   "once": true
+  },
+  "scn_kapde_taar": {
+   "ms": 2583,
+   "once": true
+  },
+  "scn_kapde_utaarti": {
+   "ms": 2583,
+   "once": true
+  },
+  "scn_patang_ped": {
+   "ms": 2583,
+   "once": true
+  }
+ },
+ "end_anim": {
+  "base": "assets/UI/celebration/",
+  "vo": "vo_cel_prompt",
+  "meta": {
+   "cols": 6,
+   "frames": 36,
+   "fw": 329,
+   "fh": 440,
+   "shabaash": {
+    "src": "cel_shabaash.webp",
+    "pre": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "word": [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29
+    ],
+    "post": [
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ]
+   },
+   "talk": {
+    "src": "cel_talk.webp",
+    "open": [
+     0,
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     15,
+     16,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     28,
+     29,
+     30,
+     31,
+     32
+    ]
+   },
+   "idle": {
+    "src": "cel_idle.webp",
+    "loop": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ]
+   }
+  },
+  "track": {
+   "bits": "0000000000000000001111000011100000011111001111100001111100000000000000000000111100001110000001111111111111100001100000001110000000000000000",
+   "step_ms": 25,
+   "ms": 3480
+  }
+ }
+}

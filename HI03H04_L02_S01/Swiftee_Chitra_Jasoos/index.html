@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>चित्र जासूस</title>
+<style>
+@font-face{ font-family:"Baloo2"; src:url("assets/Font/Baloo2-Devanagari-800.woff2") format("woff2"); font-weight:800; font-display:swap; }
+:root{ --navy:#0B3D8C; --rim:#CFE3FA; --gold:#FFC21A; --ok:#24C17E;
+  --font:"Baloo2","Noto Sans Devanagari","Mangal",system-ui,sans-serif; }
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html,body{ margin:0; height:100%; overflow:hidden; background:#dbb98e; font-family:var(--font); user-select:none; -webkit-user-select:none; }
+/* The tabletop fills the viewport around the puzzle. */
+#world{ --stage-top:0px; position:absolute; left:50%; top:50%; width:1333px; height:750px; transform-origin:center; overflow:hidden;
+  background:#ad672d; }
+#deskSurface{ position:absolute; inset:0; transform-origin:50% 0;
+  background:url("assets/Art/bg_puzzle_table.webp") center bottom / 100% 122% no-repeat; }
+#world.at-title #deskSurface{ transform:translateY(calc(var(--stage-top) + 492px)) scaleY(.344); }
+#prompt{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
+/* The chosen tile grows into a question panel with the same jigsaw shape. */
+#qpanel{ position:absolute; left:50%; top:calc(var(--stage-top) + 75px); width:1168px; height:600px;
+  translate:-50% 0; z-index:20; display:none; }
+#qpanel.on{ display:block; }
+#questionShape{ position:absolute; inset:-64px; width:1296px; height:728px; overflow:visible;
+  pointer-events:none; filter:drop-shadow(0 5px 9px #492f244d); }
+#questionShape path{ fill:var(--paper,#fff3dc); fill:color-mix(in srgb, var(--paper,#fff3dc) 37%, white);
+  stroke:#fffdf4; stroke-width:3px; }
+#questionBody[hidden]{ display:none; }
+#questionBody{ position:absolute; inset:34px 92px; display:grid; align-content:center; gap:18px; }
+#qtext{ margin:0; text-align:center; font:800 39px/1.2 var(--font); color:var(--navy); }
+#qtext::after{ content:""; display:block; margin:10px auto 0; width:72px; height:5px; border-radius:5px; background:var(--paper-edge,#bd8e54); }
+#qtext.saying{ color:#124f9e; }
+#questionGrid{ display:grid; grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); gap:20px; align-items:center; }
+#scene{ position:relative; aspect-ratio:16/9; border-radius:18px; overflow:hidden; border:4px solid #fff; background:#fff; box-shadow:0 5px 12px #382c2633; }
+#questionBody.sentence{ grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); align-items:center; }
+.sentence #questionGrid{ display:contents; }
+.sentence #scene{ grid-column:1; grid-row:1 / span 2; }
+.sentence #qtext{ grid-column:2; grid-row:1; font-size:32px; }
+.sentence #qtext::after{ display:none; }
+.sentence #opts{ grid-column:2; grid-row:2; gap:10px; }
+#sentenceBlank{ display:inline-block; min-width:114px; min-height:43px; vertical-align:middle;
+  padding:0 9px; border:3px dashed #359b99; border-radius:12px; background:#f3fbfb; }
+#sentenceBlank.filled{ border-style:solid; background:#eef9ef; color:#176335; }
+#sentenceBlank.glow, #sentenceBlank.drop-ready{ border-color:#eaa61b; box-shadow:0 0 0 4px #ffdc68aa; }
+.sentence .opt{ display:flex; align-items:center; justify-content:center; gap:12px; font-size:30px; min-height:64px; padding:6px 16px; }
+.sentence .opt img{ width:44px; height:44px; object-fit:contain; pointer-events:none; }
+#scene img.pic{ width:100%; height:100%; object-fit:cover; display:block; }
+.opt.shake{ animation:shake .48s ease; }
+@keyframes shake{ 20%{ transform:translateX(-10px); } 40%{ transform:translateX(10px); } 60%{ transform:translateX(-7px); } 80%{ transform:translateX(7px); } }
+.ring{ position:absolute; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%; pointer-events:none; z-index:3;
+  border:4px solid var(--gold); box-shadow:0 0 0 2px #fff9; }
+.ring.ok{ border-color:var(--ok); }
+.ring.no{ border-color:#F93544; }
+.spot{ position:absolute; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%; border:0; background:transparent; z-index:4; cursor:pointer; padding:0; }
+.spot.glow{ animation:glow 1.1s ease-in-out infinite; }
+.spot.off{ pointer-events:none; }
+#lens{ position:absolute; z-index:6; width:64px; height:64px; pointer-events:none; opacity:0; transform:translate(-28%,-28%); transition:opacity .2s; }
+#lens.on{ opacity:1; }
+/* [2026-12-15] option tiles = reference lesson tiles (बिन्दु .sf-opt): white, 3px #CFE3FA, radius 14, 70px+, 38px/800 navy, centred */
+#opts{ display:flex; flex-direction:column; justify-content:center; gap:14px; }
+.opt{ min-height:76px; padding:8px 22px; border-radius:14px; background:#fff; border:3px solid #CFE3FA;
+  font:800 38px/1.25 var(--font); color:#0B3D8C; text-align:center; cursor:pointer; box-shadow:0 3px 0 rgba(11,61,140,.10), 0 6px 16px rgba(11,61,140,.08);
+  transition:transform .15s, opacity .3s, color .15s; animation:optIn .32s ease-out both; }
+#opts.long .opt{ font-size:28px; line-height:1.3; padding:8px 18px; }
+@keyframes optIn{ from{ transform:translateY(30px); opacity:0; } }
+@media (hover:hover){ .opt:hover{ color:#FF8A00; } }
+.opt:active{ transform:scale(1.04); color:#FF8A00; }
+.opt.right{ background:#FFF6E6; border-color:#FFB547; color:#B55A00; animation:pop .55s cubic-bezier(.34,1.56,.64,1); }
+@keyframes pop{ 40%{ transform:scale(1.08); } }
+.opt.dim{ opacity:.45; } .opt.off{ opacity:.35; filter:grayscale(.7); pointer-events:none; }
+.opt.glow{ animation:glow 1.1s ease-in-out infinite; }
+@keyframes glow{ 50%{ box-shadow:0 0 0 10px rgba(255,194,26,.55), 0 0 30px 10px rgba(255,194,26,.45); } }
+#clueHint{ margin-top:16px; text-align:center; font:800 26px/1.3 var(--font); color:#6b4a12; background:#FFF6DD; border:3px dashed #FFC21A; border-radius:20px; padding:10px; }
+
+/* The eight interlocking pieces are the focus of the gameplay screen. */
+#right{ position:absolute; left:50%; top:calc(var(--stage-top) + 33px); transform:translateX(-50%); transform-origin:50% 0; z-index:3; }
+#world.question-open #right{ visibility:hidden; }
+#board{ position:relative; width:912px; height:684px; background:#956d47; box-shadow:0 3px 5px #57381855,0 14px 28px #57381833; }
+#whole{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:4; }
+#board svg.outline{ position:absolute; inset:0; overflow:visible; pointer-events:none; z-index:5; }
+#board svg.outline path{ fill:none; stroke:#fff; stroke-width:4; stroke-linejoin:round; stroke-dasharray:1400; stroke-dashoffset:1400;
+  filter:drop-shadow(0 1px 2px #4b2e18); animation:crack .55s ease-out forwards; }
+@keyframes crack{ to{ stroke-dashoffset:0; } }
+/* The clipped face is the hit area, including the interlocking tabs. */
+.pc{ position:absolute; z-index:2; pointer-events:none; filter:drop-shadow(0 0 1px #9b6f43) drop-shadow(0 2px 2px #4b2e1855); }
+.pc .pf{ position:absolute; inset:0; background-repeat:no-repeat; display:flex; align-items:center; justify-content:center; }
+.pc.q{ filter:drop-shadow(0 0 1px var(--paper-edge)) drop-shadow(0 2px 2px #4b2e1855); }
+.pc.q .pf{ background:var(--paper) !important;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--paper) 75%,white),var(--paper) 73%) !important; }
+.pc .qm{ display:none; font:800 98px/1 var(--font); color:#103768; }
+.pc.q .qm{ display:block; }
+.pc.q.ask .pf{ pointer-events:auto; cursor:pointer; }
+.pc.q.ask:hover{ z-index:3; filter:drop-shadow(0 0 1px var(--paper-edge)) drop-shadow(0 4px 5px #4b2e1880); }
+.pc.q.ask:hover .pf{ filter:brightness(1.08); }
+.pc.open{ opacity:.25; pointer-events:none; }
+.pc.got{ pointer-events:none; }
+#board.done .pc{ filter:none; }
+
+/* sparkles + confetti */
+.spark{ position:fixed; z-index:60; pointer-events:none; color:var(--gold); font-size:26px; animation:sparkUp 1.1s ease-out both; }
+@keyframes sparkUp{ from{ opacity:0; transform:translate(0,10px) scale(.4); } 30%{ opacity:1; } to{ opacity:0; transform:translate(var(--dx),-60px) scale(1.2) rotate(60deg); } }
+.conf{ position:fixed; z-index:70; width:12px; height:18px; border-radius:3px; pointer-events:none; animation:conf 2.4s ease-in forwards; }
+@keyframes conf{ from{ transform:translate(0,0) rotate(0); opacity:1; } to{ transform:translate(var(--dx),110vh) rotate(var(--rot)); opacity:.6; } }
+
+/* overlays: finale and end */
+.over{ position:absolute; inset:0; z-index:40; display:flex; align-items:center; justify-content:center; background:rgba(8,40,90,.35); backdrop-filter:blur(3px); }
+.over.hidden{ display:none; }
+.card{ width:760px; background:#fff; border-radius:40px; padding:30px 40px 36px; text-align:center; box-shadow:0 20px 50px rgba(0,30,80,.35); border:6px solid #fff;
+  animation:cardIn .6s cubic-bezier(.34,1.56,.64,1) both; position:relative; }
+@keyframes cardIn{ from{ transform:scale(.7) translateY(40px); opacity:0; } }
+.title-txt{ font:800 76px/1.1 var(--font); color:#1F57C8; -webkit-text-stroke:3px #fff; paint-order:stroke; text-shadow:0 6px 0 #0b3d8c33, 0 0 24px #ffd76a; margin:0; letter-spacing:1px; }
+.card p{ font:800 30px/1.4 var(--font); color:var(--navy); margin:12px 0 18px; }
+.hero{ height:190px; display:block; margin:0 auto; }
+.go{ font:800 34px/1 var(--font); color:#fff; background:linear-gradient(#36c46f,#1fa257); border:0; border-radius:999px; padding:20px 54px; cursor:pointer;
+  box-shadow:0 8px 0 #137a3e, 0 12px 24px rgba(0,0,0,.2); animation:goPulse 1.6s ease-in-out infinite; }
+.go:active{ transform:translateY(5px); box-shadow:0 3px 0 #137a3e; }
+@keyframes goPulse{ 50%{ transform:scale(1.06); } }
+/* The room opens onto the same table and board used during play. */
+#titleRoom{ position:absolute; inset:0; background-color:#76bfb3;
+  background-image:linear-gradient(transparent 41%, #76bfb3 44%), url("assets/Art/bg_game_desk.webp");
+  background-position:center; background-size:100% 750px; background-repeat:no-repeat; }
+#world.at-title #right{ transform:translate(-50%, 473px) scale(.32); }
+#gameTitle{ overflow:hidden; background:none; backdrop-filter:none; pointer-events:none; }
+#gameTitleLogo{ position:absolute; top:calc(var(--stage-top) + 95px); left:50%; transform:translateX(-50%); margin:0; }
+#gameTitleLogo img{ display:block; width:550px; height:auto; filter:drop-shadow(0 8px 16px #17425733); }
+#finale{ background:rgba(8,40,90,.55); }
+#finaleBoard{ border-radius:24px; overflow:hidden; border:8px solid #fff; box-shadow:0 20px 60px rgba(0,0,0,.4); width:800px; height:600px; }
+#finaleBoard img{ width:100%; height:100%; object-fit:cover; }
+#finaleTxt{ position:absolute; top:24px; left:0; right:0; text-align:center; font:800 64px/1 var(--font); color:#fff; -webkit-text-stroke:3px #0b3d8c; paint-order:stroke;
+  text-shadow:0 0 30px #ffd76a; animation:cardIn .6s .5s both; z-index:2; }
+
+#teacherBtn{ position:absolute; right:22px; bottom:18px; z-index:45; font:800 22px/1 var(--font); background:#fff; color:var(--navy); border:3px solid var(--rim);
+  border-radius:999px; padding:12px 20px; cursor:pointer; display:none; }
+#teacher{ position:absolute; inset:40px 120px; z-index:46; background:#fff; border-radius:30px; box-shadow:0 20px 60px rgba(0,0,0,.35); padding:26px 34px; overflow:auto;
+  display:none; font:600 22px/1.45 var(--font); color:#16325c; }
+#teacher h2{ margin:0 0 8px; font-size:32px; } #teacher table{ border-collapse:collapse; width:100%; margin:8px 0 14px; }
+#teacher td, #teacher th{ border-bottom:1px solid #e3ecf8; padding:6px 8px; text-align:left; }
+#teacher .x{ position:absolute; right:16px; top:12px; border:0; background:#eef4fd; border-radius:50%; width:44px; height:44px; font-size:22px; cursor:pointer; }
+.flag{ display:inline-block; background:#FFF1D6; color:#8a4b00; border-radius:10px; padding:2px 10px; margin:2px 0; }
+
+/* the hand that points at the answer on Hint 3 */
+#hand{ position:absolute; z-index:30; width:78px; pointer-events:none; display:none; }
+/* review toolbar (?review) */
+#rv{ position:absolute; left:10px; bottom:10px; z-index:80; display:none; gap:6px; background:#0b3d8ccc; padding:6px; border-radius:14px; }
+#rv button{ font:800 16px/1 var(--font); border:0; border-radius:8px; padding:8px 10px; cursor:pointer; }
+#sub{ position:absolute; left:50%; bottom:10px; transform:translateX(-50%); z-index:79; font:700 20px/1.3 var(--font); color:#fff; background:#0b3d8ccc;
+  padding:6px 16px; border-radius:12px; display:none; max-width:900px; text-align:center; }
+@media (prefers-reduced-motion:reduce){ *{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<div id="world" class="at-title">
+  <div id="titleRoom" aria-hidden="true"></div>
+  <div id="deskSurface" aria-hidden="true"></div>
+  <div id="prompt" tabindex="-1" aria-live="polite"></div>
+  <div id="right"><div id="board"></div></div>
+  <section id="qpanel" aria-labelledby="qtext">
+    <svg id="questionShape" viewBox="-64 -64 1296 728" aria-hidden="true"><path></path></svg>
+    <div id="questionBody">
+      <h2 id="qtext"></h2>
+      <div id="questionGrid"><div id="scene"></div><div id="opts"></div></div>
+    </div>
+  </section>
+  <img id="hand" alt="">
+  <section class="over" id="gameTitle" aria-labelledby="gameTitleLogo">
+    <h1 id="gameTitleLogo"><img src="assets/Art/title_sticker.webp" alt="चित्र जासूस"></h1>
+  </section>
+  <div class="over hidden" id="finale"><div id="finaleTxt">पहेली पूरी! 🎉</div><div id="finaleBoard"><img id="finaleImg" alt=""></div></div>
+  <div class="over hidden" id="end"><div class="card">
+    <img class="hero" id="endHero" alt="">
+    <h1 class="title-txt" id="endTitle" style="font-size:58px"></h1>
+    <p id="endText"></p>
+    <button class="go" id="again">फिर से खेलें ↻</button>
+  </div></div>
+  <button id="teacherBtn">शिक्षक के लिए</button>
+  <div id="teacher"><button class="x" id="tClose" aria-label="बंद करें">✕</button><div id="tBody"></div></div>
+  <div id="rv"><button data-k="prev">◀</button><span id="rvN" style="color:#fff;font:800 16px var(--font);padding:8px 4px"></span><button data-k="next">▶</button>
+    <button data-k="h1">Hint 1</button><button data-k="h2">Hint 2</button><button data-k="h3">Hint 3</button><button data-k="win">अंत</button>
+    <button data-k="notyet">अभ्यास अंत</button><button data-k="teacher">शिक्षक</button></div>
+  <div id="sub"></div>
+</div>
+<script>
+"use strict";
+const ITEMS = [{"id": "A1", "picture": "a1_balloon", "strand": "A", "t": "pick", "scn": "scn_g_patang", "kind": "देखकर", "q": "बच्चे के हाथ में क्या है?", "opts": [{"t": "पतंग"}, {"t": "गुब्बारा"}, {"t": "चिड़िया"}], "ans": "गुब्बारा", "clue": [61, 19, 10], "h1": "बच्चे के हाथ में देखिए।", "h2": "पतंग, गुब्बारा, चिड़िया।", "h3": "बच्चे के हाथ में गुब्बारा है। यह सही उत्तर है, इस पर टैप कीजिए।"}, {"id": "A2", "picture": "a2_cat_on_table", "strand": "A", "t": "pick", "scn": "scn_g_tuta", "kind": "देखकर", "q": "मेज़ के ऊपर कौन बैठा है?", "opts": [{"t": "कुत्ता"}, {"t": "बिल्ली"}, {"t": "गिलहरी"}], "ans": "बिल्ली", "clue": [60, 36, 14], "h1": "मेज़ के ऊपर ध्यान से देखिए।", "h2": "कुत्ता, बिल्ली, गिलहरी।", "h3": "मेज़ के ऊपर बिल्ली बैठी है। यह सही उत्तर है, इस पर टैप कीजिए।"}, {"id": "A3", "picture": "a3_cooking", "strand": "A", "t": "pick", "scn": "scn_g_rasoi", "kind": "देखकर", "q": "माँ क्या बना रही है?", "opts": [{"t": "खिलौना"}, {"t": "पतंग"}, {"t": "खाना"}], "ans": "खाना", "clue": [69, 70, 15], "h1": "ध्यान से देखिए, माँ कहाँ खड़ी हैं?", "h2": "खिलौना, पतंग, खाना।", "h3": "माँ खाना बना रही हैं। यह सही उत्तर है, इस पर टैप कीजिए।"}, {"id": "B1", "picture": "b1_hurt_knee", "strand": "B", "t": "pick", "scn": "scn_g_baal", "kind": "सोचकर", "q": "लड़की क्यों रो रही है?", "say": "चित्र में लड़की क्यों रो रही है?", "opts": [{"t": "उसे चोट लगी है।"}, {"t": "उसे भूख लगी है।", "tag": "own"}, {"t": "उसे नींद आ रही है।", "tag": "own"}], "ans": "उसे चोट लगी है।", "clue": [44, 57, 7], "h1": "लड़की के घुटने को देखिए।", "h2": "उसे चोट लगी है। उसे भूख लगी है। उसे नींद आ रही है।", "h3": "लड़की को चोट लगी है। यह सही उत्तर है, इस पर टैप कीजिए।"}, {"id": "B2", "picture": "b2_sleepy_boy", "strand": "B", "t": "pick", "scn": "scn_g_raat", "kind": "सोचकर", "q": "बच्चे के बारे में कौन-सी बात सही है?", "say": "चित्र देखकर बताइए, बच्चे के बारे में कौन-सी बात सही है?", "opts": [{"t": "वह गुस्से में है।", "tag": "own"}, {"t": "उसे नींद आ रही है।"}, {"t": "वह पढ़ रहा है।", "tag": "own"}], "ans": "उसे नींद आ रही है।", "clue": [48, 43, 12], "h1": "चित्र में बच्चे का चेहरा देखिए।", "h2": "वह गुस्से में है। उसे नींद आ रही है। वह पढ़ रहा है।", "h3": "बच्चे को नींद आ रही है। यह सही उत्तर है, इस पर टैप कीजिए।"}, {"id": "B3", "picture": "b3_cold_weather", "strand": "B", "t": "pick", "scn": "scn_g_sardi", "kind": "सोचकर", "q": "बच्चों ने स्वेटर क्यों पहने हैं?", "say": "चित्र देखिए और बताइए, बच्चों ने स्वेटर क्यों पहने हैं?", "opts": [{"t": "बहुत धूप हो रही है।", "tag": "own"}, {"t": "बहुत बरसात हो रही है।", "tag": "own"}, {"t": "बहुत ठंड हो रही है।"}], "ans": "बहुत ठंड हो रही है।", "clue": [43, 59, 9], "h1": "चित्र को ध्यान से देखिए।", "h2": "बहुत धूप हो रही है। बहुत बरसात हो रही है। बहुत ठंड हो रही है।", "h3": "बहुत ठंड हो रही है। यह सही उत्तर है, इस पर टैप कीजिए।"}, {"id": "B4", "picture": "b4_wet_floor", "strand": "B", "t": "pick", "scn": "scn_g_gila_farsh", "kind": "सोचकर", "q": "अध्यापिका बच्चे को क्यों रोक रही होंगी?", "say": "चित्र देखिए और बताइए, अध्यापिका बच्चे को क्यों रोक रही होंगी?", "opts": [{"t": "बच्चे के जूते गंदे हो सकते हैं।", "tag": "own"}, {"t": "बच्चे की किताबें गीली हो सकती हैं।", "tag": "own"}, {"t": "बच्चा गीले फर्श पर फिसल सकता है।"}], "ans": "बच्चा गीले फर्श पर फिसल सकता है।", "clue": [51, 87, 7], "h1": "फर्श को ध्यान से देखिए।", "h2": "बच्चे के जूते गंदे हो सकते हैं। बच्चे की किताबें गीली हो सकती हैं। बच्चा गीले फर्श पर फिसल सकता है।", "h3": "बच्चा गीले फर्श पर फिसल सकता है। यह सही उत्तर है, इस पर टैप कीजिए।"}, {"id": "G7", "picture": "scn_icecream", "strand": "S", "t": "pick", "kind": "वाक्य पूरा कीजिए", "q": "बच्ची उदास है क्योंकि उसकी ____ गिर गई।", "sentence": {"pre": "बच्ची उदास है क्योंकि उसकी ", "post": " गिर गई।", "prompt": "सही शब्द चुनकर वाक्य पूरा कीजिए।"}, "opts": [{"t": "किताब", "picture": "obj_kitab"}, {"t": "आइसक्रीम", "picture": "obj_icecream"}, {"t": "टोपी", "picture": "obj_topi"}], "ans": "आइसक्रीम", "say": "चित्र देखकर सही शब्द चुनकर वाक्य पूरा कीजिए। शब्द को खाली जगह में डालिए।", "h1": "फिर से देखिए। चित्र देखकर सही शब्द चुनकर वाक्य पूरा कीजिए।", "h2": "बच्ची उदास है क्योंकि उसकी आइसक्रीम गिर गई।", "h3": "चित्र में बच्ची की आइसक्रीम ज़मीन पर गिरी है। आइसक्रीम शब्द को खाली जगह में डालिए।"}];
+const STRANDS = {"A": "सीधे प्रश्न", "B": "क्यों / कैसा", "S": "वाक्य पूरा कीजिए"};
+const STRAND_ORDER = ["A", "B", "S"];
+const REPLAY = {"A": "G1, G2, G4, G5", "B": "T3, G3, G6", "S": "G7"};
+const PRAISE = ["praise1", "praise2", "praise3", "praise4"];
+const VO = {"start": "आइए अब चित्र देखकर इन प्रश्नों के उत्तर दीजिए और चित्र पहेली सुलझाइए। पहले पूरा चित्र ध्यान से देखिए।", "start_go": "यह चित्र ध्यान से देखिए।", "break": "अरे! चित्र टुकड़ों में बँट गया! कोई भी प्रश्न वाला टुकड़ा चुनिए।", "pick": "अब अगला टुकड़ा चुनिए।", "praise1": "शाबाश! एक टुकड़ा मिला!", "praise2": "बहुत बढ़िया, जासूस!", "praise3": "वाह, बिलकुल सही!", "praise4": "सही! पहेली बनती जा रही है।", "why_own": "यह आप अपने मन से सोच रहे हैं। चित्र में इसका कोई सुराग नहीं है।", "why_lit": "यह चित्र में दिखता है, पर यह इस प्रश्न का उत्तर नहीं है।", "puzzle_done": "वाह! पहेली पूरी हो गई! आपने पूरा चित्र वापस जोड़ दिया!", "end_win": "आपने हर प्रश्न का उत्तर पहली बार में ही चित्र से ढूँढ लिया। आप सच्चे चित्र जासूस हैं!", "end_notyet": "बहुत अच्छी कोशिश! आपने पहेली पूरी कर ली। चलिए, थोड़ा और अभ्यास करते हैं।", "A1_q": "चित्र देखिए। बच्चे के हाथ में क्या है?", "A1_h1": "बच्चे के हाथ में देखिए।", "A1_h2": "पतंग, गुब्बारा, चिड़िया।", "A1_h3": "बच्चे के हाथ में गुब्बारा है। यह सही उत्तर है, इस पर टैप कीजिए।", "A2_q": "चित्र देखिए। मेज़ के ऊपर कौन बैठा है?", "A2_h1": "मेज़ के ऊपर ध्यान से देखिए।", "A2_h2": "कुत्ता, बिल्ली, गिलहरी।", "A2_h3": "मेज़ के ऊपर बिल्ली बैठी है। यह सही उत्तर है, इस पर टैप कीजिए।", "A3_q": "चित्र देखिए। माँ क्या बना रही है?", "A3_h1": "ध्यान से देखिए, माँ कहाँ खड़ी हैं?", "A3_h2": "खिलौना, पतंग, खाना।", "A3_h3": "माँ खाना बना रही हैं। यह सही उत्तर है, इस पर टैप कीजिए।", "B1_q": "चित्र में लड़की क्यों रो रही है?", "B1_h1": "लड़की के घुटने को देखिए।", "B1_h2": "उसे चोट लगी है। उसे भूख लगी है। उसे नींद आ रही है।", "B1_h3": "लड़की को चोट लगी है। यह सही उत्तर है, इस पर टैप कीजिए।", "B2_q": "चित्र देखकर बताइए, बच्चे के बारे में कौन-सी बात सही है?", "B2_h1": "चित्र में बच्चे का चेहरा देखिए।", "B2_h2": "वह गुस्से में है। उसे नींद आ रही है। वह पढ़ रहा है।", "B2_h3": "बच्चे को नींद आ रही है। यह सही उत्तर है, इस पर टैप कीजिए।", "B3_q": "चित्र देखिए और बताइए, बच्चों ने स्वेटर क्यों पहने हैं?", "B3_h1": "चित्र को ध्यान से देखिए।", "B3_h2": "बहुत धूप हो रही है। बहुत बरसात हो रही है। बहुत ठंड हो रही है।", "B3_h3": "बहुत ठंड हो रही है। यह सही उत्तर है, इस पर टैप कीजिए।", "B4_q": "चित्र देखिए और बताइए, अध्यापिका बच्चे को क्यों रोक रही होंगी?", "B4_h1": "फर्श को ध्यान से देखिए।", "B4_h2": "बच्चे के जूते गंदे हो सकते हैं। बच्चे की किताबें गीली हो सकती हैं। बच्चा गीले फर्श पर फिसल सकता है।", "B4_h3": "बच्चा गीले फर्श पर फिसल सकता है। यह सही उत्तर है, इस पर टैप कीजिए।", "G7_q": "चित्र देखकर सही शब्द चुनकर वाक्य पूरा कीजिए। शब्द को खाली जगह में डालिए।", "G7_h1": "फिर से देखिए। चित्र देखकर सही शब्द चुनकर वाक्य पूरा कीजिए।", "G7_h2": "बच्ची उदास है क्योंकि उसकी आइसक्रीम गिर गई।", "G7_h3": "चित्र में बच्ची की आइसक्रीम ज़मीन पर गिरी है। आइसक्रीम शब्द को खाली जगह में डालिए।", "G7_correct": "शाबाश! बच्ची उदास है क्योंकि उसकी आइसक्रीम गिर गई।"};
+const ART = ["a1_balloon", "a2_cat_on_table", "a3_cooking", "b1_hurt_knee", "b2_sleepy_boy", "b3_cold_weather", "b4_wet_floor", "bg_game_desk", "bg_puzzle_table", "magnifier", "obj_icecream", "obj_kitab", "obj_topi", "piece_badge", "puzzle_park", "puzzle_park_sme", "puzzle_picture", "puzzle_picture_anim", "puzzle_tray", "scn_g_baal", "scn_g_baal_anim", "scn_g_gila_farsh", "scn_g_gila_farsh_anim", "scn_g_patang", "scn_g_patang_anim", "scn_g_raat", "scn_g_raat_anim", "scn_g_rasoi", "scn_g_rasoi_anim", "scn_g_sardi", "scn_g_sardi_anim", "scn_g_tuta", "scn_g_tuta_anim", "scn_icecream", "sw_celebrate", "sw_celebrate_anim", "sw_hint", "sw_hint_anim", "sw_neutral", "sw_talking", "sw_tryagain", "sw_tryagain_anim", "sw_wave", "swiftee_detective", "swiftee_detective_cheer_anim", "swiftee_detective_idle_anim", "swiftee_detective_think_anim", "title_sticker"];
+const CLIPS = ["A1_h1", "A1_h2", "A1_h3", "A1_q", "A2_h1", "A2_h2", "A2_h3", "A2_q", "A3_h1", "A3_h2", "A3_h3", "A3_q", "B1_h1", "B1_h2", "B1_h3", "B1_q", "B2_h1", "B2_h2", "B2_h3", "B2_q", "B3_h1", "B3_h2", "B3_h3", "B3_q", "B4_h1", "B4_h2", "B4_h3", "B4_q", "G7_correct", "G7_h1", "G7_h2", "G7_h3", "G7_q", "break", "end_notyet", "end_win", "pick", "praise1", "praise2", "praise3", "praise4", "puzzle_done", "start", "start_go", "why_lit", "why_own"];
+const Q = new URLSearchParams(location.search), REVIEW = Q.has("review"), EMBED = window.parent !== window;
+const $ = id => document.getElementById(id);
+const world = $("world");
+
+/* ---------------------------------------------------------------- fit the board and fill the screen */
+let worldScale = 1;
+function fit(){
+  worldScale = Math.min(innerWidth / 1333, innerHeight / 750);
+  const logicalWidth = innerWidth / worldScale, logicalHeight = innerHeight / worldScale;
+  world.style.width = logicalWidth + "px";
+  world.style.height = logicalHeight + "px";
+  world.style.setProperty("--stage-top", Math.max(0, (logicalHeight - 750) / 2) + "px");
+  world.style.transform = "translate(-50%,-50%) scale(" + worldScale + ")";
+}
+addEventListener("resize", fit); fit();
+const SCALE = ()=> worldScale;
+
+/* ---------------------------------------------------------------- art that has arrived (make_game.py lists it) */
+const has = k => ART.includes(k);
+const art = k => "assets/Art/" + k + ".webp";
+$("hand").src = "assets/Art/hand.svg";
+
+/* ---------------------------------------------------------------- sound: recorded clips, else the browser's Hindi voice */
+const AUD = n => "assets/Audio/" + n + ".ogg";
+let muted = false, cur = null, sayToken = 0;
+const sfxCache = {};
+function sfx(n, vol){ if(muted) return; try{ const a = (sfxCache[n] = sfxCache[n] || new Audio(AUD(n))).cloneNode(); a.volume = vol == null ? .6 : vol; a.play().catch(()=>{}); }catch(e){} }
+let bgm = null;
+function startBgm(){ if(bgm || muted) return; try{ bgm = new Audio(AUD("bgm_game")); bgm.loop = true; bgm.volume = .14; bgm.play().catch(()=>{ bgm = null; }); }catch(e){} }
+const duck = on => { if(bgm) bgm.volume = on ? .05 : .14; };
+let hiVoice = null;
+function pickVoice(){ const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || []; hiVoice = vs.find(v => /hi[-_]IN/i.test(v.lang)) || vs.find(v => /^hi/i.test(v.lang)) || null; }
+if(window.speechSynthesis){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+/* say(key) - key is a line id in VO (make_game.py); plays its clip, or speaks its text if the clip is missing */
+function say(key, done, el){
+  const my = ++sayToken, text = VO[key] || key;
+  stopVoice(); duck(true); if(el) el.classList.add("saying");
+  if(REVIEW){ $("sub").style.display = "block"; $("sub").textContent = "🔊 " + text; }
+  let fin = false;
+  const end = ()=>{ if(fin) return; fin = true; if(my === sayToken) duck(false); if(el) el.classList.remove("saying"); if(done) done(); };
+  const tts = ()=>{ if(!window.speechSynthesis){ setTimeout(end, 500); return; }
+    const u = new SpeechSynthesisUtterance(text); u.lang = "hi-IN"; u.rate = .9; if(hiVoice) u.voice = hiVoice;
+    u.onend = end; u.onerror = end; speechSynthesis.speak(u); setTimeout(end, 1500 + text.length * 120); };
+  if(muted || !VO[key] || !CLIPS.includes(key)){ if(muted) setTimeout(end, 300); else tts(); return; }
+  cur = new Audio(AUD("vo_gm_" + key)); cur.onended = end; cur.onerror = ()=>{ cur = null; tts(); };
+  cur.play().catch(()=>{ tts(); });
+  setTimeout(end, 2500 + text.length * 140);
+}
+function sayAll(keys, done){ const k = keys.filter(Boolean); let i = 0; const nx = ()=> i < k.length ? say(k[i++], nx) : (done && done()); nx(); }
+function stopVoice(){ if(cur){ try{ cur.pause(); }catch(e){} cur = null; } if(window.speechSynthesis) speechSynthesis.cancel(); }
+
+/* ---------------------------------------------------------------- the jigsaw: 8 pieces (4 x 2) with real tabs */
+const COLS = 4, ROWS = 2, BW = $("board").clientWidth, BH = $("board").clientHeight;
+const CW = BW / COLS, CH = BH / ROWS, PAD = Math.round(CW * .3);
+const PANEL_W = 1168, PANEL_H = 600;
+const COLORS = [
+  ["#ff9850","#c25c23"], ["#58c8f4","#237fad"], ["#b697ff","#7754bf"], ["#78d954","#448d2c"],
+  ["#ff85b3","#bd4979"], ["#ffcf42","#ad8019"], ["#40d9cc","#248e87"], ["#ff7979","#bd4344"]
+];
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const rs = (()=>{ let s = 20261211; return ()=> (s = (s * 16807) % 2147483647) / 2147483647; })();
+const HT = [...Array(ROWS - 1)].map(()=> [...Array(COLS)].map(()=> rs() < .5 ? 1 : -1));   // between row r and r+1
+const VT = [...Array(ROWS)].map(()=> [...Array(COLS - 1)].map(()=> rs() < .5 ? 1 : -1));   // between col c and c+1
+function edge(x0, y0, ux, uy, vx, vy, len, n, tabSize){
+  const p = (t, k)=> (x0 + ux * t * len + vx * k * len * n).toFixed(1) + " " + (y0 + uy * t * len + vy * k * len * n).toFixed(1);
+  if(!n) return " L " + p(1, 0);
+  const L = tabSize, q = (t, k)=> (x0 + ux * (len / 2 + (t - .5) * L) + vx * k * L * n).toFixed(1) + " " + (y0 + uy * (len / 2 + (t - .5) * L) + vy * k * L * n).toFixed(1);
+  return " L " + q(.36, 0) + " C " + q(.42, .02) + ", " + q(.26, .27) + ", " + q(.5, .27) + " C " + q(.74, .27) + ", " + q(.58, .02) + ", " + q(.64, 0) + " L " + p(1, 0);
+}
+function piecePath(c, r, ox, oy, w = CW, h = CH, tabSize = CW){
+  const top = r === 0 ? 0 : -HT[r - 1][c], bot = r === ROWS - 1 ? 0 : HT[r][c];
+  const lef = c === 0 ? 0 : -VT[r][c - 1], rig = c === COLS - 1 ? 0 : VT[r][c];
+  return "M " + ox + " " + oy +
+    edge(ox, oy, 1, 0, 0, -1, w, top, tabSize) + edge(ox + w, oy, 0, 1, 1, 0, h, rig, tabSize) +
+    edge(ox + w, oy + h, -1, 0, 0, 1, w, bot, tabSize) + edge(ox, oy + h, 0, -1, -1, 0, h, lef, tabSize) + " Z";
+}
+const PUZ = art("puzzle_park_sme");
+let pcs = [];
+function outline(){ const svg = '<svg class="outline" viewBox="0 0 ' + BW + " " + BH + '">' +
+  [...Array(ROWS * COLS)].map((_, i)=> '<path d="' + piecePath(i % COLS, (i / COLS) | 0, (i % COLS) * CW, ((i / COLS) | 0) * CH) + '"/>').join("") + "</svg>";
+  $("board").insertAdjacentHTML("beforeend", svg); }
+function faceStyle(f, c, r){
+  // Keep the exposed pieces aligned with the full picture.
+  f.style.backgroundImage = "url(" + PUZ + ")";
+  f.style.backgroundSize = BW + "px auto";
+  f.style.backgroundPosition = (PAD - c * CW) + "px " + (PAD - r * CH) + "px";
+  f.style.clipPath = 'path("' + piecePath(c, r, PAD, PAD) + '")';
+}
+function makePiece(i){
+  const c = i % COLS, r = (i / COLS) | 0, w = document.createElement("div");
+  w.className = "pc"; w.dataset.i = i;
+  w.style.setProperty("--paper", COLORS[i][0]);
+  w.style.setProperty("--paper-edge", COLORS[i][1]);
+  w.style.width = (CW + PAD * 2) + "px"; w.style.height = (CH + PAD * 2) + "px";
+  w.style.left = (c * CW - PAD) + "px"; w.style.top = (r * CH - PAD) + "px";
+  const f = document.createElement("div"); f.className = "pf"; faceStyle(f, c, r); f.innerHTML = '<span class="qm">?</span>';
+  w.appendChild(f); $("board").appendChild(w);
+  return w;
+}
+function buildPieces(){
+  return Array.from({length:ROWS * COLS}, (_, i) => makePiece(i));
+}
+buildPieces().forEach(piece => piece.classList.add("q"));
+
+function showWhole(overPieces){
+  const b = $("board");
+  b.classList.remove("done");
+  const img = new Image();
+  img.id = "whole";
+  img.alt = "बगीचे में खेलते बच्चे";
+  img.src = PUZ;
+  if(overPieces){
+    img.style.opacity = "0";
+    b.appendChild(img);
+  }else b.replaceChildren(img);
+  return img;
+}
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const play = (el, kf, o)=> new Promise(r => { const a = el.animate(kf, Object.assign({ fill: "forwards" }, o)); a.onfinish = ()=> r(a); });
+/* Scatter the tiles, flip their faces and spin them back into their slots. */
+async function spinPieceIntoPlace(piece, index){
+  const col = index % COLS, row = Math.floor(index / COLS);
+  const direction = (col + row) % 2 ? 1 : -1;
+  const away = "translate(" + (col - 1.5) * 48 + "px," + (row ? 18 : -14) + "px)";
+  const tilt = " rotate(" + direction * 24 + "deg)";
+  const turn = " rotateY(" + direction * 90 + "deg)";
+  const spread = await play(piece, [
+    {transform:"none"}, {transform:away + tilt + " scale(.84)"}
+  ], {delay:index * 40, duration:420, easing:"ease-out"});
+  const flip = await play(piece, [
+    {transform:away + tilt + " scale(.84)"}, {transform:away + tilt + turn + " scale(.84)"}
+  ], {duration:145, easing:"ease-in"});
+  piece.classList.add("q");
+  const settle = await play(piece, [
+    {transform:away + tilt + " rotateY(" + direction * -90 + "deg) scale(.84)"},
+    {offset:.48, transform:"translate(" + (col - 1.5) * 19 + "px," + (row ? 3 : -6) + "px) rotate(" + direction * 230 + "deg) rotateY(0deg) scale(.78)"},
+    {transform:"translate(0,0) rotate(" + direction * 360 + "deg) rotateY(0deg) scale(1)"}
+  ], {duration:570, easing:"cubic-bezier(.25,.65,.35,1)"});
+  [spread, flip, settle].forEach(animation => animation.cancel());
+}
+async function breakApart(){
+  const b = $("board"), showMotion = !reduceMotion.matches;
+  if(showMotion){
+    outline();
+    sfx("sfx_gm_magnify", .35);
+    await wait(560);
+  }
+  b.replaceChildren();
+  pcs = buildPieces();
+  if(showMotion){
+    sfx("sfx_gm_piece_fly", .45);
+    await Promise.all(pcs.map(spinPieceIntoPlace));
+    sfx("sfx_gm_piece_snap", .45);
+  }
+  pcs.forEach(p => {
+    p.classList.add("q", "ask");
+    p.onclick = ()=> openPiece(p);
+  });
+}
+/* where an element is, in world units */
+function wRect(el){ const w = world.getBoundingClientRect(), r = el.getBoundingClientRect(), k = SCALE();
+  return { x: (r.left - w.left) / k, y: (r.top - w.top) / k, w: r.width / k, h: r.height / k }; }
+let openSlot = null;
+const BOARD_PROMPT = "प्रश्नों के उत्तर देकर चित्र पूरा कीजिए।";
+
+function setQuestionPiece(i){
+  const panel = $("qpanel");
+  panel.style.setProperty("--paper", COLORS[i][0]);
+  panel.style.setProperty("--paper-edge", COLORS[i][1]);
+  $("questionShape").firstElementChild.setAttribute("d",
+    piecePath(i % COLS, Math.floor(i / COLS), 0, 0, PANEL_W, PANEL_H, CW));
+}
+function tileTransform(p){
+  const tile = wRect(p), panel = wRect($("qpanel"));
+  const dx = tile.x + tile.w / 2 - (panel.x + panel.w / 2);
+  const dy = tile.y + tile.h / 2 - (panel.y + panel.h / 2);
+  return "translate(" + dx + "px," + dy + "px) scale(" + CW / panel.w + "," + CH / panel.h + ")";
+}
+async function openPiece(p){
+  if(busy || !p.classList.contains("q") || p.classList.contains("open")) return;
+  busy = true;
+  stopVoice(); startBgm(); sfx("sfx_gm_magnify", .45);
+  pcs.forEach(x => x.classList.remove("ask"));
+  p.classList.add("open");
+  openSlot = p;
+  setQuestionPiece(+p.dataset.i);
+  const panel = $("qpanel"), body = $("questionBody");
+  panel.classList.add("on");
+  body.hidden = true;
+  if(!reduceMotion.matches)
+    await play(panel, [{transform:tileTransform(p)}, {transform:"none"}], {duration:450, easing:"ease-out", fill:"none"});
+  world.classList.add("question-open");
+  body.hidden = false;
+  render();
+}
+async function closePiece(){
+  const p = openSlot, panel = $("qpanel");
+  const body = $("questionBody");
+  body.hidden = true;
+  world.classList.remove("question-open");
+  $("prompt").textContent = BOARD_PROMPT;
+  if(p && !reduceMotion.matches)
+    await play(panel, [{transform:"none"}, {transform:tileTransform(p)}], {duration:370, easing:"ease-in", fill:"none"});
+  panel.classList.remove("on");
+  $("scene").innerHTML = ""; $("opts").innerHTML = "";
+  if(!p) return;
+  p.classList.remove("q", "open", "ask"); p.classList.add("got"); p.onclick = null;
+  sfx("sfx_gm_piece_snap", .7); sparkAt(p, 8); openSlot = null;
+}
+function sparkAt(el, n){ const r = el.getBoundingClientRect();
+  for(let i = 0; i < (n || 5); i++){ const s = document.createElement("span"); s.className = "spark"; s.textContent = "✦";
+    s.style.left = (r.left + r.width * (.2 + Math.random() * .6)) + "px"; s.style.top = (r.top + r.height * .5) + "px";
+    s.style.setProperty("--dx", (Math.random() * 80 - 40) + "px"); s.style.animationDelay = (i * 60) + "ms";
+    document.body.appendChild(s); setTimeout(()=> s.remove(), 1400); } }
+function confetti(n){ for(let i = 0; i < (n || 60); i++){ const c = document.createElement("i"); c.className = "conf";
+  c.style.left = (Math.random() * innerWidth) + "px"; c.style.top = (-20 - Math.random() * 120) + "px";
+  c.style.background = ["#FFC21A", "#2EA8FF", "#7A3FC0", "#24C17E", "#FF8A00", "#F93544"][i % 6];
+  c.style.setProperty("--dx", (Math.random() * 200 - 100) + "px"); c.style.setProperty("--rot", (Math.random() * 900) + "deg");
+  c.style.animationDelay = (Math.random() * .6) + "s"; document.body.appendChild(c); setTimeout(()=> c.remove(), 3400); } }
+
+const P = c => "left:" + c[0] + "%;top:" + c[1] + "%;width:" + (c[2] * 2) + "%";
+
+/* ---------------------------------------------------------------- the round */
+let ORDER = [], idx = 0, misses = 0, busy = true, revealed = false, results = [], itemStart = 0, WR = new Map();
+function buildOrder(){ ORDER = []; for(const s of STRAND_ORDER){ const its = ITEMS.filter(i => i.strand === s);
+  (REVIEW ? its : shuffle(its)).forEach(i => ORDER.push(i)); } }
+function shuffle(a){ a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const isOk = (it, i)=> it.t === "clue" ? !!it.spots[i].ok : it.opts[i].t === it.ans;
+const ansIndex = it => it.t === "clue" ? it.spots.findIndex(s => s.ok) : it.opts.findIndex(o => o.t === it.ans);
+
+function renderSentence(it){
+  const blank = document.createElement("span");
+  blank.id = "sentenceBlank";
+  blank.setAttribute("aria-label", "खाली जगह");
+  $("qtext").replaceChildren(it.sentence.pre, blank, it.sentence.post);
+  blank.addEventListener("dragover", e => {
+    if(busy || !e.dataTransfer.types.includes("application/x-chitra-choice")) return;
+    e.preventDefault();
+    blank.classList.add("drop-ready");
+  });
+  blank.addEventListener("dragleave", () => blank.classList.remove("drop-ready"));
+  blank.addEventListener("drop", e => {
+    e.preventDefault();
+    blank.classList.remove("drop-ready");
+    const index = e.dataTransfer.getData("application/x-chitra-choice");
+    const choice = [...$("opts").children].find(el => el.dataset.i === index);
+    if(choice) answer(+index, choice);
+  });
+}
+
+function render(){
+  const it = ORDER[idx]; misses = 0; revealed = false; busy = true; $("hand").style.display = "none";
+  if(REVIEW) $("rvN").textContent = (idx + 1) + " / " + ORDER.length + " · " + it.id;
+  $("questionBody").classList.toggle("sentence", !!it.sentence);
+  $("prompt").textContent = it.sentence?.prompt || (it.t === "clue" ? "चित्र में सुराग चुनिए।" : "सही उत्तर चुनिए।");
+  if(it.sentence) renderSentence(it);
+  else $("qtext").textContent = it.q;
+  const sc = $("scene");
+  let h = '<img class="pic" src="' + art(it.picture) + '" alt="">';
+  if(it.t === "clue") h += it.spots.map((s, i)=> '<button class="spot" data-i="' + i + '" aria-label="' + s.label + '" style="' + P(s.at) + '"></button>').join("") +
+    '<img id="lens" src="' + art("magnifier") + '" alt="">';
+  sc.innerHTML = h;
+  if(it.t === "clue"){ const lens = $("lens"); if(!has("magnifier")){ lens.remove(); } else {
+    sc.onpointermove = e => { const r = sc.getBoundingClientRect(); lens.style.left = ((e.clientX - r.left) / r.width * 100) + "%"; lens.style.top = ((e.clientY - r.top) / r.height * 100) + "%"; lens.classList.add("on"); };
+    sc.onpointerleave = ()=> lens.classList.remove("on"); } } else { sc.onpointermove = null; }
+  const o = $("opts");
+  o.classList.toggle("long", it.t === "pick" && it.opts.some(x => x.t.length > 12));
+  if(it.t === "pick") o.innerHTML = it.opts.map((x, i)=> '<button type="button" class="opt" data-i="' + i +
+    '" style="animation-delay:' + (i * 110 + 250) + 'ms">' +
+    (x.picture ? '<img src="' + art(x.picture) + '" alt="" draggable="false">' : "") + x.t + "</button>").join("");
+  else o.innerHTML = '<div id="clueHint">🔍 चित्र में सुराग पर टैप कीजिए।</div>';
+  document.querySelectorAll(".opt, .spot").forEach(b => b.onclick = (e)=>{ e.stopPropagation(); answer(+b.dataset.i, b); });
+  if(it.sentence) [...o.children].forEach(b => {
+    b.draggable = true;
+    b.ondragstart = e => {
+      if(busy || b.classList.contains("off")){ e.preventDefault(); return; }
+      e.dataTransfer.setData("application/x-chitra-choice", b.dataset.i);
+    };
+  });
+  itemStart = Date.now(); sfx("sfx_gm_whoosh", .35);
+  say(it.id + "_q", ()=>{ busy = false; if(it.scn) sfx("sfx_scn_" + it.scn.replace("scn_g_", "g_"), .35); }, $("qtext"));
+}
+function ring(at, cls){ const r = document.createElement("span"); r.className = "ring " + (cls || ""); r.style.cssText = P(at); $("scene").appendChild(r); return r; }
+let clueRing = null;
+function showClue(it){ if(!it.clue || clueRing?.isConnected) return; clueRing = ring(it.clue); sfx("sfx_gm_magnify", .5); }
+function answer(i, el){
+  const it = ORDER[idx];
+  if(busy || el.classList.contains("off")) return;
+  sfx("sfx_gm_tap", .45);
+  if(isOk(it, i)){
+    busy = true; $("hand").style.display = "none"; record(it, misses === 0);
+    if(it.t === "pick"){
+      el.classList.add("right");
+      document.querySelectorAll(".opt").forEach(o => { if(o !== el) o.classList.add("dim"); o.classList.remove("glow"); });
+      if(it.sentence){
+        const blank = $("sentenceBlank");
+        blank.textContent = it.ans;
+        blank.className = "filled";
+        blank.removeAttribute("aria-label");
+      }else ring(it.clue, "ok");
+    }
+    else { ring(it.spots[i].at, "ok"); it.spots.forEach((s, k)=>{ if(k !== i && s.ok) setTimeout(()=> ring(s.at, "ok"), 450); }); }
+    sfx("sfx_gm_correct", .6);
+    const next = ()=> setTimeout(advance, 500);
+    if(it.sentence) say(it.id + "_correct", next);
+    else if(misses === 0 && !revealed) say(PRAISE[(Math.random() * PRAISE.length) | 0], next); else setTimeout(advance, 1700);
+    return;
+  }
+  misses++; (WR.get(it) || WR.set(it, []).get(it)).push(i);
+  if(it.t === "clue"){ const nr = ring(it.spots[i].at, "no"); setTimeout(()=> nr.remove(), 900); }
+  else { el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
+  sfx("sfx_gm_wrong", .5); busy = true;
+  rung(Math.min(misses, 3), i);
+}
+function rung(n, i){
+  const it = ORDER[idx];
+  if(n === 1) say(it.id + "_h1", ()=>{ busy = false; });
+  else if(n === 2){
+    showClue(it);
+    const tag = it.t === "pick" ? (it.opts[i] && it.opts[i].tag) : null;
+    const why = it.t === "clue" ? (it.spots[i] && it.spots[i].why ? it.id + "_why" + i : null) : (tag ? "why_" + tag : null);
+    sayAll([why, it.id + "_h2"], ()=>{ busy = false; });
+  } else {
+    revealed = true; showClue(it);
+    const k = ansIndex(it), el = it.t === "pick" ? document.querySelectorAll(".opt")[k] : document.querySelectorAll(".spot")[k];
+    document.querySelectorAll(it.t === "pick" ? ".opt" : ".spot").forEach((b, j)=>{ if(j !== k) b.classList.add("off"); });
+    el.classList.add("glow");
+    if(it.sentence) $("sentenceBlank").classList.add("glow");
+    else pointAt(el);
+    say(it.id + "_h3", ()=>{ busy = false; });
+  }
+}
+function pointAt(el){ const w = world.getBoundingClientRect(), r = el.getBoundingClientRect(), k = SCALE();
+  const h = $("hand"); h.style.left = ((r.left + r.width * .55 - w.left) / k) + "px"; h.style.top = ((r.top + r.height * .45 - w.top) / k) + "px"; h.style.display = "block"; }
+function record(it, first){ results[idx] = { id: it.id, strand: it.strand, q: it.q, first, misses, revealed, wrong: (WR.get(it) || []).slice(), ms: Date.now() - itemStart }; }
+async function advance(){
+  $("hand").style.display = "none";
+  await closePiece(); idx++;
+  if(idx < ORDER.length){ say("pick", ()=>{ busy = false; pcs.forEach(p =>{ if(p.classList.contains("q")) p.classList.add("ask"); }); }); }
+  else finale();
+}
+
+/* ---------------------------------------------------------------- the end */
+function finale(){
+  busy = true; $("board").classList.add("done");
+  setTimeout(()=>{
+    $("finaleImg").src = PUZ;
+    $("finale").classList.remove("hidden"); sfx("sfx_gm_puzzle_done", .75); sfx("sfx_scn_puzzle_picture", .4); confetti(110);
+    say("puzzle_done", ()=> setTimeout(endScreen, 1400));
+  }, 900);
+}
+function endScreen(){
+  $("finale").classList.add("hidden");
+  const all = results.length === ORDER.length && results.every(r => r.first);
+  $("endHero").src = art("swiftee_detective");
+  $("endTitle").textContent = all ? "शाबाश, जासूस! 🏅" : "पहेली पूरी! 🧩";
+  $("endText").textContent = all ? VO.end_win : VO.end_notyet;
+  $("end").classList.remove("hidden"); $("teacherBtn").style.display = "block"; if(all) confetti(80);
+  say(all ? "end_win" : "end_notyet", ()=>{
+    if(!EMBED) return;
+    parent.postMessage({ type: "swiftee:game_done", game: "chitra_jasoos", mastered: all,
+      first_try: results.filter(r => r.first).length, total: ORDER.length }, "*");
+  });
+}
+function teacher(){
+  const by = {}; results.forEach(r => { (by[r.strand] = by[r.strand] || { n: 0, f: 0 }).n++; if(r.first) by[r.strand].f++; });
+  let own = 0, lit = 0;
+  results.forEach(r => { const it = ITEMS.find(x => x.id === r.id); r.wrong.forEach(i => { const t = it.t === "pick" && it.opts[i] && it.opts[i].tag; if(t === "own") own++; if(t === "lit") lit++; }); });
+  const help = results.filter(r => !r.first);
+  $("tBody").innerHTML = "<h2>चित्र जासूस — परिणाम</h2>" +
+    "<p>पहली कोशिश में सही: <b>" + results.filter(r => r.first).length + " / " + ORDER.length + "</b> · Mastery = सभी पहली कोशिश में, बिना hint।</p>" +
+    "<table><tr><th>हिस्सा</th><th>पहली कोशिश में</th><th>दोहराएँ (lesson)</th></tr>" +
+    STRAND_ORDER.map(s => "<tr><td>" + s + " · " + STRANDS[s] + "</td><td>" + ((by[s] || {}).f || 0) + " / " + ((by[s] || {}).n || 0) + "</td><td>" + REPLAY[s] + "</td></tr>").join("") + "</table>" +
+    (help.length ? "<p><b>मदद लगी:</b><br>" + help.map(r => "• " + r.q + " (" + r.misses + " गलत" + (r.revealed ? ", Hint 3" : "") + ")").join("<br>") + "</p>" : "<p>किसी प्रश्न में मदद नहीं लगी। 🎉</p>") +
+    (own ? '<p><span class="flag">गलती 1</span> अपने मन से उत्तर चुना: ' + own + " बार — T3 और G7 दोहराएँ।</p>" : "") +
+    (lit ? '<p><span class="flag">गलती 2</span> सिर्फ़ दिखने वाली बात चुनी, अनुमान नहीं लगाया: ' + lit + " बार — G2, G4, G6 दोहराएँ।</p>" : "");
+  $("teacher").style.display = "block";
+}
+$("teacherBtn").onclick = teacher; $("tClose").onclick = ()=> $("teacher").style.display = "none";
+let boardReady = false;
+async function begin(){
+  const fromTitle = world.classList.contains("at-title");
+  const title = $("gameTitle");
+  $("end").classList.add("hidden"); $("teacher").style.display = "none"; $("teacherBtn").style.display = "none";
+  buildOrder(); idx = 0; results = []; WR = new Map(); pcs = []; busy = true; boardReady = false;
+  openSlot = null;
+  $("qpanel").classList.remove("on");
+  world.classList.remove("question-open");
+  $("prompt").textContent = "यह चित्र ध्यान से देखिए।";
+  startBgm();
+  const zoom = fromTitle && !reduceMotion.matches;
+  const photo = showWhole(zoom);
+  const imageReady = photo.decode().catch(()=>{});
+  const targets = [$("deskSurface"), $("right")];
+  const initialTransforms = zoom ? targets.map(el => getComputedStyle(el).transform) : [];
+  world.classList.remove("at-title");
+  if(zoom){
+    const track = {duration:1020, easing:"cubic-bezier(.55,.08,.25,1)", fill:"none"};
+    await Promise.all([
+      imageReady,
+      ...targets.map((el, i) => play(el, [
+        {transform:initialTransforms[i]}, {transform:getComputedStyle(el).transform}
+      ], track)),
+      play(title, [{opacity:1}, {opacity:0}], {duration:250})
+    ]);
+    const reveal = await play(photo, [{opacity:0}, {opacity:1}], {duration:280, easing:"ease-out"});
+    $("board").replaceChildren(photo);
+    photo.style.opacity = "";
+    reveal.cancel();
+  }else await imageReady;
+  $("titleRoom").hidden = true;
+  title.classList.add("hidden");
+  $("prompt").focus({preventScroll:true});
+  say("start_go");
+  await wait(4200);
+  await breakApart();
+  boardReady = true;
+  $("prompt").textContent = BOARD_PROMPT;
+  busy = false;
+  say("break");
+}
+$("again").onclick = begin;
+window.addEventListener("load", () => setTimeout(begin, 2400), {once:true});
+
+/* ---------------------------------------------------------------- review toolbar (?review) */
+if(REVIEW){
+  $("rv").style.display = "flex";
+  $("rv").onclick = e => { const k = e.target.dataset && e.target.dataset.k; if(!k) return;
+    if(!boardReady) return;
+    stopVoice();
+    if(k === "prev" || k === "next"){
+      idx = Math.max(0, Math.min(ORDER.length - 1, idx + (k === "next" ? 1 : -1)));
+      setQuestionPiece(openSlot ? +openSlot.dataset.i : idx);
+      $("qpanel").classList.add("on");
+      $("questionBody").hidden = false;
+      world.classList.add("question-open");
+      render();
+    }
+    if(/^h[123]$/.test(k)){ const it = ORDER[idx]; misses = +k[1]; const wrongI = it.t === "pick" ? it.opts.findIndex(o => o.tag) : it.spots.findIndex(s => !s.ok); rung(misses, Math.max(0, wrongI)); }
+    if(k === "win" || k === "notyet"){ results = ORDER.map((it, i)=> ({ id: it.id, strand: it.strand, q: it.q, first: k === "win" || i % 4, misses: k === "win" || i % 4 ? 0 : 2, revealed: false,
+      wrong: k === "win" || i % 4 ? [] : [it.t === "pick" ? Math.max(0, it.opts.findIndex(o => o.tag)) : 0], ms: 0 })); endScreen(); }
+    if(k === "teacher"){ if(!results.length) results = ORDER.map((it, i)=> ({ id: it.id, strand: it.strand, q: it.q, first: i % 5 !== 1, misses: i % 5 === 1 ? 2 : 0, revealed: false,
+      wrong: i % 5 === 1 ? [Math.max(0, it.t === "pick" ? it.opts.findIndex(o => o.tag) : 0)] : [], ms: 0 })); teacher(); } };
+}
+</script>
+</body>
+</html>

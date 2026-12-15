@@ -1,0 +1,699 @@
+{
+ "title_hi": "चित्र देखकर प्रश्नों के उत्तर",
+ "title_en": "Reading pictures: simple and inference questions",
+ "skill_description_hi": "चित्र को देखकर/समझकर उससे जुड़े सरल व अनुमान-आधारित प्रश्नों के उत्तर देना।",
+ "landing": [
+  {
+   "label": "क्या?",
+   "audio": "vo_ld_kya"
+  },
+  {
+   "label": "कौन?",
+   "audio": "vo_ld_kaun"
+  },
+  {
+   "label": "कहाँ?",
+   "audio": "vo_ld_kahan"
+  },
+  {
+   "label": "क्यों?",
+   "audio": "vo_ld_kyon"
+  }
+ ],
+ "emoji_fallback": {
+  "obj_aankh": "👁️",
+  "obj_soch": "🤔",
+  "scn_baarish": "🌧️",
+  "scn_karela": "🥒",
+  "scn_janmdin": "🎂",
+  "scn_beemar": "🤒",
+  "scn_medal": "🏅",
+  "obj_kitab": "📘",
+  "obj_icecream": "🍦",
+  "obj_topi": "🧢",
+  "scn_icecream": "🍦",
+  "scn_aam_ped": "🥭",
+  "scn_kichad": "🐾",
+  "scn_subah": "🌅",
+  "obj_gaay": "🐄",
+  "obj_cycle": "🚲",
+  "obj_fasal": "🌾",
+  "scn_kisan": "🌾"
+ },
+ "slides": [
+  {
+   "id": "T1",
+   "phase": "tutorial",
+   "eis": "iconic",
+   "type": "PIC_MEET",
+   "prompt_hi": "चित्र से प्रश्नों के उत्तर",
+   "audio": {
+    "prompt": "vo_t1_prompt"
+   },
+   "data": {
+    "cards": [
+     {
+      "cat": "देखकर",
+      "word": "क्या? कौन? कहाँ?",
+      "img": "obj_aankh",
+      "emoji": "👁️",
+      "audio": "vo_t1_c1"
+     },
+     {
+      "cat": "सोचकर",
+      "word": "क्यों? आगे क्या होगा?",
+      "img": "obj_soch",
+      "emoji": "🤔",
+      "audio": "vo_t1_c2"
+     }
+    ],
+    "rule": "उत्तर हमेशा चित्र में ढूँढिए, अपने मन से नहीं।",
+    "rule_audio": "vo_t1_rule"
+   }
+  },
+  {
+   "id": "T2",
+   "phase": "tutorial",
+   "eis": "iconic",
+   "type": "PIC_QA",
+   "prompt_hi": "देखकर और सोचकर उत्तर",
+   "audio": {
+    "prompt": "vo_t2_prompt",
+    "summary": "vo_t2_summary"
+   },
+   "data": {
+    "auto": true,
+    "demo": [
+     {
+      "kind": "देखकर",
+      "q": "बच्चे के हाथ में क्या है?",
+      "a": "छाता",
+      "clue": {
+       "x": 35,
+       "y": 18,
+       "r": 14
+      },
+      "audio_q": "vo_t2_q1",
+      "audio_a": "vo_t2_a1"
+     },
+     {
+      "kind": "सोचकर",
+      "q": "बाहर कैसा मौसम है?",
+      "a": "बारिश हो रही है।",
+      "clue": {
+       "x": 78,
+       "y": 12,
+       "r": 14
+      },
+      "audio_q": "vo_t2_q2",
+      "audio_a": "vo_t2_a2"
+     }
+    ],
+    "img": "scn_baarish",
+    "emoji": "🌧️"
+   }
+  },
+  {
+   "id": "T3",
+   "phase": "tutorial",
+   "eis": "iconic",
+   "type": "PIC_QA",
+   "prompt_hi": "उत्तर चित्र से, मन से नहीं",
+   "audio": {
+    "prompt": "vo_t3_prompt",
+    "summary": "vo_t3_summary"
+   },
+   "data": {
+    "auto": true,
+    "demo": [
+     {
+      "kind": "देखकर",
+      "q": "थाली में क्या है?",
+      "a": "करेला",
+      "clue": {
+       "x": 50,
+       "y": 88,
+       "r": 15
+      },
+      "audio_q": "vo_t3_q1",
+      "audio_a": "vo_t3_a1"
+     },
+     {
+      "kind": "सोचकर",
+      "q": "बच्चे को करेला कैसा लग रहा है?",
+      "a": "अच्छा नहीं लग रहा।",
+      "clue": {
+       "x": 47,
+       "y": 35,
+       "r": 13
+      },
+      "audio_q": "vo_t3_q2",
+      "audio_a": "vo_t3_a2"
+     }
+    ],
+    "img": "scn_karela",
+    "emoji": "🥒"
+   }
+  },
+  {
+   "id": "G1",
+   "phase": "guided",
+   "eis": "symbolic",
+   "type": "PIC_QA",
+   "prompt_hi": "चित्र देखकर प्रश्न का उत्तर दीजिए।",
+   "audio": {
+    "prompt": "vo_g1_prompt",
+    "hint1": "vo_g1_hint1",
+    "hint2": "vo_g1_hint2",
+    "hint3": "vo_g1_hint3",
+    "correct": "vo_g1_correct"
+   },
+   "data": {
+    "mode": "pick",
+    "kind": "देखकर",
+    "q": "मेज़ पर क्या रखा है?",
+    "options": [
+     {
+      "t": "केक"
+     },
+     {
+      "t": "किताब",
+      "why": "vo_g1_why2"
+     },
+     {
+      "t": "गेंद",
+      "why": "vo_g1_why3"
+     }
+    ],
+    "answer": "केक",
+    "clue": {
+     "x": 49,
+     "y": 75,
+     "r": 14
+    },
+    "hint3_hand": true,
+    "img": "scn_janmdin",
+    "emoji": "🎂"
+   }
+  },
+  {
+   "id": "G2",
+   "phase": "guided",
+   "eis": "symbolic",
+   "type": "PIC_QA",
+   "prompt_hi": "चित्र देखकर प्रश्न का उत्तर दीजिए।",
+   "audio": {
+    "prompt": "vo_g2_prompt",
+    "hint1": "vo_g2_hint1",
+    "hint2": "vo_g2_hint2",
+    "hint3": "vo_g2_hint3",
+    "correct": "vo_g2_correct"
+   },
+   "data": {
+    "mode": "pick",
+    "kind": "सोचकर",
+    "q": "आज क्या है?",
+    "options": [
+     {
+      "t": "स्कूल की छुट्टी",
+      "why": "vo_g2_why1"
+     },
+     {
+      "t": "मेज़ पर केक है",
+      "why": "vo_g2_why2"
+     },
+     {
+      "t": "किसी का जन्मदिन"
+     }
+    ],
+    "answer": "किसी का जन्मदिन",
+    "clue": {
+     "x": 49,
+     "y": 70,
+     "r": 16
+    },
+    "hint3_hand": true,
+    "img": "scn_janmdin",
+    "emoji": "🎂"
+   }
+  },
+  {
+   "id": "G3",
+   "phase": "guided",
+   "eis": "enactive",
+   "type": "PIC_QA",
+   "prompt_hi": "चित्र में सुराग पर टैप कीजिए।",
+   "audio": {
+    "prompt": "vo_g3_prompt",
+    "hint1": "vo_g3_hint1",
+    "hint2": "vo_g3_hint2",
+    "hint3": "vo_g3_hint3",
+    "correct": "vo_g3_correct"
+   },
+   "data": {
+    "mode": "clue",
+    "kind": "सोचकर",
+    "q": "बच्चा बीमार है। चित्र में इसका सुराग कहाँ है? सुराग पर टैप कीजिए।",
+    "hotspots": [
+     {
+      "x": 50,
+      "y": 48,
+      "r": 7,
+      "label": "थर्मामीटर",
+      "ok": true
+     },
+     {
+      "x": 35,
+      "y": 20,
+      "r": 9,
+      "label": "गीला कपड़ा",
+      "ok": true
+     },
+     {
+      "x": 8,
+      "y": 75,
+      "r": 7,
+      "label": "दवा",
+      "ok": true
+     },
+     {
+      "x": 88,
+      "y": 72,
+      "r": 10,
+      "label": "खिलौना गाड़ी",
+      "ok": false,
+      "why": "vo_g3_why4"
+     },
+     {
+      "x": 85,
+      "y": 25,
+      "r": 13,
+      "label": "खिड़की",
+      "ok": false,
+      "why": "vo_g3_why5"
+     }
+    ],
+    "clue": {
+     "x": 50,
+     "y": 48,
+     "r": 7
+    },
+    "hint3_hand": true,
+    "img": "scn_beemar",
+    "emoji": "🤒"
+   }
+  },
+  {
+   "id": "G4",
+   "phase": "guided",
+   "eis": "symbolic",
+   "type": "PIC_QA",
+   "prompt_hi": "चित्र देखकर प्रश्न का उत्तर दीजिए।",
+   "audio": {
+    "prompt": "vo_g4_prompt",
+    "hint1": "vo_g4_hint1",
+    "hint2": "vo_g4_hint2",
+    "hint3": "vo_g4_hint3",
+    "correct": "vo_g4_correct"
+   },
+   "data": {
+    "mode": "pick",
+    "kind": "सोचकर",
+    "q": "लड़की कैसा महसूस कर रही है?",
+    "options": [
+     {
+      "t": "उदास",
+      "why": "vo_g4_why1"
+     },
+     {
+      "t": "खुश"
+     },
+     {
+      "t": "लड़की के पास पदक है",
+      "why": "vo_g4_why3"
+     }
+    ],
+    "answer": "खुश",
+    "clue": {
+     "x": 49,
+     "y": 18,
+     "r": 12
+    },
+    "hint3_hand": true,
+    "img": "scn_medal",
+    "emoji": "🏅"
+   }
+  },
+  {
+   "id": "G5",
+   "phase": "guided",
+   "eis": "symbolic",
+   "type": "SENTENCE_COMPLETE",
+   "prompt_hi": "सही शब्द चुनकर वाक्य पूरा कीजिए।",
+   "audio": {
+    "prompt": "vo_g5_prompt",
+    "hint1": "vo_g5_hint1",
+    "hint2": "vo_g5_hint2",
+    "hint3": "vo_g5_hint3",
+    "correct": "vo_g5_correct"
+   },
+   "data": {
+    "sentence_pre": "बच्ची उदास है क्योंकि उसकी ",
+    "sentence_post": " गिर गई।",
+    "answer": "आइसक्रीम",
+    "hint3_hand": false,
+    "scene_img": "scn_icecream",
+    "scene_emoji": "🍦",
+    "options": [
+     {
+      "word": "किताब",
+      "img": "obj_kitab",
+      "emoji": "📘",
+      "audio": "vo_name_kitab",
+      "sentence_audio": "vo_sent_g5_kitab"
+     },
+     {
+      "word": "आइसक्रीम",
+      "img": "obj_icecream",
+      "emoji": "🍦",
+      "audio": "vo_name_icecream",
+      "sentence_audio": "vo_sent_g5_icecream"
+     },
+     {
+      "word": "टोपी",
+      "img": "obj_topi",
+      "emoji": "🧢",
+      "audio": "vo_name_topi",
+      "sentence_audio": "vo_sent_g5_topi"
+     }
+    ]
+   }
+  },
+  {
+   "id": "G6",
+   "phase": "guided",
+   "eis": "symbolic",
+   "type": "PIC_QA",
+   "prompt_hi": "चित्र देखकर प्रश्न का उत्तर दीजिए।",
+   "audio": {
+    "prompt": "vo_g6_prompt",
+    "hint1": "vo_g6_hint1",
+    "hint2": "vo_g6_hint2",
+    "hint3": "vo_g6_hint3",
+    "correct": "vo_g6_correct"
+   },
+   "data": {
+    "mode": "pick",
+    "kind": "सोचकर",
+    "q": "बच्चा आगे क्या करेगा?",
+    "options": [
+     {
+      "t": "आम टोकरी में रखेगा"
+     },
+     {
+      "t": "स्कूल जाएगा",
+      "why": "vo_g6_why2"
+     },
+     {
+      "t": "पेड़ पर आम लगे हैं",
+      "why": "vo_g6_why3"
+     }
+    ],
+    "answer": "आम टोकरी में रखेगा",
+    "clue": {
+     "x": 57,
+     "y": 82,
+     "r": 14
+    },
+    "hint3_hand": true,
+    "img": "scn_aam_ped",
+    "emoji": "🥭"
+   }
+  },
+  {
+   "id": "G7",
+   "phase": "guided",
+   "eis": "symbolic",
+   "type": "PIC_QA",
+   "prompt_hi": "चित्र देखकर प्रश्न का उत्तर दीजिए।",
+   "audio": {
+    "prompt": "vo_g7_prompt",
+    "hint1": "vo_g7_hint1",
+    "hint2": "vo_g7_hint2",
+    "hint3": "vo_g7_hint3",
+    "correct": "vo_g7_correct"
+   },
+   "data": {
+    "mode": "pick",
+    "kind": "सोचकर",
+    "q": "फ़र्श पर कीचड़ किसने किया?",
+    "options": [
+     {
+      "t": "बिल्ली ने",
+      "why": "vo_g7_why1"
+     },
+     {
+      "t": "बच्चे ने",
+      "why": "vo_g7_why2"
+     },
+     {
+      "t": "कुत्ते ने"
+     }
+    ],
+    "answer": "कुत्ते ने",
+    "clue": {
+     "x": 35,
+     "y": 75,
+     "r": 17
+    },
+    "hint3_hand": true,
+    "img": "scn_kichad",
+    "emoji": "🐾"
+   }
+  },
+  {
+   "id": "G8",
+   "phase": "guided",
+   "eis": "enactive",
+   "type": "PIC_QA",
+   "prompt_hi": "चित्र में सुराग पर टैप कीजिए।",
+   "audio": {
+    "prompt": "vo_g8_prompt",
+    "hint1": "vo_g8_hint1",
+    "hint2": "vo_g8_hint2",
+    "hint3": "vo_g8_hint3",
+    "correct": "vo_g8_correct"
+   },
+   "data": {
+    "mode": "clue",
+    "kind": "सोचकर",
+    "q": "अभी सुबह है। चित्र में इसका सुराग कहाँ है? सुराग पर टैप कीजिए।",
+    "hotspots": [
+     {
+      "x": 85,
+      "y": 22,
+      "r": 12,
+      "label": "उगता सूरज",
+      "ok": true
+     },
+     {
+      "x": 38,
+      "y": 45,
+      "r": 15,
+      "label": "बस्ते वाला बच्चा",
+      "ok": true
+     },
+     {
+      "x": 7,
+      "y": 50,
+      "r": 8,
+      "label": "पेड़",
+      "ok": false,
+      "why": "vo_g8_why3"
+     },
+     {
+      "x": 85,
+      "y": 80,
+      "r": 11,
+      "label": "कुत्ता",
+      "ok": false,
+      "why": "vo_g8_why4"
+     }
+    ],
+    "clue": {
+     "x": 85,
+     "y": 22,
+     "r": 12
+    },
+    "hint3_hand": true,
+    "img": "scn_subah",
+    "emoji": "🌅"
+   }
+  },
+  {
+   "id": "G9",
+   "phase": "guided",
+   "eis": "symbolic",
+   "type": "SENTENCE_COMPLETE",
+   "prompt_hi": "सही शब्द चुनकर वाक्य पूरा कीजिए।",
+   "audio": {
+    "prompt": "vo_g9_prompt",
+    "hint1": "vo_g9_hint1",
+    "hint2": "vo_g9_hint2",
+    "hint3": "vo_g9_hint3",
+    "correct": "vo_g9_correct"
+   },
+   "data": {
+    "sentence_pre": "किसान खुश है क्योंकि उसकी ",
+    "sentence_post": " अच्छी हुई।",
+    "answer": "फसल",
+    "hint3_hand": false,
+    "scene_img": "scn_kisan",
+    "scene_emoji": "🌾",
+    "options": [
+     {
+      "word": "गाय",
+      "img": "obj_gaay",
+      "emoji": "🐄",
+      "audio": "vo_name_gaay",
+      "sentence_audio": "vo_sent_g9_gaay"
+     },
+     {
+      "word": "साइकिल",
+      "img": "obj_cycle",
+      "emoji": "🚲",
+      "audio": "vo_name_cycle",
+      "sentence_audio": "vo_sent_g9_cycle"
+     },
+     {
+      "word": "फसल",
+      "img": "obj_fasal",
+      "emoji": "🌾",
+      "audio": "vo_name_fasal",
+      "sentence_audio": "vo_sent_g9_fasal"
+     }
+    ]
+   }
+  },
+  {
+   "id": "GAME",
+   "phase": "guided",
+   "eis": "enactive",
+   "type": "GAME_FRAME",
+   "prompt_hi": "चित्र जासूस: सही उत्तर दीजिए और पहेली पूरी कीजिए।",
+   "audio": {},
+   "data": {
+    "src": "Swiftee_Chitra_Jasoos/index.html"
+   }
+  },
+  {
+   "id": "CEL",
+   "phase": "guided",
+   "eis": "iconic",
+   "type": "CELEBRATION",
+   "prompt_hi": "बहुत बढ़िया, दोस्त! आपने चित्र देखकर प्रश्नों के उत्तर देना सीख लिया!",
+   "audio": {
+    "prompt": "vo_cel_prompt"
+   },
+   "data": {}
+  }
+ ],
+ "vo_text": {
+  "vo_t1_c1": "कुछ प्रश्नों के उत्तर चित्र में सीधे दिखते हैं। जैसे, क्या है, कौन है, कहाँ है।",
+  "vo_t1_c2": "कुछ प्रश्नों के उत्तर चित्र में सीधे नहीं दिखते। चित्र के सुराग देखकर हम अनुमान लगाते हैं।",
+  "vo_t1_prompt": "आइए, जानें कि चित्र देखकर दो तरह के प्रश्नों के उत्तर कैसे देते हैं।",
+  "vo_t1_rule": "उत्तर हमेशा चित्र को देखकर दीजिए, अपने मन से नहीं।",
+  "vo_t2_q1": "बच्चे के हाथ में क्या है?",
+  "vo_t2_a1": "छाता। यह चित्र में सीधे दिख रहा है।",
+  "vo_t2_q2": "बाहर कैसा मौसम है?",
+  "vo_t2_a2": "बारिश हो रही है। काले बादल और पानी की बूँदें इसका सुराग हैं।",
+  "vo_t2_prompt": "आइए, इस चित्र से दो प्रश्नों के उत्तर दें।",
+  "vo_t2_summary": "पहले प्रश्न का उत्तर चित्र में दिखता है। दूसरे प्रश्न का उत्तर हमने सुराग देखकर सोचा।",
+  "vo_t3_q1": "थाली में क्या है?",
+  "vo_t3_a1": "करेला। यह थाली में दिख रहा है।",
+  "vo_t3_q2": "बच्चे को करेला कैसा लग रहा है?",
+  "vo_t3_a2": "मुझे करेला अच्छा लगता है, पर यह मेरा मन है। चित्र में बच्चे ने मुँह बनाया है और थाली दूर कर रहा है। इसलिए उसे करेला अच्छा नहीं लग रहा।",
+  "vo_t3_prompt": "आइए, एक और चित्र देखें।",
+  "vo_t3_summary": "उत्तर अपने मन से नहीं, चित्र के सुराग देखकर दीजिए।",
+  "vo_g1_why2": "किताब चित्र में नहीं है। चित्र ध्यान से देखिए।",
+  "vo_g1_why3": "गेंद चित्र में नहीं है। चित्र ध्यान से देखिए।",
+  "vo_g1_prompt": "चित्र देखिए। मेज़ पर क्या रखा है?",
+  "vo_g1_hint1": "फिर से चित्र ध्यान से देखिए।",
+  "vo_g1_hint2": "मेज़ के बीच में देखिए।",
+  "vo_g1_hint3": "मेज़ पर केक रखा है। केक पर टैप कीजिए।",
+  "vo_g1_correct": "शाबाश! मेज़ पर केक रखा है।",
+  "vo_g2_why1": "यह आप अपने मन से सोच रहे हैं। चित्र में इसका कोई सुराग नहीं है।",
+  "vo_g2_why2": "यह चित्र में दिखता है, पर यह इस प्रश्न का उत्तर नहीं है।",
+  "vo_g2_prompt": "चित्र देखिए। आज क्या है?",
+  "vo_g2_hint1": "फिर से चित्र ध्यान से देखिए।",
+  "vo_g2_hint2": "मोमबत्ती वाला केक, टोपी और गुब्बारे देखिए।",
+  "vo_g2_hint3": "आज किसी का जन्मदिन है। इस उत्तर पर टैप कीजिए।",
+  "vo_g2_correct": "शाबाश! केक, टोपी और गुब्बारे बताते हैं कि आज जन्मदिन है।",
+  "vo_g3_why4": "खिलौना गाड़ी से बीमारी का पता नहीं चलता।",
+  "vo_g3_why5": "खिड़की से बीमारी का पता नहीं चलता।",
+  "vo_g3_prompt": "बच्चा बीमार है। चित्र में इसका सुराग कहाँ है? सुराग पर टैप कीजिए।",
+  "vo_g3_hint1": "फिर से चित्र ध्यान से देखिए।",
+  "vo_g3_hint2": "बीमार होने पर कौन-सी चीज़ें काम आती हैं? चित्र में ढूँढिए।",
+  "vo_g3_hint3": "बच्चे के मुँह में थर्मामीटर है। उस पर टैप कीजिए।",
+  "vo_g3_correct": "शाबाश! थर्मामीटर और दवा बताते हैं कि बच्चा बीमार है।",
+  "vo_g4_why1": "लड़की के चेहरे को देखिए। वह उदास नहीं है।",
+  "vo_g4_why3": "यह चित्र में दिखता है, पर यह इस प्रश्न का उत्तर नहीं है।",
+  "vo_g4_prompt": "चित्र देखिए। लड़की कैसा महसूस कर रही है?",
+  "vo_g4_hint1": "फिर से चित्र ध्यान से देखिए।",
+  "vo_g4_hint2": "लड़की का चेहरा और उसका पदक देखिए।",
+  "vo_g4_hint3": "लड़की खुश है। खुश पर टैप कीजिए।",
+  "vo_g4_correct": "शाबाश! लड़की पदक जीतकर खुश है।",
+  "vo_name_kitab": "किताब",
+  "vo_sent_g5_kitab": "बच्ची उदास है क्योंकि उसकी किताब गिर गई।",
+  "vo_name_icecream": "आइसक्रीम",
+  "vo_sent_g5_icecream": "बच्ची उदास है क्योंकि उसकी आइसक्रीम गिर गई।",
+  "vo_name_topi": "टोपी",
+  "vo_sent_g5_topi": "बच्ची उदास है क्योंकि उसकी टोपी गिर गई।",
+  "vo_g5_prompt": "चित्र देखकर सही शब्द चुनकर वाक्य पूरा कीजिए। शब्द को खाली जगह में डालिए।",
+  "vo_g5_hint1": "फिर से देखिए। चित्र देखकर सही शब्द चुनकर वाक्य पूरा कीजिए।",
+  "vo_g5_hint2": "चित्र देखकर सही शब्द चुनकर वाक्य पूरा कीजिए।",
+  "vo_g5_hint3": "चित्र में बच्ची की आइसक्रीम ज़मीन पर गिरी है। आइसक्रीम शब्द को खाली जगह में डालिए।",
+  "vo_g5_correct": "शाबाश! बच्ची उदास है क्योंकि उसकी आइसक्रीम गिर गई।",
+  "vo_g6_why2": "यह आप अपने मन से सोच रहे हैं। चित्र में इसका कोई सुराग नहीं है।",
+  "vo_g6_why3": "यह चित्र में दिखता है, पर यह इस प्रश्न का उत्तर नहीं है।",
+  "vo_g6_prompt": "चित्र देखिए। बच्चा आगे क्या करेगा?",
+  "vo_g6_hint1": "फिर से चित्र ध्यान से देखिए।",
+  "vo_g6_hint2": "बच्चे की खाली टोकरी और ज़मीन पर गिरे आम देखिए।",
+  "vo_g6_hint3": "बच्चा आम टोकरी में रखेगा। इस उत्तर पर टैप कीजिए।",
+  "vo_g6_correct": "शाबाश! खाली टोकरी और गिरे आम बताते हैं कि बच्चा आम उठाएगा।",
+  "vo_g7_why1": "बिल्ली तो साफ़ है और सो रही है।",
+  "vo_g7_why2": "यह आप अपने मन से सोच रहे हैं। चित्र में इसका कोई सुराग नहीं है।",
+  "vo_g7_prompt": "चित्र देखिए। फ़र्श पर कीचड़ किसने किया?",
+  "vo_g7_hint1": "फिर से चित्र ध्यान से देखिए।",
+  "vo_g7_hint2": "फ़र्श पर पैरों के निशान देखिए। ये किसके पंजों जैसे हैं?",
+  "vo_g7_hint3": "कुत्ते ने कीचड़ किया। इस उत्तर पर टैप कीजिए।",
+  "vo_g7_correct": "शाबाश! पंजों के निशान और कीचड़ से सना कुत्ता इसका सुराग हैं।",
+  "vo_g8_why3": "पेड़ तो दिन और रात, दोनों में दिखता है।",
+  "vo_g8_why4": "कुत्ते से समय का पता नहीं चलता।",
+  "vo_g8_prompt": "अभी सुबह है। चित्र में इसका सुराग कहाँ है? सुराग पर टैप कीजिए।",
+  "vo_g8_hint1": "फिर से चित्र ध्यान से देखिए।",
+  "vo_g8_hint2": "आसमान की ओर देखिए।",
+  "vo_g8_hint3": "उगता हुआ सूरज बताता है कि सुबह है। सूरज पर टैप कीजिए।",
+  "vo_g8_correct": "शाबाश! उगता सूरज बताता है कि अभी सुबह है।",
+  "vo_name_gaay": "गाय",
+  "vo_sent_g9_gaay": "किसान खुश है क्योंकि उसकी गाय अच्छी हुई।",
+  "vo_name_cycle": "साइकिल",
+  "vo_sent_g9_cycle": "किसान खुश है क्योंकि उसकी साइकिल अच्छी हुई।",
+  "vo_name_fasal": "फसल",
+  "vo_sent_g9_fasal": "किसान खुश है क्योंकि उसकी फसल अच्छी हुई।",
+  "vo_g9_prompt": "चित्र देखकर सही शब्द चुनकर वाक्य पूरा कीजिए। शब्द को खाली जगह में डालिए।",
+  "vo_g9_hint1": "फिर से देखिए। चित्र देखकर सही शब्द चुनकर वाक्य पूरा कीजिए।",
+  "vo_g9_hint2": "चित्र देखकर सही शब्द चुनकर वाक्य पूरा कीजिए।",
+  "vo_g9_hint3": "चित्र में किसान के खेत में अच्छी फसल है। फसल शब्द को खाली जगह में डालिए।",
+  "vo_g9_correct": "शाबाश! किसान खुश है क्योंकि उसकी फसल अच्छी हुई।",
+  "vo_cel_prompt": "बहुत बढ़िया, दोस्त! आपने चित्र देखकर प्रश्नों के उत्तर देना सीख लिया!",
+  "vo_landing": "हेलो दोस्त! मैं हूँ स्विफ्टी। आज हम चित्र को ध्यान से देखेंगे, और उससे जुड़े प्रश्नों के उत्तर देंगे।",
+  "vo_try_again": "एक बार फिर सुनिए।",
+  "vo_pt_tutorial": "चलिए, शुरू करें!",
+  "vo_ld_kya": "क्या?",
+  "vo_ld_kaun": "कौन?",
+  "vo_ld_kahan": "कहाँ?",
+  "vo_ld_kyon": "क्यों?",
+  "vo_nav_nudge": "इस बटन पर टैप कीजिए।"
+ }
+}
