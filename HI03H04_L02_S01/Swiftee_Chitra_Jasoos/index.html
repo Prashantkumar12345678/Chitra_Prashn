@@ -96,6 +96,14 @@ html,body{ margin:0; height:100%; overflow:hidden; background:#dbb98e; font-fami
 .pc.open{ opacity:.25; pointer-events:none; }
 .pc.got{ pointer-events:none; }
 #board.done .pc{ filter:none; }
+#world.assembling #right{ top:calc(var(--stage-top) + 104px); transform:translateX(-50%) scale(.9); }
+#assemblyHelp{ position:absolute; top:calc(var(--stage-top) + 31px); left:50%; translate:-50% 0;
+  width:max-content; max-width:94%; padding:8px 26px; border-radius:16px; background:#fff5e3;
+  color:var(--navy); font:800 29px/1.3 var(--font); text-align:center; }
+.pc.loose .pf{ pointer-events:auto; cursor:grab; touch-action:none; }
+.pc.loose .pf:focus-visible, .pc.selected .pf{ filter:brightness(1.14); }
+.pc.selected{ z-index:4; filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 7px #144789); }
+.pc.dragging .pf{ cursor:grabbing; }
 
 /* sparkles + confetti */
 .spark{ position:fixed; z-index:60; pointer-events:none; color:var(--gold); font-size:26px; animation:sparkUp 1.1s ease-out both; }
@@ -124,11 +132,10 @@ html,body{ margin:0; height:100%; overflow:hidden; background:#dbb98e; font-fami
 #gameTitle{ overflow:hidden; background:none; backdrop-filter:none; pointer-events:none; }
 #gameTitleLogo{ position:absolute; top:calc(var(--stage-top) + 95px); left:50%; transform:translateX(-50%); margin:0; }
 #gameTitleLogo img{ display:block; width:550px; height:auto; filter:drop-shadow(0 8px 16px #17425733); }
-#finale{ background:rgba(8,40,90,.55); }
-#finaleBoard{ border-radius:24px; overflow:hidden; border:8px solid #fff; box-shadow:0 20px 60px rgba(0,0,0,.4); width:800px; height:600px; }
-#finaleBoard img{ width:100%; height:100%; object-fit:cover; }
-#finaleTxt{ position:absolute; top:24px; left:0; right:0; text-align:center; font:800 64px/1 var(--font); color:#fff; -webkit-text-stroke:3px #0b3d8c; paint-order:stroke;
-  text-shadow:0 0 30px #ffd76a; animation:cardIn .6s .5s both; z-index:2; }
+#finale{ background:#142515; backdrop-filter:none; }
+#finaleImg, #finaleVideo{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+#finaleVideo{ background:#142515; }
+#finalePlay{ position:absolute; bottom:8%; }
 
 #teacherBtn{ position:absolute; right:22px; bottom:18px; z-index:45; font:800 22px/1 var(--font); background:#fff; color:var(--navy); border:3px solid var(--rim);
   border-radius:999px; padding:12px 20px; cursor:pointer; display:none; }
@@ -155,6 +162,7 @@ html,body{ margin:0; height:100%; overflow:hidden; background:#dbb98e; font-fami
   <div id="deskSurface" aria-hidden="true"></div>
   <div id="prompt" tabindex="-1" aria-live="polite"></div>
   <div id="right"><div id="board"></div></div>
+  <div id="assemblyHelp" hidden>टुकड़ों की जगह बदलकर चित्र पूरा कीजिए।</div>
   <section id="qpanel" aria-labelledby="qtext">
     <svg id="questionShape" viewBox="-64 -64 1296 728" aria-hidden="true"><path></path></svg>
     <div id="questionBody">
@@ -166,7 +174,11 @@ html,body{ margin:0; height:100%; overflow:hidden; background:#dbb98e; font-fami
   <section class="over" id="gameTitle" aria-labelledby="gameTitleLogo">
     <h1 id="gameTitleLogo"><img src="assets/Art/title_sticker.webp" alt="चित्र जासूस"></h1>
   </section>
-  <div class="over hidden" id="finale"><div id="finaleTxt">पहेली पूरी! 🎉</div><div id="finaleBoard"><img id="finaleImg" alt=""></div></div>
+  <section class="over hidden" id="finale" aria-label="पहेली पूरी!">
+    <img id="finaleImg" alt="बगीचे में खेलते बच्चे">
+    <video id="finaleVideo" preload="none" playsinline hidden></video>
+    <button id="finalePlay" class="go" hidden>वीडियो चलाएँ ▶</button>
+  </section>
   <div class="over hidden" id="end"><div class="card">
     <img class="hero" id="endHero" alt="">
     <h1 class="title-txt" id="endTitle" style="font-size:58px"></h1>
@@ -276,7 +288,13 @@ function faceStyle(f, c, r){
   f.style.backgroundImage = "url(" + PUZ + ")";
   f.style.backgroundSize = BW + "px auto";
   f.style.backgroundPosition = (PAD - c * CW) + "px " + (PAD - r * CH) + "px";
-  f.style.clipPath = 'path("' + piecePath(c, r, PAD, PAD) + '")';
+}
+function positionPiece(piece, slot){
+  const c = slot % COLS, r = Math.floor(slot / COLS);
+  piece.dataset.slot = slot;
+  piece.style.left = (c * CW - PAD) + "px";
+  piece.style.top = (r * CH - PAD) + "px";
+  piece.firstElementChild.style.clipPath = 'path("' + piecePath(c, r, PAD, PAD) + '")';
 }
 function makePiece(i){
   const c = i % COLS, r = (i / COLS) | 0, w = document.createElement("div");
@@ -284,9 +302,8 @@ function makePiece(i){
   w.style.setProperty("--paper", COLORS[i][0]);
   w.style.setProperty("--paper-edge", COLORS[i][1]);
   w.style.width = (CW + PAD * 2) + "px"; w.style.height = (CH + PAD * 2) + "px";
-  w.style.left = (c * CW - PAD) + "px"; w.style.top = (r * CH - PAD) + "px";
   const f = document.createElement("div"); f.className = "pf"; faceStyle(f, c, r); f.innerHTML = '<span class="qm">?</span>';
-  w.appendChild(f); $("board").appendChild(w);
+  w.appendChild(f); positionPiece(w, i); $("board").appendChild(w);
   return w;
 }
 function buildPieces(){
@@ -339,9 +356,11 @@ async function breakApart(){
   }
   b.replaceChildren();
   pcs = buildPieces();
+  const order = shuffle(pcs.map((_, i) => i));
+  order.forEach((i, n) => positionPiece(pcs[i], order[(n + 1) % order.length]));
   if(showMotion){
     sfx("sfx_gm_piece_fly", .45);
-    await Promise.all(pcs.map(spinPieceIntoPlace));
+    await Promise.all(pcs.map(piece => spinPieceIntoPlace(piece, Number(piece.dataset.slot))));
     sfx("sfx_gm_piece_snap", .45);
   }
   pcs.forEach(p => {
@@ -375,7 +394,7 @@ async function openPiece(p){
   pcs.forEach(x => x.classList.remove("ask"));
   p.classList.add("open");
   openSlot = p;
-  setQuestionPiece(+p.dataset.i);
+  setQuestionPiece(+p.dataset.slot);
   const panel = $("qpanel"), body = $("questionBody");
   panel.classList.add("on");
   body.hidden = true;
@@ -529,17 +548,143 @@ async function advance(){
   $("hand").style.display = "none";
   await closePiece(); idx++;
   if(idx < ORDER.length){ say("pick", ()=>{ busy = false; pcs.forEach(p =>{ if(p.classList.contains("q")) p.classList.add("ask"); }); }); }
-  else finale();
+  else assemblePuzzle();
+}
+
+/* ---------------------------------------------------------------- put the unlocked picture pieces back together */
+function assemblePuzzle(){
+  boardReady = false;
+  const board = $("board"), help = $("assemblyHelp");
+  world.classList.add("assembling");
+  help.hidden = false;
+  $("prompt").textContent = help.textContent;
+  say(help.textContent);
+  let selected = null, drag = null, finished = false;
+
+  function select(piece){
+    selected?.classList.remove("selected");
+    selected?.firstElementChild.setAttribute("aria-pressed", "false");
+    selected = piece;
+    selected?.classList.add("selected");
+    selected?.firstElementChild.setAttribute("aria-pressed", "true");
+  }
+
+  function swap(piece, target){
+    const origin = Number(piece.dataset.slot);
+    select(null);
+    if(target === origin) return;
+    const other = pcs.find(p => Number(p.dataset.slot) === target);
+    positionPiece(other, origin);
+    positionPiece(piece, target);
+    sfx("sfx_gm_piece_snap", .65);
+    if(pcs.every(p => p.dataset.i === p.dataset.slot)){
+      finished = true;
+      pcs.forEach(p => {
+        p.classList.remove("loose");
+        p.firstElementChild.tabIndex = -1;
+      });
+      help.hidden = true;
+      finale();
+    }
+  }
+
+  for(const piece of pcs){
+    const face = piece.firstElementChild;
+    piece.classList.add("loose");
+    face.tabIndex = 0;
+    face.setAttribute("role", "button");
+    face.setAttribute("aria-label", `चित्र का टुकड़ा ${Number(piece.dataset.i) + 1}`);
+    face.setAttribute("aria-pressed", "false");
+    function tap(){
+      if(finished) return;
+      if(selected && selected !== piece) swap(selected, Number(piece.dataset.slot));
+      else select(selected === piece ? null : piece);
+    }
+    face.onkeydown = e => {
+      if(e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      tap();
+    };
+    face.onpointerdown = e => {
+      if(finished || drag || !e.isPrimary || e.button !== 0) return;
+      face.focus({preventScroll:true});
+      drag = {piece, id:e.pointerId, x:e.clientX, y:e.clientY, moved:false};
+      face.setPointerCapture(e.pointerId);
+    };
+    face.onpointermove = e => {
+      if(drag?.piece !== piece || drag.id !== e.pointerId) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if(!drag.moved && Math.hypot(dx, dy) < 5) return;
+      drag.moved = true;
+      select(piece);
+      piece.classList.add("dragging");
+      const scale = board.getBoundingClientRect().width / BW;
+      piece.style.transform = `translate(${dx / scale}px,${dy / scale}px)`;
+    };
+    function release(e){
+      if(drag?.piece !== piece || drag.id !== e.pointerId) return;
+      const {moved} = drag;
+      drag = null;
+      piece.classList.remove("dragging");
+      piece.style.transform = "";
+      if(e.type !== "pointerup"){ select(null); return; }
+      if(!moved){ tap(); return; }
+      const rect = board.getBoundingClientRect();
+      const col = Math.floor((e.clientX - rect.left) / rect.width * COLS);
+      const row = Math.floor((e.clientY - rect.top) / rect.height * ROWS);
+      if(col >= 0 && col < COLS && row >= 0 && row < ROWS) swap(piece, row * COLS + col);
+      else select(null);
+    }
+    face.onpointerup = face.onpointercancel = face.onlostpointercapture = release;
+  }
 }
 
 /* ---------------------------------------------------------------- the end */
-function finale(){
-  busy = true; $("board").classList.add("done");
-  setTimeout(()=>{
-    $("finaleImg").src = PUZ;
-    $("finale").classList.remove("hidden"); sfx("sfx_gm_puzzle_done", .75); sfx("sfx_scn_puzzle_picture", .4); confetti(110);
-    say("puzzle_done", ()=> setTimeout(endScreen, 1400));
-  }, 900);
+async function finale(){
+  busy = true;
+  const board = $("board"), overlay = $("finale"), picture = $("finaleImg");
+  const video = $("finaleVideo"), playButton = $("finalePlay");
+  board.classList.add("done");
+  $("prompt").textContent = "पहेली पूरी हो गई!";
+  picture.src = PUZ;
+  video.hidden = true;
+  playButton.hidden = true;
+  video.onplaying = video.onended = video.onerror = null;
+  video.src = "assets/Video/playground-final.mp4";
+  video.preload = "auto";
+  video.load();
+
+  await new Promise(resolve => say("puzzle_done", resolve));
+  await wait(900);
+  if(bgm) bgm.pause();
+  const from = wRect(board);
+  overlay.classList.remove("hidden");
+  if(!reduceMotion.matches){
+    const width = Math.min(world.clientWidth, world.clientHeight * BW / BH);
+    const scale = from.w / width;
+    const x = from.x + from.w / 2 - world.clientWidth / 2;
+    const y = from.y + from.h / 2 - world.clientHeight / 2;
+    const timing = {duration:750, easing:"ease-in-out", fill:"none"};
+    await Promise.all([
+      play(picture, [{transform:`translate(${x}px,${y}px) scale(${scale})`}, {transform:"none"}], timing),
+      play(overlay, [{backgroundColor:"transparent"}, {backgroundColor:"#142515"}], timing)
+    ]);
+  }
+  await wait(400);
+
+  video.onplaying = () => { video.hidden = false; playButton.hidden = true; };
+  video.onended = endScreen;
+  video.onerror = endScreen;
+  const startVideo = () => video.play().catch(error => {
+    if(error.name === "NotAllowedError"){
+      playButton.hidden = false;
+      playButton.focus();
+    }
+  });
+  playButton.onclick = startVideo;
+  if(video.error){ endScreen(); return; }
+  video.muted = muted;
+  await startVideo();
 }
 function endScreen(){
   $("finale").classList.add("hidden");
@@ -573,11 +718,15 @@ let boardReady = false;
 async function begin(){
   const fromTitle = world.classList.contains("at-title");
   const title = $("gameTitle");
+  if(bgm){
+    bgm.pause();
+    bgm = null;
+  }
   $("end").classList.add("hidden"); $("teacher").style.display = "none"; $("teacherBtn").style.display = "none";
   buildOrder(); idx = 0; results = []; WR = new Map(); pcs = []; busy = true; boardReady = false;
   openSlot = null;
   $("qpanel").classList.remove("on");
-  world.classList.remove("question-open");
+  world.classList.remove("question-open", "assembling");
   $("prompt").textContent = "यह चित्र ध्यान से देखिए।";
   startBgm();
   const zoom = fromTitle && !reduceMotion.matches;
@@ -622,7 +771,7 @@ if(REVIEW){
     stopVoice();
     if(k === "prev" || k === "next"){
       idx = Math.max(0, Math.min(ORDER.length - 1, idx + (k === "next" ? 1 : -1)));
-      setQuestionPiece(openSlot ? +openSlot.dataset.i : idx);
+      setQuestionPiece(openSlot ? +openSlot.dataset.slot : idx);
       $("qpanel").classList.add("on");
       $("questionBody").hidden = false;
       world.classList.add("question-open");
