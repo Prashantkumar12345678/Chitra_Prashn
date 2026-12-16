@@ -143,25 +143,14 @@
    "vo_g6_hint2": "assets/Audio/vo_g6_hint2.ogg",
    "vo_g6_hint3": "assets/Audio/vo_g6_hint3.ogg",
    "vo_g6_prompt": "assets/Audio/vo_g6_prompt.ogg",
-   "vo_g7_correct": "assets/Audio/vo_g7_correct.ogg",
-   "vo_g7_hint1": "assets/Audio/vo_g7_hint1.ogg",
-   "vo_g7_hint2": "assets/Audio/vo_g7_hint2.ogg",
-   "vo_g7_hint3": "assets/Audio/vo_g7_hint3.ogg",
-   "vo_g7_prompt": "assets/Audio/vo_g7_prompt.ogg",
    "vo_landing": "assets/Audio/vo_landing.ogg",
    "vo_ld_kahan": "assets/Audio/vo_ld_kahan.ogg",
    "vo_ld_kaun": "assets/Audio/vo_ld_kaun.ogg",
    "vo_ld_kya": "assets/Audio/vo_ld_kya.ogg",
    "vo_ld_kyon": "assets/Audio/vo_ld_kyon.ogg",
-   "vo_name_icecream": "assets/Audio/vo_name_icecream.ogg",
-   "vo_name_kitab": "assets/Audio/vo_name_kitab.ogg",
-   "vo_name_topi": "assets/Audio/vo_name_topi.ogg",
    "vo_nav_nudge": "assets/Audio/vo_nav_nudge.ogg",
    "vo_pt_guided": "assets/Audio/vo_pt_guided.ogg",
    "vo_pt_tutorial": "assets/Audio/vo_pt_tutorial.ogg",
-   "vo_sent_g5_icecream": "assets/Audio/vo_sent_g5_icecream.ogg",
-   "vo_sent_g5_kitab": "assets/Audio/vo_sent_g5_kitab.ogg",
-   "vo_sent_g5_topi": "assets/Audio/vo_sent_g5_topi.ogg",
    "vo_t1_c1": "assets/Audio/vo_t1_c1.ogg",
    "vo_t1_c2": "assets/Audio/vo_t1_c2.ogg",
    "vo_t1_prompt": "assets/Audio/vo_t1_prompt.ogg",
@@ -247,17 +236,6 @@
    "vo_g6_hint1": "चित्र ध्यान से देखिए।",
    "vo_g6_hint2": "खुश, उदास, रोता हुआ।",
    "vo_g6_hint3": "चित्र में बच्चा उदास दिख रहा है। यह सही उत्तर है, इस पर टैप कीजिए।",
-   "vo_g7_prompt": "चित्र देखकर सही शब्द चुनकर वाक्य पूरा कीजिए। शब्द को खाली जगह में डालिए।",
-   "vo_g7_hint1": "फिर से देखिए। चित्र देखकर सही शब्द चुनकर वाक्य पूरा कीजिए।",
-   "vo_g7_hint3": "चित्र में बच्ची की आइसक्रीम ज़मीन पर गिरी है। आइसक्रीम शब्द को खाली जगह में डालिए।",
-   "vo_g7_correct": "शाबाश! बच्ची उदास है क्योंकि उसकी आइसक्रीम गिर गई।",
-   "vo_g7_hint2": "बच्ची उदास है क्योंकि उसकी आइसक्रीम गिर गई।",
-   "vo_name_kitab": "किताब",
-   "vo_sent_g5_kitab": "बच्ची उदास है क्योंकि उसकी किताब गिर गई।",
-   "vo_name_icecream": "आइसक्रीम",
-   "vo_sent_g5_icecream": "बच्ची उदास है क्योंकि उसकी आइसक्रीम गिर गई।",
-   "vo_name_topi": "टोपी",
-   "vo_sent_g5_topi": "बच्ची उदास है क्योंकि उसकी टोपी गिर गई।",
    "vo_try_again": "एक बार फिर सुनिए।",
    "vo_pt_tutorial": "चलिए, शुरू करें!",
    "vo_ld_kya": "क्या?",
@@ -272,12 +250,8 @@
   },
   "image": {
    "obj_aankh": "assets/Images/obj_aankh.webp",
-   "obj_icecream": "assets/Images/obj_icecream.webp",
-   "obj_kitab": "assets/Images/obj_kitab.webp",
    "obj_soch": "assets/Images/obj_soch.webp",
-   "obj_topi": "assets/Images/obj_topi.webp",
    "scn_gamla": "assets/Images/scn_gamla.webp",
-   "scn_icecream": "assets/Images/scn_icecream.webp",
    "scn_kapde_layers": "assets/Images/scn_kapde_layers.webp",
    "scn_patang_ped": "assets/Images/scn_patang_ped.webp"
   },
@@ -301,12 +275,14 @@
      {
       "kind": "देखकर",
       "q": "माँ तार से क्या उतार रही हैं?",
-      "motion": "scn_kapde_layers_taar",
       "a": "कपड़े",
       "clue": {
        "x": 63,
        "y": 49,
-       "r": 10
+       "r": 10,
+       "stickers": [
+        "neeli-shirt"
+       ]
       },
       "audio_q": "vo_t2_q1",
       "audio_a": "vo_t2_a1",
@@ -321,12 +297,14 @@
      {
       "kind": "सोचकर",
       "q": "बाहर कैसा मौसम है?",
-      "motion": "scn_kapde_layers_mausam",
       "a": "बारिश का मौसम",
       "clue": {
-       "x": 64,
-       "y": 18,
-       "r": 12
+       "x": 66,
+       "y": 20,
+       "r": 8,
+       "stickers": [
+        "chhote-baadal"
+       ]
       },
       "audio_q": "vo_t2_q2",
       "audio_a": "vo_t2_a2"
@@ -354,13 +332,14 @@
      {
       "kind": "सोचकर",
       "q": "माँ जल्दी-जल्दी कपड़े क्यों उतार रही हैं?",
-      "motion": "scn_kapde_layers_utaarti",
-      "hold_motion": true,
       "a": "कपड़ों को बारिश में भीगने से बचाने के लिए।",
       "clue": {
-       "x": 68,
-       "y": 22,
-       "r": 15.5
+       "x": 72,
+       "y": 21,
+       "r": 8,
+       "stickers": [
+        "chhote-baadal"
+       ]
       },
       "audio_q": "vo_t3_q1",
       "audio_a": "vo_t3_a1",
@@ -440,7 +419,10 @@
     "clue": {
      "x": 43,
      "y": 79,
-     "r": 8.8
+     "r": 8.8,
+     "stickers": [
+      "toota-gamla-alag"
+     ]
     },
     "hint3_hand": true,
     "img": "scn_gamla",
@@ -480,7 +462,10 @@
     "clue": {
      "x": 29,
      "y": 80,
-     "r": 5.9
+     "r": 5.9,
+     "stickers": [
+      "football"
+     ]
     },
     "hint3_hand": true,
     "img": "scn_gamla",
@@ -520,7 +505,11 @@
     "clue": {
      "x": 72,
      "y": 63,
-     "r": 12.4
+     "r": 12.4,
+     "stickers": [
+      "jhaadu",
+      "mitti"
+     ]
     },
     "hint3_hand": true,
     "img": "scn_gamla",
@@ -649,49 +638,43 @@
    }
   },
   {
-   "id": "G7",
+   "id": "G6D",
    "phase": "guided",
    "eis": "symbolic",
-   "type": "SENTENCE_COMPLETE",
-   "prompt_hi": "सही शब्द चुनकर वाक्य पूरा कीजिए।",
+   "type": "PIC_QA",
+   "prompt_hi": "चित्र में बच्चा कैसा दिख रहा है?",
    "audio": {
-    "prompt": "vo_g7_prompt",
-    "hint1": "vo_g7_hint1",
-    "hint2": "vo_g7_hint2",
-    "hint3": "vo_g7_hint3",
-    "correct": "vo_g7_correct"
+    "prompt": "vo_g6_prompt",
+    "hint1": "vo_g6_hint1",
+    "hint2": "vo_g6_hint2",
+    "hint3": "vo_g6_hint3",
+    "correct": "vo_g6_correct"
    },
    "data": {
-    "sentence_pre": "बच्ची उदास है क्योंकि उसकी ",
-    "sentence_post": " गिर गई।",
-    "answer": "आइसक्रीम",
-    "hint3_hand": false,
-    "picture_qa_layout": true,
-    "scene_img": "scn_icecream",
-    "scene_emoji": "🍦",
+    "mode": "pick",
+    "kind": "सोचकर",
+    "q": "चित्र में बच्चा कैसा दिख रहा है?",
     "options": [
      {
-      "word": "किताब",
-      "img": "obj_kitab",
-      "emoji": "📘",
-      "audio": "vo_name_kitab",
-      "sentence_audio": "vo_sent_g5_kitab"
+      "t": "खुश"
      },
      {
-      "word": "आइसक्रीम",
-      "img": "obj_icecream",
-      "emoji": "🍦",
-      "audio": "vo_name_icecream",
-      "sentence_audio": "vo_sent_g5_icecream"
+      "t": "उदास"
      },
      {
-      "word": "टोपी",
-      "img": "obj_topi",
-      "emoji": "🧢",
-      "audio": "vo_name_topi",
-      "sentence_audio": "vo_sent_g5_topi"
+      "t": "रोता हुआ"
      }
     ],
+    "answer": "उदास",
+    "clue": {
+     "x": 42,
+     "y": 57,
+     "r": 6.2
+    },
+    "hint3_hand": true,
+    "img": "scn_patang_ped",
+    "emoji": "😟",
+    "layout": "picture_centre",
     "auto_next": true
    }
   },
@@ -703,7 +686,7 @@
    "prompt_hi": "आइए अब चित्र देखकर इन प्रश्नों के उत्तर दीजिए और चित्र पहेली सुलझाइए।",
    "audio": {},
    "data": {
-    "src": "Swiftee_Chitra_Jasoos/index.html?v=ff11275414ea",
+    "src": "Swiftee_Chitra_Jasoos/index.html?v=7d62dfa60645",
     "auto_next": true
    }
   },
@@ -719,164 +702,6 @@
    "data": {}
   }
  ],
- "picture_motion": {},
- "clue_stickers": {
-  "T1": {
-   "देखकर": "t1-dekhkar",
-   "सोचकर": "t1-sochkar"
-  },
-  "G7": {
-   "आइसक्रीम": "g5-icecream"
-  },
-  "A1": {
-   "गुब्बारा": "a1-gubbara"
-  },
-  "A3": {
-   "खाना": "a3-khana"
-  },
-  "B1": {
-   "उसे चोट लगी है।": "b1-chot"
-  },
-  "B2": {
-   "उसे नींद आ रही है।": "b2-neend"
-  },
-  "B3": {
-   "बहुत ठंड हो रही है।": "b3-thand"
-  },
-  "B4": {
-   "बच्चा गीले फर्श पर फिसल सकता है।": "b4-geela-farsh"
-  },
-  "T2": {
-   "कपड़े": "t2-kapde",
-   "बारिश का मौसम": "t2-baarish-mausam"
-  },
-  "T3": {
-   "कपड़ों को बारिश में भीगने से बचाने के लिए।": "t3-bheegne-se-bachana"
-  },
-  "G1": {
-   "गमला": "g1-gamla"
-  },
-  "G2": {
-   "फुटबॉल": "g2-football"
-  },
-  "G3": {
-   "बिखरी मिट्टी और गमले के टुकड़े साफ़ करने के लिए।": "g3-jhaadu-safai"
-  },
-  "G4": {
-   "पेड़ की डाल पर": "g4-patang-daal"
-  },
-  "G5": {
-   "चरखी": "g5-charkhi"
-  },
-  "G6": {
-   "उदास": "g6-udaas"
-  },
-  "A2": {
-   "बिल्ली": "a2-billi"
-  }
- },
- "pic_anims": {
-  "ld_kahan": {
-   "ms": 4286,
-   "once": false,
-   "board": [
-    15.3,
-    65.5,
-    69.8,
-    30.0
-   ]
-  },
-  "ld_kaun": {
-   "ms": 4286,
-   "once": false,
-   "board": [
-    18.3,
-    63.3,
-    62.2,
-    31.4
-   ]
-  },
-  "ld_kya": {
-   "ms": 4286,
-   "once": false,
-   "board": [
-    14.7,
-    55.7,
-    68.1,
-    38.8
-   ]
-  },
-  "ld_kyon": {
-   "ms": 4286,
-   "once": false,
-   "board": [
-    12.3,
-    71.2,
-    70.3,
-    25.7
-   ]
-  },
-  "obj_aankh": {
-   "ms": 4286,
-   "once": false
-  },
-  "obj_icecream": {
-   "ms": 4286,
-   "once": false
-  },
-  "obj_kitab": {
-   "ms": 4286,
-   "once": false
-  },
-  "obj_soch": {
-   "ms": 4286,
-   "once": false
-  },
-  "obj_topi": {
-   "ms": 4286,
-   "once": false
-  },
-  "scn_gamla": {
-   "ms": 2583,
-   "once": true
-  },
-  "scn_icecream": {
-   "ms": 2583,
-   "once": true
-  },
-  "scn_kapde": {
-   "ms": 2583,
-   "once": true
-  },
-  "scn_kapde_layers_mausam": {
-   "ms": 2583,
-   "once": true
-  },
-  "scn_kapde_layers_taar": {
-   "ms": 2583,
-   "once": true
-  },
-  "scn_kapde_layers_utaarti": {
-   "ms": 2583,
-   "once": true
-  },
-  "scn_kapde_mausam": {
-   "ms": 2583,
-   "once": true
-  },
-  "scn_kapde_taar": {
-   "ms": 2583,
-   "once": true
-  },
-  "scn_kapde_utaarti": {
-   "ms": 2583,
-   "once": true
-  },
-  "scn_patang_ped": {
-   "ms": 2583,
-   "once": true
-  }
- },
  "end_anim": {
   "base": "assets/UI/celebration/",
   "vo": "vo_cel_prompt",
