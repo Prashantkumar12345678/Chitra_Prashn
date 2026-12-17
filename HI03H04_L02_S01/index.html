@@ -4889,7 +4889,7 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
 body:not(.is-start,.is-end) #stage.g0d-background::before,
 body:not(.is-start,.is-end) #stage.g0d-background::after{
   content:""; position:absolute; bottom:30px; width:132px; height:59px; pointer-events:none;
-  background:url("assets/Images/g0d_wildflowers.webp?v=89fa66a9dc51172cae9a0aa7ab6ddedacc15c7524a536cf6") center bottom / contain no-repeat;
+  background:url("assets/Images/g0d_wildflowers.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0") center bottom / contain no-repeat;
 }
 #stage.g0d-background::before{ left:8%; }
 #stage.g0d-background::after{ right:10%; scale:-.85 .85; transform-origin:center bottom; }
@@ -4909,7 +4909,7 @@ body:not(.is-start,.is-end) #stage.g0d-background::after{
 .hi03-cover .sg-card {
   height: 536px;
   background: linear-gradient(rgba(255, 255, 255, .37), rgba(255, 255, 255, .12)),
-    #bce5fa url("assets/Images/bg_sky.webp?v=89fa66a9dc51172cae9a0aa7ab6ddedacc15c7524a536cf6") center bottom / cover no-repeat;
+    #bce5fa url("assets/Images/bg_sky.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0") center bottom / cover no-repeat;
   border-radius: 44px;
   box-shadow: inset 0 0 0 9px #fff;
 }
@@ -5504,7 +5504,7 @@ body:has(#stage.vh-jeep) .stage-wrap{
 
 /* Courtyard cover, with the birds anchored to the painted branch. */
 #startGate.vh-lesson-cover .sg-card{
-  background:#b7e6f7 url("assets/UI/landing-courtyard-tree.webp?v=89fa66a9dc51172cae9a0aa7ab6ddedacc15c7524a536cf6") center / 100% 100% no-repeat;
+  background:#b7e6f7 url("assets/UI/landing-courtyard-tree.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0") center / 100% 100% no-repeat;
 }
 #startGate.vh-lesson-cover .sg-content{ inset:0; gap:0; }
 #startGate.vh-lesson-cover .sg-title{ z-index:1; margin-top:46px; font-size:68px !important; }
@@ -5520,20 +5520,20 @@ body:has(#stage.vh-jeep) .stage-wrap{
 }
 #sgHero.vh-landing .sg-acell:nth-child(1){
   --perch-x:30%; --perch-y:52.7%; --flight-dx:-148px; --tilt:-13deg;
-  --bird-art:url("assets/UI/landing-courtyard-violet.webp?v=89fa66a9dc51172cae9a0aa7ab6ddedacc15c7524a536cf6");
-  --bird-flight:url("assets/UI/landing-courtyard-violet-flight.webp?v=89fa66a9dc51172cae9a0aa7ab6ddedacc15c7524a536cf6");
+  --bird-art:url("assets/UI/landing-courtyard-violet.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0");
+  --bird-flight:url("assets/UI/landing-courtyard-violet-flight.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0");
   --tag-ink:#56297b; --tag-edge:#c09ae3;
 }
 #sgHero.vh-landing .sg-acell:nth-child(2){
   --perch-x:50%; --perch-y:54.2%; --flight-dx:-108px; --tilt:-8deg;
-  --bird-art:url("assets/UI/landing-courtyard-teal.webp?v=89fa66a9dc51172cae9a0aa7ab6ddedacc15c7524a536cf6");
-  --bird-flight:url("assets/UI/landing-courtyard-teal-flight.webp?v=89fa66a9dc51172cae9a0aa7ab6ddedacc15c7524a536cf6");
+  --bird-art:url("assets/UI/landing-courtyard-teal.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0");
+  --bird-flight:url("assets/UI/landing-courtyard-teal-flight.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0");
   --tag-ink:#095665; --tag-edge:#85c9ca;
 }
 #sgHero.vh-landing .sg-acell:nth-child(3){
   --perch-x:70%; --perch-y:53.5%; --flight-dx:148px; --tilt:13deg;
-  --bird-art:url("assets/UI/landing-courtyard-gold.webp?v=89fa66a9dc51172cae9a0aa7ab6ddedacc15c7524a536cf6");
-  --bird-flight:url("assets/UI/landing-courtyard-gold-flight.webp?v=89fa66a9dc51172cae9a0aa7ab6ddedacc15c7524a536cf6");
+  --bird-art:url("assets/UI/landing-courtyard-gold.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0");
+  --bird-flight:url("assets/UI/landing-courtyard-gold-flight.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0");
   --tag-ink:#713e05; --tag-edge:#e9b765;
 }
 #sgHero.vh-landing .sg-acell:not(.vh-in){ visibility:hidden; }
@@ -5687,30 +5687,56 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
 .pic-sticker-scene .pic-scene-sticker{
   position:absolute; object-fit:contain; transform-origin:center; pointer-events:none;
 }
-.pic-sticker-scene .clue-pulse{
-  --clue-color:#ffce50;
-  filter:drop-shadow(0 0 5px var(--clue-color));
-  animation:picStickerPulse 1.15s ease-in-out infinite;
+.pic-sticker-scene [data-sticker="jhaadu"]{ transform:rotate(9deg); transform-origin:69% 25%; }
+.pic-sticker-scene .pic-broom-grip{
+  clip-path:polygon(20.5% 51.1%, 24.6% 50%, 29.6% 50%, 32.3% 51.8%, 31.3% 54.1%, 29.1% 55.6%, 24.4% 55.4%, 20.5% 54%);
 }
-.pic-sticker-scene .clue-pulse.is-ok{ --clue-color:#35cb86; }
+.pic-sticker-scene .pic-pot-soil{
+  clip-path:polygon(25% 35%, 58% 12%, 62% 48%, 70% 62%, 54% 63%, 46% 56%, 36% 60%, 28% 64%);
+}
+/* 2026-12-17 «white assa image ka element mai aaye and tab pulsate ho, usse pehle normal rahe»: only while it is the
+   clue, the piece gets a thick white sticker outline (die-cut look) and breathes; before that it is plain. */
+.pic-sticker-scene .clue-pulse{
+  --clue-color:rgba(255,206,80,.85);
+  --o:4px;
+  filter:drop-shadow(var(--o) 0 0 #fff) drop-shadow(calc(-1 * var(--o)) 0 0 #fff) drop-shadow(0 var(--o) 0 #fff) drop-shadow(0 calc(-1 * var(--o)) 0 #fff)
+         drop-shadow(0 0 4px var(--clue-color));
+  animation:picStickerPulse 1.15s ease-in-out infinite;
+  z-index:3;
+}
+.pic-sticker-scene .clue-pulse.is-ok{ --clue-color:rgba(53,203,134,.9); }
 @keyframes picStickerPulse{
-  50%{ transform:scale(1.045); filter:drop-shadow(0 0 10px var(--clue-color)); }
+  50%{ transform:scale(1.06);
+       filter:drop-shadow(var(--o) 0 0 #fff) drop-shadow(calc(-1 * var(--o)) 0 0 #fff) drop-shadow(0 var(--o) 0 #fff) drop-shadow(0 calc(-1 * var(--o)) 0 #fff)
+              drop-shadow(0 0 12px var(--clue-color)); }
 }
 @media (prefers-reduced-motion:reduce){
   .pic-sticker-scene .clue-pulse{ animation:none; }
 }
 
-/* the clue ring: pulses where the clue is; green-gold when it is the right answer */
-.px-ring{ position:absolute; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%; z-index:3; pointer-events:none;
-  border:6px solid #FFC21A; box-shadow:0 0 0 6px rgba(255,194,26,.35), 0 0 26px 8px rgba(255,194,26,.55), inset 0 0 18px rgba(255,194,26,.5);
-  animation:pxRingIn .45s cubic-bezier(.34,1.56,.64,1) both, pxRingPulse 1.2s .45s ease-in-out infinite; }
-.px-ring.is-ok{ border-color:#24C17E; box-shadow:0 0 0 6px rgba(36,193,126,.3), 0 0 26px 8px rgba(36,193,126,.5); }
-.px-ring.is-no{ border-color:#F93544; box-shadow:0 0 0 6px rgba(249,53,68,.25); animation:pxRingIn .3s both; }
-.px-ring.is-also{ opacity:.85; }
-.px-ring.px-out{ animation:pxRingOut .35s ease both; }
-@keyframes pxRingIn{ from{ transform:translate(-50%,-50%) scale(1.8); opacity:0; } to{ transform:translate(-50%,-50%) scale(1); opacity:1; } }
-@keyframes pxRingPulse{ 0%,100%{ transform:translate(-50%,-50%) scale(1); } 50%{ transform:translate(-50%,-50%) scale(1.08); } }
-@keyframes pxRingOut{ to{ transform:translate(-50%,-50%) scale(.6); opacity:0; } }
+.pic-kite-thread{
+  position:absolute; inset:0; pointer-events:none; background:#fff5d9;
+  clip-path:polygon(50.15% 82%, 57.5% 71.2%, 64.5% 59.8%, 71% 48.3%, 76.5% 38.3%,
+    76.65% 38.35%, 71.15% 48.5%, 64.65% 60%, 57.65% 71.4%, 50.3% 82%);
+}
+.pic-kite-grip-left{ clip-path:polygon(39% 63%, 44% 61.5%, 48% 62%, 51% 64%, 52% 67%, 49% 71%, 45% 72%, 40% 71%, 38% 68%); }
+.pic-kite-grip-right{ clip-path:polygon(61% 63%, 66% 62%, 69% 62.5%, 71% 65%, 70% 71%, 67% 73%, 64% 72%, 61% 69%, 60% 66%); }
+.pic-sticker-scene [data-sticker="charkhi"]{ transform:rotate(14deg); }
+.pic-kite-foreground-branch{
+  position:absolute; inset:0; pointer-events:none;
+  background-image:inherit; background-position:center; background-size:100% 100%;
+  /* Sample the original bark where it passes in front of the kite's top corner. */
+  clip-path:polygon(76% 16.65%, 78% 14.6%, 80% 17.1%, 82% 19.3%, 84% 20.55%, 87.5% 21.8%,
+    88% 30.6%, 86% 28.1%, 84% 26.45%, 82% 24.7%, 80% 22.2%, 78% 19%);
+}
+.pic-sticker-scene :is([data-sticker="patang"], [data-sticker="charkhi"], [data-sticker="charkhi-pakadta-ladka"], [data-sticker="jhaadu"], [data-sticker="mitti"], [data-sticker="toota-gamla-gira-hua"]).clue-pulse{
+  animation-name:picAttachedCluePulse;
+}
+/* pieces held in a hand / stuck to the tree do not grow (they would come apart); they breathe in the outline glow */
+@keyframes picAttachedCluePulse{
+  50%{ filter:drop-shadow(var(--o) 0 0 #fff) drop-shadow(calc(-1 * var(--o)) 0 0 #fff) drop-shadow(0 var(--o) 0 #fff) drop-shadow(0 calc(-1 * var(--o)) 0 #fff)
+              drop-shadow(0 0 12px var(--clue-color)) brightness(1.1); }
+}
 
 /* ---------------------------------------------------------------- PIC_MEET (T1) */
 .pm-stage{ display:flex; flex-direction:column; align-items:center; gap:26px; margin:26px auto 0; width:100%; }
@@ -5834,7 +5860,7 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
 /* T2 / T3 sit inside the blue tutorial frame, which is narrower */
 .pq-demo{ grid-template-columns:580px 540px; column-gap:26px; align-content:start; }
 /* Swiftie stands bottom-left in the frame: the picture sits at the top so his head stays clear of it */
-.pq-demo .pq-scene{ width:580px; align-self:start; }
+.pq-demo .pq-scene{ width:580px; align-self:start; margin-top:40px; }  /* 2026-12-17 «thoda niche karo» */
 
 /* SENTENCE_COMPLETE (engine module): the picture gets the same white rim */
 .sc-scene.px-frame{ overflow:hidden; }
@@ -5859,16 +5885,16 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
 /* ---------------------------------------------------------------- the landing: four detective birds, each on its own
    branch with a blank board - the question word is written on the board (art ld_kya/kaun/kahan/kyon, cut out) */
 #startGate.vh-lesson-cover .sg-card{
-  background:#bfe6fb url("assets/UI/landing-quiet-meadow.webp?v=89fa66a9dc51172cae9a0aa7ab6ddedacc15c7524a536cf6") center / 100% 100% no-repeat;
+  background:#bfe6fb url("assets/UI/landing-quiet-meadow.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0") center / 100% 100% no-repeat;
 }
 #sgHero.vh-landing .sg-acell:nth-child(1){ --perch-x:13%; --perch-y:94%; --flight-dx:-150px; --tilt:-13deg; --tag-ink:#0d4f78;
-  --bird-art:url("assets/Images/ld_kya.webp?v=89fa66a9dc51172cae9a0aa7ab6ddedacc15c7524a536cf6"); }
+  --bird-art:url("assets/Images/ld_kya.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0"); }
 #sgHero.vh-landing .sg-acell:nth-child(2){ --perch-x:31%; --perch-y:92%; --flight-dx:-110px; --tilt:-8deg; --tag-ink:#6b4300;
-  --bird-art:url("assets/Images/ld_kaun.webp?v=89fa66a9dc51172cae9a0aa7ab6ddedacc15c7524a536cf6"); }
+  --bird-art:url("assets/Images/ld_kaun.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0"); }
 #sgHero.vh-landing .sg-acell:nth-child(3){ --perch-x:69%; --perch-y:92%; --flight-dx:110px; --tilt:8deg; --tag-ink:#1f5d1a;
-  --bird-art:url("assets/Images/ld_kahan.webp?v=89fa66a9dc51172cae9a0aa7ab6ddedacc15c7524a536cf6"); }
+  --bird-art:url("assets/Images/ld_kahan.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0"); }
 #sgHero.vh-landing .sg-acell:nth-child(4){ --perch-x:87%; --perch-y:94%; --flight-dx:150px; --tilt:13deg; --tag-ink:#4f2477;
-  --bird-art:url("assets/Images/ld_kyon.webp?v=89fa66a9dc51172cae9a0aa7ab6ddedacc15c7524a536cf6"); }
+  --bird-art:url("assets/Images/ld_kyon.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0"); }
 #sgHero.vh-landing .vh-ld-bird{ width:200px; height:300px; left:-100px; bottom:0; transform-origin:50% 75%; }
 #sgHero.vh-landing .vh-ld-bird::after{ display:none; }                 /* this art has no flight strip */
 #sgHero.vh-landing .vh-in .vh-ld-bird::before{ animation:none; }
@@ -5888,7 +5914,7 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
    (the strip it leaves at the top is the picture's own sky colour) and the birds on it move down with it */
 #startGate.vh-roof-cover{ --roof-drop:56px; }
 #startGate.vh-roof-cover .sg-card{
-  background:#7fccfc url("assets/UI/landing-khaprail-close.webp?v=89fa66a9dc51172cae9a0aa7ab6ddedacc15c7524a536cf6") center var(--roof-drop) / 100% 100% no-repeat;
+  background:#7fccfc url("assets/UI/landing-khaprail-close.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0") center var(--roof-drop) / 100% 100% no-repeat;
 }
 #startGate.vh-roof-cover .sg-title{
   margin-top:55px;
@@ -5900,10 +5926,10 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
 }
 #startGate.vh-roof-cover .sg-btn{ bottom:19px; }   /* = Viram-Chihn repo (2026-12-15) */
 #startGate.vh-roof-cover #sgHero .sg-acell{ --perch-y:calc(50% + var(--roof-drop)); }
-#startGate.vh-roof-cover #sgHero .sg-acell:nth-child(1){ --perch-x:18%; --tag-edge:#168399; --bird-art:url("assets/UI/landing-roof-kya.webp?v=89fa66a9dc51172cae9a0aa7ab6ddedacc15c7524a536cf6"); }
-#startGate.vh-roof-cover #sgHero .sg-acell:nth-child(2){ --perch-x:36%; --tag-edge:#b66d16; --bird-art:url("assets/UI/landing-roof-kaun.webp?v=89fa66a9dc51172cae9a0aa7ab6ddedacc15c7524a536cf6"); }
-#startGate.vh-roof-cover #sgHero .sg-acell:nth-child(3){ --perch-x:61%; --tag-edge:#548735; --bird-art:url("assets/UI/landing-roof-kahan.webp?v=89fa66a9dc51172cae9a0aa7ab6ddedacc15c7524a536cf6"); }
-#startGate.vh-roof-cover #sgHero .sg-acell:nth-child(4){ --perch-x:84%; --tag-edge:#8855ac; --bird-art:url("assets/UI/landing-roof-kyon.webp?v=89fa66a9dc51172cae9a0aa7ab6ddedacc15c7524a536cf6"); }
+#startGate.vh-roof-cover #sgHero .sg-acell:nth-child(1){ --perch-x:18%; --tag-edge:#168399; --bird-art:url("assets/UI/landing-roof-kya.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0"); }
+#startGate.vh-roof-cover #sgHero .sg-acell:nth-child(2){ --perch-x:36%; --tag-edge:#b66d16; --bird-art:url("assets/UI/landing-roof-kaun.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0"); }
+#startGate.vh-roof-cover #sgHero .sg-acell:nth-child(3){ --perch-x:61%; --tag-edge:#548735; --bird-art:url("assets/UI/landing-roof-kahan.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0"); }
+#startGate.vh-roof-cover #sgHero .sg-acell:nth-child(4){ --perch-x:84%; --tag-edge:#8855ac; --bird-art:url("assets/UI/landing-roof-kyon.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0"); }
 #startGate.vh-roof-cover #sgHero .vh-ld-bird{ width:148px; height:162px; left:-74px; bottom:0; transform-origin:50% 100%; }
 #startGate.vh-roof-cover #sgHero .vh-in .vh-ld-bird{ animation:none; }
 #startGate.vh-roof-cover #sgHero .vh-ld-tag{
@@ -5915,7 +5941,7 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
 
 @media (prefers-reduced-motion:reduce){
   .pq-lens{ display:none; }
-  .pm-img, .pm-emoji, .pm-rule-ic, .pq-opt, .px-ring{ animation:none !important; }
+  .pm-img, .pm-emoji, .pm-rule-ic, .pq-opt{ animation:none !important; }
 }
 
 /* no tick mark on any right answer - the reference lessons show a right answer in orange, with sparkles and Swiftee's
@@ -5953,9 +5979,34 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
 /* [2026-12-16] the instruction box text is 36px on every screen */
 .prompt-band .prompt-text{ font-size:36px; }
 
+/* 2026-12-17 «red to kahin bhi use nahi kar raha, Bindu-aur-Chandrabindu ka mechanism lo»: that lesson's option states
+   (STORY_FILL .sf-opt / TRAIN_TAP words, the rules that win in its stylesheet) - no red, no green, no grey on a miss:
+   wrong = buzz shake only · hint 2 = the option being read turns orange (#FF8A00) and 1.08x · hint 3 = the others .35
+   and locked, the answer an orange (#F2A100) border with a soft yellow ring · right = the answer orange and bigger,
+   the others float away. */
+.pq-stage .pq-opt.pq-shake{ animation:pqBuzz .4s; }
+@keyframes pqBuzz{ 0%,100%{ transform:translateX(0); } 20%{ transform:translateX(-9px); } 40%{ transform:translateX(9px); }
+  60%{ transform:translateX(-6px); } 80%{ transform:translateX(6px); } }
+.pq-stage .pq-opt.pq-trying{ scale:1.08; transition:scale .15s ease; }
+.pq-stage .pq-opt.pq-trying .pq-ot{ color:#FF8A00; }
+.pq-stage .pq-opt.pq-off{ opacity:.35; filter:none; pointer-events:none; transition:opacity .3s; animation:none; }
+.pq-stage .pq-opt.pq-glow{ border-color:#F2A100; border-bottom-color:#D98E00; animation:none;
+  box-shadow:0 0 0 8px rgba(255,200,60,.35), 0 6px 0 #D98E00; }
+.pq-stage .pq-opt.pq-right{ border-color:#F2A100; border-bottom-color:#D98E00; background:#fff; color:#FF8A00;
+  box-shadow:0 6px 0 #D98E00; opacity:1; filter:none; scale:1;  /* Bindu: only a pop, size stays normal */
+  animation:pqRightPop .45s cubic-bezier(.3,1.4,.5,1); }
+.pq-stage .pq-opt.pq-right .pq-ot{ color:#FF8A00; }
+@keyframes pqRightPop{ 0%{ transform:scale(1); } 45%{ transform:scale(1.08); } 100%{ transform:scale(1); } }
+.pq-stage .pq-opt.pq-away{ animation:pqAway .9s cubic-bezier(.5,0,.75,.6) forwards; pointer-events:none; }
+@keyframes pqAway{ to{ transform:translateY(-60px); opacity:0; } }
+.pq-demo .pq-opt.pq-dim{ opacity:.35; }
+
+/* T1: the answer the hand points at is tappable */
+.pq-demo .pq-opt.pq-tapme{ pointer-events:auto; cursor:pointer; }
+
 /* == TRAIN STYLES :: END == */
 </style>
-<link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-khaprail-close.webp?v=89fa66a9dc51172cae9a0aa7ab6ddedacc15c7524a536cf6"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-roof-kya.webp?v=89fa66a9dc51172cae9a0aa7ab6ddedacc15c7524a536cf6"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-roof-kaun.webp?v=89fa66a9dc51172cae9a0aa7ab6ddedacc15c7524a536cf6"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-roof-kahan.webp?v=89fa66a9dc51172cae9a0aa7ab6ddedacc15c7524a536cf6"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-roof-kyon.webp?v=89fa66a9dc51172cae9a0aa7ab6ddedacc15c7524a536cf6"><style id="swcKitCss">
+<link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-khaprail-close.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-roof-kya.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-roof-kaun.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-roof-kahan.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-roof-kyon.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0"><style id="swcKitCss">
 /* Swiftie celebration kit — the sprite fills its host's HEIGHT; the art is 420/358 of the host so the
    jump's head-room rises above the host box (the layout box, and anything placed under it, keeps the
    standard 358 px mascot geometry). Give the host a height (e.g. 358px) and a width (~300px). */
@@ -6144,7 +6195,7 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
   "guided": "साथ में करें!"
  },
  "phase_distribution": {
-  "tutorial": 3,
+  "tutorial": 4,
   "guided": 9
  },
  "ui_sfx": {
@@ -6246,6 +6297,7 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
    "vo_t2_a1": "assets/Audio/vo_t2_a1.ogg",
    "vo_t2_a2": "assets/Audio/vo_t2_a2.ogg",
    "vo_t2_o1": "assets/Audio/vo_t2_o1.ogg",
+   "vo_t2_o2": "assets/Audio/vo_t2_o2.ogg",
    "vo_t2_prompt": "assets/Audio/vo_t2_prompt.ogg",
    "vo_t2_q1": "assets/Audio/vo_t2_q1.ogg",
    "vo_t2_q2": "assets/Audio/vo_t2_q2.ogg",
@@ -6280,35 +6332,35 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
   },
   "audio_text": {
    "vo_t2_prompt": "आइए, इस चित्र को देखते हैं।",
-   "vo_t2_q1": "माँ तार से क्या उतार रही हैं?",
-   "vo_t2_o1": "फूल, कपड़े, पतंग या खिलौने?",
-   "vo_t2_a1": "कपड़े। यह चित्र में सीधे दिख रहा है।",
-   "vo_t2_q2": "बाहर कैसा मौसम है?",
-   "vo_t2_a2": "बारिश का मौसम। काले बादल और हवा चलना इसका सुराग है।",
-   "vo_t2_summary": "पहले प्रश्न का उत्तर चित्र में दिखता है। दूसरे प्रश्न का उत्तर हमने सुराग देखकर सोचा।",
-   "vo_t3_prompt": "आइए, एक और प्रश्न देखें।",
+   "vo_t2_q1": "चित्र देखकर बताइए कि माँ तार से क्या उतार रही हैं?",
+   "vo_t2_o1": "फूल, कपड़े या पतंग?",
+   "vo_t2_a1": "हाँ, बिल्कुल सही! माँ तार से कपड़े उतार रही हैं। यह हमें चित्र में सीधे दिख रहा है।",
+   "vo_t2_q2": "अब दूसरा प्रश्न देखिए, बाहर कैसा मौसम है?",
+   "vo_t2_a2": "बिल्कुल सही, बाहर बारिश होने वाली है। आसमान में काले बादल दिख रहे हैं और हवा चल रही है। हमने देखा है कि जब बारिश होने वाली होती है, तब ऐसा ही होता है।",
+   "vo_t2_summary": "पहले प्रश्न का उत्तर हमें चित्र में सीधा दिख रहा है, जबकि दूसरे प्रश्न का उत्तर हमने चित्र में दिए सुराग देखकर सोचा।",
+   "vo_t3_prompt": "आइए, एक और प्रश्न देखते हैं।",
    "vo_t3_q1": "माँ जल्दी-जल्दी कपड़े क्यों उतार रही हैं?",
-   "vo_t3_a1": "कपड़ों को बारिश में भीगने से बचाने के लिए।",
-   "vo_t3_summary": "चित्र के सुराग देखिए और सोचिए, ऐसे मौसम में क्या करते हैं? इस तरह हम चित्र देखकर प्रश्नों के उत्तर देते हैं।",
+   "vo_t3_a1": "कपड़ों को भीगने से बचाने के लिए।",
+   "vo_t3_summary": "चित्र के सुराग देखिए, आसमान में काले बादल छाए हुए हैं। इससे पता चलता है कि बारिश होने वाली है। इसलिए सही उत्तर है, कपड़ों को भीगने से बचाने के लिए। यह सही उत्तर है, इस पर टैप कीजिए। इस तरह हम चित्र देखकर प्रश्नों के उत्तर देते हैं।",
    "vo_t1_prompt": "चित्र देखकर हमने जाना कि प्रश्नों के उत्तर कैसे देते हैं।",
-   "vo_t1_c1": "कुछ प्रश्नों के उत्तर चित्र में सीधे दिखते हैं। जैसे, क्या है, कौन है, कहाँ है।",
+   "vo_t1_c1": "कुछ प्रश्नों के उत्तर हमें चित्र में सीधे दिखते हैं। जैसे, क्या है? कौन है? कहाँ है?",
    "vo_t1_c2": "कुछ प्रश्नों के उत्तर चित्र में सीधे नहीं दिखते। चित्र के सुराग देखकर हम अनुमान लगाते हैं।",
-   "vo_t1_rule": "उत्तर हमेशा चित्र को देखकर दीजिए, अपने मन से नहीं।",
+   "vo_t1_rule": "याद रखिए, उत्तर हमेशा चित्र को देखकर दीजिए, अपने मन से नहीं।",
    "vo_g1_prompt": "चित्र देखिए। आँगन में कौन-सी वस्तु टूटी हुई है?",
-   "vo_g1_correct": "शाबाश! आँगन में गमला टूटा हुआ पड़ा है।",
+   "vo_g1_correct": "शाबाश! आँगन में गमला टूटा हुआ है।",
    "vo_g1_hint1": "चित्र ध्यान से देखिए।",
-   "vo_g1_hint2": "कुर्सी, गमला, खिड़की।",
-   "vo_g1_hint3": "आँगन में गमला टूटा हुआ पड़ा है। यह सही उत्तर है, इस पर टैप कीजिए।",
-   "vo_g2_prompt": "चित्र देखिए। टूटे हुए गमले के पास क्या पड़ा है?",
-   "vo_g2_correct": "शाबाश! गमले के पास फुटबॉल पड़ी है।",
+   "vo_g1_hint2": "कुर्सी, गमला, खिड़की। देखिए, इनमें से क्या टूटा हुआ दिख रहा है?",
+   "vo_g1_hint3": "आँगन में गमला टूटा हुआ है। यह सही उत्तर है, इस पर टैप कीजिए।",
+   "vo_g2_prompt": "चित्र देखिए। टूटे हुए गमले के पास क्या है?",
+   "vo_g2_correct": "शाबाश! गमले के पास फुटबॉल है।",
    "vo_g2_hint1": "चित्र ध्यान से देखिए।",
-   "vo_g2_hint2": "फुटबॉल, किताब, रस्सी।",
-   "vo_g2_hint3": "गमले के पास फुटबॉल पड़ी है। यह सही उत्तर है, इस पर टैप कीजिए।",
+   "vo_g2_hint2": "फुटबॉल, किताब, रस्सी। इनमें से कौन-सी चीज़ आपको गमले के पास दिख रही है?",
+   "vo_g2_hint3": "गमले के पास फुटबॉल है। यह सही उत्तर है, इस पर टैप कीजिए।",
    "vo_g3_prompt": "चित्र देखिए। दूसरा बच्चा झाड़ू लेकर क्यों आ रहा है?",
-   "vo_g3_correct": "शाबाश! बिखरी मिट्टी और गमले के टुकड़े साफ़ करने के लिए।",
+   "vo_g3_correct": "शाबाश! बिखरी मिट्टी साफ़ करने के लिए।",
    "vo_g3_hint1": "सोचिए, झाड़ू का इस्तेमाल किसलिए किया जाता है?",
-   "vo_g3_hint2": "फुटबॉल खेलने के लिए। बिखरी मिट्टी और गमले के टुकड़े साफ़ करने के लिए। पौधों को पानी देने के लिए।",
-   "vo_g3_hint3": "बिखरी मिट्टी और गमले के टुकड़े साफ़ करने के लिए। यह सही उत्तर है, इस पर टैप कीजिए।",
+   "vo_g3_hint2": "फुटबॉल खेलने के लिए। बिखरी मिट्टी साफ़ करने के लिए। पौधों को पानी देने के लिए।",
+   "vo_g3_hint3": "बिखरी मिट्टी साफ़ करने के लिए। यह सही उत्तर है, इस पर टैप कीजिए।",
    "vo_g4_prompt": "चित्र देखिए। पतंग कहाँ फँसी हुई है?",
    "vo_g4_correct": "शाबाश! पतंग पेड़ की डाल पर फँसी हुई है।",
    "vo_g4_hint1": "चित्र ध्यान से देखिए।",
@@ -6333,7 +6385,8 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
    "vo_nav_nudge": "इस बटन पर टैप कीजिए।",
    "vo_landing": "नमस्ते दोस्त! मैं हूँ स्विफ्टी। आज हम चित्र देखकर प्रश्नों के उत्तर देंगे।",
    "vo_cel_prompt": "बहुत बढ़िया, दोस्त! आपने कमाल कर दिया!",
-   "vo_t3_o2": "कपड़ों को बारिश में भीगने से बचाने के लिए, कपड़ों को धूप में सुखाने के लिए।",
+   "vo_t3_o2": "कपड़ों को भीगने से बचाने के लिए, कपड़ों को धूप में सुखाने के लिए।",
+   "vo_t2_o2": "धूप खिली है, बारिश होने वाली है या सर्दी हो रही है?",
    "vo_pt_guided": "चलिए, साथ में करें!"
   },
   "image": {
@@ -6348,21 +6401,20 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
  },
  "slides": [
   {
-   "id": "T2",
+   "id": "T1",
    "phase": "tutorial",
    "eis": "iconic",
    "type": "PIC_QA",
    "prompt_hi": "",
    "audio": {
-    "prompt": "vo_t2_prompt",
-    "summary": "vo_t2_summary"
+    "prompt": "vo_t2_prompt"
    },
    "data": {
     "auto": true,
     "demo": [
      {
       "kind": "देखकर",
-      "q": "माँ तार से क्या उतार रही हैं?",
+      "q": "चित्र देखकर बताइए कि माँ तार से क्या उतार रही हैं?",
       "a": "कपड़े",
       "clue": {
        "x": 63,
@@ -6377,15 +6429,34 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
       "options": [
        "फूल",
        "कपड़े",
-       "पतंग",
-       "खिलौने"
+       "पतंग"
       ],
-      "audio_opts": "vo_t2_o1"
-     },
+      "audio_opts": "vo_t2_o1",
+      "tap": true
+     }
+    ],
+    "img": "scn_kapde_layers",
+    "scene_sound": "scn_kapde",
+    "emoji": "🌧️",
+    "no_heading": true
+   }
+  },
+  {
+   "id": "T2",
+   "phase": "tutorial",
+   "eis": "iconic",
+   "type": "PIC_QA",
+   "prompt_hi": "",
+   "audio": {
+    "summary": "vo_t2_summary"
+   },
+   "data": {
+    "auto": true,
+    "demo": [
      {
       "kind": "सोचकर",
-      "q": "बाहर कैसा मौसम है?",
-      "a": "बारिश का मौसम",
+      "q": "अब दूसरा प्रश्न देखिए, बाहर कैसा मौसम है?",
+      "a": "बारिश होने वाली है",
       "clue": {
        "x": 66,
        "y": 20,
@@ -6395,7 +6466,14 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
        ]
       },
       "audio_q": "vo_t2_q2",
-      "audio_a": "vo_t2_a2"
+      "audio_a": "vo_t2_a2",
+      "options": [
+       "धूप खिली है",
+       "बारिश होने वाली है",
+       "सर्दी हो रही है"
+      ],
+      "audio_opts": "vo_t2_o2",
+      "tap": true
      }
     ],
     "img": "scn_kapde_layers",
@@ -6420,7 +6498,7 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
      {
       "kind": "सोचकर",
       "q": "माँ जल्दी-जल्दी कपड़े क्यों उतार रही हैं?",
-      "a": "कपड़ों को बारिश में भीगने से बचाने के लिए।",
+      "a": "कपड़ों को भीगने से बचाने के लिए।",
       "clue": {
        "x": 72,
        "y": 21,
@@ -6432,10 +6510,11 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
       "audio_q": "vo_t3_q1",
       "audio_a": "vo_t3_a1",
       "options": [
-       "कपड़ों को बारिश में भीगने से बचाने के लिए।",
+       "कपड़ों को भीगने से बचाने के लिए।",
        "कपड़ों को धूप में सुखाने के लिए।"
       ],
-      "audio_opts": "vo_t3_o2"
+      "audio_opts": "vo_t3_o2",
+      "tap": true
      }
     ],
     "img": "scn_kapde_layers",
@@ -6445,7 +6524,7 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
    }
   },
   {
-   "id": "T1",
+   "id": "T4",
    "phase": "tutorial",
    "eis": "iconic",
    "type": "PIC_MEET",
@@ -6460,17 +6539,23 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
       "word": "क्या? कौन? कहाँ?",
       "img": "obj_aankh",
       "emoji": "👁️",
-      "audio": "vo_t1_c1"
+      "audio": "vo_t1_c1",
+      "marks": [
+       4.65,
+       5.61,
+       6.59
+      ]
      },
      {
       "cat": "सोचकर",
       "word": "क्यों? आगे क्या होगा?",
       "img": "obj_soch",
       "emoji": "🤔",
-      "audio": "vo_t1_c2"
+      "audio": "vo_t1_c2",
+      "marks": []
      }
     ],
-    "rule": "उत्तर हमेशा चित्र में ढूँढिए, अपने मन से नहीं।",
+    "rule": "उत्तर हमेशा चित्र को देखकर दीजिए, अपने मन से नहीं।",
     "rule_audio": "vo_t1_rule",
     "no_heading": true
    }
@@ -6509,7 +6594,7 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
      "y": 79,
      "r": 8.8,
      "stickers": [
-      "toota-gamla-alag"
+      "toota-gamla-gira-hua"
      ]
     },
     "hint3_hand": true,
@@ -6534,7 +6619,7 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
    "data": {
     "mode": "pick",
     "kind": "देखकर",
-    "q": "टूटे हुए गमले के पास क्या पड़ा है?",
+    "q": "टूटे हुए गमले के पास क्या है?",
     "options": [
      {
       "t": "फुटबॉल"
@@ -6583,13 +6668,13 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
       "t": "फुटबॉल खेलने के लिए।"
      },
      {
-      "t": "बिखरी मिट्टी और गमले के टुकड़े साफ़ करने के लिए।"
+      "t": "बिखरी मिट्टी साफ़ करने के लिए।"
      },
      {
       "t": "पौधों को पानी देने के लिए।"
      }
     ],
-    "answer": "बिखरी मिट्टी और गमले के टुकड़े साफ़ करने के लिए।",
+    "answer": "बिखरी मिट्टी साफ़ करने के लिए।",
     "clue": {
      "x": 72,
      "y": 63,
@@ -6637,7 +6722,10 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
     "clue": {
      "x": 82,
      "y": 14,
-     "r": 7.6
+     "r": 7.6,
+     "stickers": [
+      "patang"
+     ]
     },
     "hint3_hand": true,
     "img": "scn_patang_ped",
@@ -6677,7 +6765,10 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
     "clue": {
      "x": 49,
      "y": 80,
-     "r": 5.7
+     "r": 5.7,
+     "stickers": [
+      "charkhi"
+     ]
     },
     "hint3_hand": true,
     "img": "scn_patang_ped",
@@ -6717,7 +6808,10 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
     "clue": {
      "x": 42,
      "y": 57,
-     "r": 6.2
+     "r": 6.2,
+     "stickers": [
+      "charkhi-pakadta-ladka"
+     ]
     },
     "hint3_hand": true,
     "img": "scn_patang_ped",
@@ -6757,7 +6851,10 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
     "clue": {
      "x": 42,
      "y": 57,
-     "r": 6.2
+     "r": 6.2,
+     "stickers": [
+      "charkhi-pakadta-ladka"
+     ]
     },
     "hint3_hand": true,
     "img": "scn_patang_ped",
@@ -6774,7 +6871,7 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
    "prompt_hi": "आइए अब चित्र देखकर इन प्रश्नों के उत्तर दीजिए और चित्र पहेली सुलझाइए।",
    "audio": {},
    "data": {
-    "src": "Swiftee_Chitra_Jasoos/index.html?v=7d62dfa60645",
+    "src": "Swiftee_Chitra_Jasoos/index.html?v=2a3ae70b2fe5",
     "auto_next": true
    }
   },
@@ -7359,11 +7456,11 @@ function _chainMs(srcs, gapMs){
    no reason to fetch it again and the reviewer keeps hearing the previous take. __AUDIO_V is
    stamped by the builder from the CONTENT of the audio folder, so it changes exactly when a clip
    changes and not otherwise - a fresh URL on every build would defeat caching for no reason. */
-var __AUDIO_V = "3f862e6abc60";
+var __AUDIO_V = "bdece85d206b";
 /* [S05] THE LESSON'S PICTURES ARE VERSIONED TOO. They are replaced under the SAME names (obj_bandar.webp
    …), and a browser that had the old file kept drawing it. The builder stamps this from the content of
    assets/Images, so a changed picture gets a new address; unchanged, the cache still works. */
-var __IMG_V = "89fa66a9dc51172cae9a0aa7ab6ddedacc15c7524a536cf6";
+var __IMG_V = "f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0";
 const _iv = (u)=> (/^__IMG/.test(__IMG_V) ? u : u + "?v=" + __IMG_V);
 function _av(src){
   if(typeof src !== "string" || src.indexOf("assets/Audio/") < 0) return src;
@@ -20352,7 +20449,7 @@ if(document.fonts && document.fonts.load){
     const T = [];
     const off = ()=>{ T.forEach(clearTimeout); spans.forEach(w => w.classList.remove("ch-saying")); };
     const finish = ()=>{ off(); spans.forEach((_, i)=> fire(i)); if(cb) cb(); };
-    if(!src){ finish(); return; }
+    if(!src){ finish(); return off; }
     const id = String(src).split("/").pop().replace(/\?.*$/, "").replace(/\.[^.]+$/, "");
     const text = ((CARD.assets && CARD.assets.audio_text) || {})[id] || spans.map(w => w.textContent).join(" ");
     const vo = text.split(/\s+/).filter(Boolean);
@@ -20373,6 +20470,7 @@ if(document.fonts && document.fonts.load){
       T.push(setTimeout(()=> spans.forEach(x => x.classList.remove("ch-saying")), span + 150));
     }, 60));
     say(src, finish);
+    return off;                                     /* lets a caller stop the lighting (a tap that cuts the reading short) */
   }
   /* an option waiting to be said: hidden, then pops in as its first word is spoken */
   function pqShowOpt(o){ if(!o || !o.classList.contains("pq-await")) return;
@@ -20427,14 +20525,23 @@ if(document.fonts && document.fonts.load){
         ["baingani-kurta", "बैंगनी कुर्ता", 81.13, 33.11, 12.63, 24]
       ]
     },
+    scn_patang_ped: {
+      folder:"patang", backdrop:"scn_patang_tree_backdrop", kite:true,
+      pieces:[
+        // 2026-12-17: the pointing boy in the blue shirt (ishara-karta-ladka) taken out, asked «ya blue bacha hataa doo»
+        ["charkhi-pakadta-ladka", "पीली कमीज़ में उदास लड़का", 35, 39, 25, 65],
+        ["charkhi", "सफ़ेद डोर वाली चरखी", 42.65, 71.4, 12.8, 20],
+        ["patang", "पेड़ की डाल में अटकी लाल पतंग", 68.8, 14.9, 20, 36]
+      ]
+    },
     scn_gamla: {
       folder:"gamla", backdrop:"scn_gamla_backdrop",
       pieces:[
         ["ladka", "नीली कमीज़ में लड़का", 4, 11, 31, 81],
         ["ladki-dustpan", "हरा डस्टपैन लिए लड़की", 71, 20, 25, 66],
-        ["jhaadu", "झाड़ू", 68.5, 47, 14, 40],
-        ["mitti", "बिखरी मिट्टी", 45, 78, 21, 14],
-        ["toota-gamla-alag", "टूटा गमला और उसके टुकड़े", 43, 59, 22, 29],
+        ["jhaadu", "झाड़ू", 67.65, 46, 14, 40],
+        ["mitti", "बिखरी मिट्टी", 46.7, 75.2, 19, 17.5],
+        ["toota-gamla-gira-hua", "करवट पर गिरा टूटा गमला और उसके टुकड़े", 43.5, 67, 22.5, 23],
         ["football", "फ़ुटबॉल", 29, 61, 17, 31]
       ]
     }
@@ -20446,7 +20553,9 @@ if(document.fonts && document.fonts.load){
     if(!scene) return frame;
     frame.classList.add("pic-sticker-scene");
     frame.style.backgroundImage = 'url("' + _iv("assets/Images/" + scene.backdrop + ".webp") + '")';
+    let boy, girl, soil;
     for(const [name, alt, x, y, w, h] of scene.pieces){
+      if(scene.kite && name === "charkhi") frame.appendChild(chEl("span", "pic-kite-thread"));
       const img = new Image();
       img.className = "pic-scene-sticker";
       img.alt = alt;
@@ -20454,34 +20563,34 @@ if(document.fonts && document.fonts.load){
       Object.assign(img.style, {left:x + "%", top:y + "%", width:w + "%", height:h + "%"});
       img.src = _iv("assets/Stickers/" + scene.folder + "/" + name + ".webp");
       frame.appendChild(img);
+      if(scene.kite && name === "charkhi-pakadta-ladka") boy = img;
+      if(scene.kite && name === "charkhi"){
+        appendStickerDetail(frame, boy, "pic-kite-grip-left");
+        appendStickerDetail(frame, boy, "pic-kite-grip-right");
+      }
+      if(name === "ladki-dustpan") girl = img;
+      if(name === "jhaadu") appendStickerDetail(frame, girl, "pic-broom-grip");
+      if(name === "mitti") soil = img;
+      if(name === "toota-gamla-gira-hua") appendStickerDetail(frame, soil, "pic-pot-soil");
     }
+    if(scene.kite) frame.appendChild(chEl("span", "pic-kite-foreground-branch"));
     return frame;
+  }
+  // Keep foreground details registered to their source sticker.
+  function appendStickerDetail(frame, sticker, cls){
+    const detail = sticker.cloneNode();
+    detail.removeAttribute("data-sticker");
+    detail.alt = "";
+    detail.classList.add(cls);
+    frame.appendChild(detail);
   }
   function highlightPictureClue(frame, clue, kind){
     const pieces = (clue.stickers || []).map(name => frame.querySelector(`[data-sticker="${name}"]`)).filter(Boolean);
-    if(pieces.length){
-      pieces.forEach(img => img.classList.add("clue-pulse", kind));
-      return {
-        confirm: () => pieces.forEach(img => img.classList.add("is-ok")),
-        clear: () => pieces.forEach(img => img.classList.remove("clue-pulse", kind, "is-ok"))
-      };
-    }
-    const ring = picRing(frame, clue, kind);
+    pieces.forEach(img => img.classList.add("clue-pulse", kind));
     return {
-      confirm: () => ring.classList.add("is-ok"),
-      clear: () => { ring.classList.add("px-out"); setTimeout(()=> ring.remove(), 400); }
+      confirm: () => pieces.forEach(img => img.classList.add("is-ok")),
+      clear: () => pieces.forEach(img => img.classList.remove("clue-pulse", kind, "is-ok"))
     };
-  }
-  /* a ring on the picture, at a clue - x, y: % of the picture; r: % of its width */
-  function picRing(frame, c, cls){
-    const r = chEl("span", "px-ring " + (cls || ""));
-    /* a 4:3 frame shows the middle 75% of the 16:9 picture (the SME art; the blurred sides are cut off),
-       so x and the size are re-based from the 16:9 numbers in the content */
-    const n43 = frame.classList.contains("px-43");
-    const x = n43 ? (c.x - 12.5) / .75 : c.x, rr = n43 ? c.r / .75 : c.r;
-    r.style.left = x + "%"; r.style.top = c.y + "%"; r.style.width = (rr * 2) + "%";
-    frame.appendChild(r);
-    return r;
   }
   function badge(kind){ return '<span class="pq-badge ' + (kind === "सोचकर" ? "pq-soch" : "pq-dekh") + '">' +
     (kind === "सोचकर" ? "🤔 " : "👁️ ") + kind + "</span>"; }
@@ -20521,7 +20630,22 @@ if(document.fonts && document.fonts.load){
         cards.forEach(c => c.classList.remove("is-on"));
         const c = cards[i]; c.classList.remove("pm-hide"); c.classList.add("pm-pop", "is-on");
         kPlay("sfx_k_pop", .5); picSound(d.cards[i].img);
-        sayWords(clip(d.cards[i].audio), [...c.querySelectorAll(".pm-w")], ()=> setTimeout(()=> show(i + 1), 350));
+        const ws = [...c.querySelectorAll(".pm-w")], marks = d.cards[i].marks;
+        if(Array.isArray(marks)){
+          /* 2026-12-17 «T4 mein VO aur word aage-peeche bol raha hai»: each card word lights at the second it is really
+             said in the clip (measured from the studio VO); words the VO never says stay unlit. Timers start when the
+             clip actually starts playing (_curVoMs is set at source.start). */
+          const T = [], off = ()=>{ T.forEach(clearTimeout); ws.forEach(w => w.classList.remove("ch-saying")); };
+          let tries = 0;
+          const arm = ()=>{
+            if(!alive()) return;
+            if(!(typeof _curVoMs === "number" && _curVoMs) && tries++ < 100){ T.push(setTimeout(arm, 30)); return; }
+            marks.forEach((sec, k)=>{ if(ws[k]) T.push(setTimeout(()=>{ ws.forEach(x => x.classList.remove("ch-saying")); ws[k].classList.add("ch-saying"); }, sec * 1000)); });
+          };
+          T.push(setTimeout(arm, 30));
+          say(clip(d.cards[i].audio), ()=>{ off(); setTimeout(()=> show(i + 1), 350); });
+        } else
+          sayWords(clip(d.cards[i].audio), ws, ()=> setTimeout(()=> show(i + 1), 350));
       };
       say(A(slide, "prompt"), ()=> show(0));
       setTimeout(()=>{ if(state.idx === mine && state.demoRunning) done(); }, 60000);
@@ -20569,7 +20693,6 @@ if(document.fonts && document.fonts.load){
     const done = ()=>{
       if(finished || state.idx !== mine) return; finished = true; state.demoRunning = false;
       const last = cards[cards.length - 1]; showOnly(last); cards.forEach(c =>{ c.classList.remove("is-on"); markRight(c); });
-      pic.querySelectorAll(".px-ring").forEach(r => r.remove());
       pic.querySelectorAll(".clue-pulse").forEach(img => img.classList.remove("clue-pulse", "is-clue", "is-ok"));
       state.replayAudio = ()=> sayAll(all, ()=>{});
       navOn(slide, ()=> completeSlide(true));
@@ -20584,25 +20707,53 @@ if(document.fonts && document.fonts.load){
          each pops in as it is read, its words lit as they are said (asked 2026-12-15) */
       const optEls = [...c.__row.querySelectorAll(".pq-dopt")], owner = [], ospans = [];
       if(it.options) optEls.forEach(o => pqWords(o.querySelector(".pq-ot")).forEach(w =>{ ospans.push(w); owner.push(o); }));
-      pqKaraoke(clip(it.audio_q), pqWords(c.querySelector(".pq-qt")), ()=> pqKaraoke(it.options ? clip(it.audio_opts) : null, ospans, ()=>{
+      const a = c.__row.querySelector(".is-ans");
+      let highlight = null, tapped = false, again = 0, stopOptWords = null;
+      const lightClue = ()=>{ if(highlight) return; highlight = highlightPictureClue(pic, it.clue, "is-clue"); kPlay("sfx_k_sparkle", .45); mood("hint"); };
+      const answerIt = ()=>{
+        if(!alive()) return;
+        lightClue(); markRight(c); chSpark(a);
+        kPlay("sfx_k_correct", .5); mood("celebrate");
+        say(clip(it.audio_a), ()=>{ highlight.clear();
+          setTimeout(()=> step(i + 1), 450); });
+      };
+      /* 2026-12-17 «tap bahut der mein ho raha hai»: a tap:true item takes the child's tap the moment the answer
+         tile is on screen (even while the options are still being read - the reading stops and the answer is
+         said); the hand comes straight after the options are read, with no extra wait. */
+      const armTap = ()=>{
+        if(!it.tap || !a || a.classList.contains("pq-tapme") || tapped) return;
+        a.classList.add("pq-tapme");
+        a.addEventListener("click", ()=>{
+          if(tapped || !a.classList.contains("pq-tapme") || !alive()) return;
+          tapped = true; a.classList.remove("pq-tapme"); clearInterval(again);
+          if(typeof stopNudge === "function") stopNudge();
+          if(typeof stopAudio === "function") stopAudio();
+          if(stopOptWords) stopOptWords(); ospans.forEach(w => w.classList.remove("ch-saying"));
+          if(it.options) optEls.forEach(pqShowOpt);
+          sfxTap(); answerIt();
+        });
+      };
+      pqKaraoke(clip(it.audio_q), pqWords(c.querySelector(".pq-qt")), ()=>{ stopOptWords = pqKaraoke(it.options ? clip(it.audio_opts) : null, ospans, ()=>{
+        if(tapped) return;
         if(it.options) optEls.forEach(pqShowOpt);
         if(!alive()) return;
-        const highlight = highlightPictureClue(pic, it.clue, "is-clue"); kPlay("sfx_k_sparkle", .45); mood("hint");
-        setTimeout(()=>{
-          if(!alive()) return;
-          const a = c.__row.querySelector(".is-ans"); markRight(c); chSpark(a);
-          kPlay("sfx_k_correct", .5); mood("celebrate");
-          say(clip(it.audio_a), ()=>{ highlight.clear();
-            setTimeout(()=> step(i + 1), 450); });
-        }, 900);
-      }, k => pqShowOpt(owner[k])));
+        lightClue();
+        if(it.tap){
+          armTap();
+          const nudge = ()=>{ if(alive() && a.classList.contains("pq-tapme") && typeof pointNudgeAt === "function") pointNudgeAt(a); };
+          nudge(); again = setInterval(()=>{ if(!a.classList.contains("pq-tapme") || !alive()){ clearInterval(again); return; } nudge(); }, 6000);
+        } else setTimeout(answerIt, 900);
+      }, k =>{ if(tapped) return; pqShowOpt(owner[k]); if(owner[k] === a) armTap(); }); });
     };
     say(A(slide, "prompt"), ()=>{
       if(!alive()) return;
       picSound(d.scene_sound || d.img);
       step(0);
     });
-    setTimeout(()=>{ if(state.idx === mine && state.demoRunning) done(); }, 70000);
+    /* fail-safe for a clip that never ends - but never while T1 waits for the child's own tap */
+    const guard = setInterval(()=>{ if(state.idx !== mine || finished){ clearInterval(guard); return; } }, 5000);
+    setTimeout(function fs(){ if(state.idx !== mine || !state.demoRunning) return;
+      if(wrap.querySelector(".pq-tapme")){ setTimeout(fs, 10000); return; } done(); }, 70000);
   }
 
   /* praise, confetti, and the screen moves on (guided screens: by itself) */
@@ -20638,12 +20789,26 @@ if(document.fonts && document.fonts.load){
     const showRing = ()=>{ if(!ring && d.clue){ ring = highlightPictureClue(pic, d.clue, "is-clue"); kPlay("sfx_k_sparkle", .45); } };
     const hints = makeHints(slide, {
       host: wrap,
-      shake: (k, el)=> chShake(el),
+      /* 2026-12-17 «Bindu-aur-Chandrabindu ka mechanism lo - wrong, right, hint sab»: that lesson's ladder (makeLadder +
+         STORY_FILL .sf-opt): a wrong tap only buzzes (no red, nothing greyed); hint 1 = its line only; hint 2 = the
+         options are read one by one, the one being said turns orange and a little bigger; hint 3 = the others lock
+         (.35), the answer gets the orange ring and the hand, then its line; right = the answer turns orange and grows,
+         the other options float away. */
+      shake: (k, el)=>{ if(!el) return; el.classList.remove("pq-shake"); void el.offsetWidth; el.classList.add("pq-shake");
+        setTimeout(()=> el.classList.remove("pq-shake"), 450); },
       hint2: (k, el, done)=>{ mood("hint"); showRing();
-        const why = el && el.__o && el.__o.why; sayAll([why ? clip(why) : null, A(slide, "hint2")].filter(Boolean), done); },
+        const why = el && el.__o && el.__o.why;
+        const walk = ()=>{
+          const spans = [], owner = [];
+          d.options.forEach(o =>{ const b = btns.find(x => x.__o === o); if(!b) return;
+            pqWords(b.querySelector(".pq-ot")).forEach(w =>{ spans.push(w); owner.push(b); }); });
+          const light = (b)=> btns.forEach(x => x.classList.toggle("pq-trying", x === b));
+          pqKaraoke(A(slide, "hint2"), spans, ()=>{ btns.forEach(x => x.classList.remove("pq-trying")); done(); }, (i)=> light(owner[i]));
+        };
+        if(why) say(clip(why), walk); else walk(); },
       reveal: (k, el, done)=>{ mood("hint"); showRing();
         const right = btns.find(b => b.__o.t === d.answer);
-        btns.forEach(b => { if(b !== right) b.classList.add("pq-off"); });
+        btns.forEach(b => { b.classList.remove("pq-trying"); if(b !== right) b.classList.add("pq-off"); });
         right.classList.add("pq-glow"); revealHand(right, slide);
         say(A(slide, "hint3"), done); },
       idle: ()=> btns.forEach(pulseIdle)
@@ -20651,13 +20816,18 @@ if(document.fonts && document.fonts.load){
     btns.forEach(b => b.addEventListener("click", ()=>{
       if(state.idx !== mine || state.revealing || wrap.classList.contains("pq-solved") || b.classList.contains("pq-off")) return;
       hints.touch(); sfxTap();
+      /* 2026-12-17 «right answer ka mechanics reference file se lo» (बिन्दु और चंद्र बिन्दु, opt-cell):
+         right = green box + pop (no ✓ badge, 2026-12-17), the other options stay as they are; wrong = red buzz for 0.7 s, the box
+         stays tappable after the 1st miss and turns grey and locked from the 2nd; Hint 3 fades the others to .35
+         and the answer breathes green until it is tapped. */
       if(b.__o.t === d.answer){
-        b.classList.add("pq-right"); chSpark(b); btns.forEach(x => { if(x !== b) x.classList.add("pq-dim"); });
+        b.classList.remove("pq-glow", "pq-trying"); b.classList.add("pq-right"); chSpark(b);
+        if(typeof stopNudge === "function") stopNudge();
+        btns.forEach(x => { if(x !== b){ x.classList.remove("pq-trying"); x.classList.add("pq-away"); } });
         if(ring) ring.confirm(); else if(d.clue) highlightPictureClue(pic, d.clue, "is-ok");
         SwiftPAL.emit("pic_qa_item", { slide_id: slide.id, kind: d.kind, first_try: hints.total() === 0 });
         solved(slide, hints, wrap, A(slide, "correct"));
       } else {
-        b.classList.add("pq-wrong"); setTimeout(()=> b.classList.remove("pq-wrong"), 700);
         hints.wrong("_", b);
       }
     }));
@@ -20692,7 +20862,7 @@ if(document.fonts && document.fonts.load){
     pic.addEventListener("pointerleave", ()=> lens.classList.remove("on"));
     wrap.appendChild(q); wrap.appendChild(pic); host.appendChild(wrap);
     let ring = null;
-    const showRing = ()=>{ if(!ring){ ring = picRing(pic, d.clue, "is-clue"); kPlay("sfx_k_sparkle", .45); } };
+    const showRing = ()=>{ if(!ring && d.clue){ ring = highlightPictureClue(pic, d.clue, "is-clue"); kPlay("sfx_k_sparkle", .45); } };
     const first = spots.find(s => s.__h.ok);
     const hints = makeHints(slide, {
       host: wrap,
@@ -20701,23 +20871,21 @@ if(document.fonts && document.fonts.load){
         const why = el && el.__h && el.__h.why; sayAll([why ? clip(why) : null, A(slide, "hint2")].filter(Boolean), done); },
       reveal: (k, el, done)=>{ mood("hint"); showRing();
         spots.forEach(s => { if(!s.__h.ok) s.classList.add("pq-off"); });
-        first.classList.add("pq-glow"); revealHand(first, slide); say(A(slide, "hint3"), done); },
+        revealHand(first, slide); say(A(slide, "hint3"), done); },
       idle: ()=> pulseIdle(pic)
     });
     spots.forEach(s => s.addEventListener("click", (e)=>{
       e.stopPropagation();
       if(state.idx !== mine || state.revealing || wrap.classList.contains("pq-solved") || s.classList.contains("pq-off")) return;
       hints.touch(); kPlay("sfx_k_tap", .5);
-      const mark = picRing(pic, s.__h, s.__h.ok ? "is-ok" : "is-no");
       if(s.__h.ok){
-        chSpark(mark);
-        if(ring) ring.remove();
+        if(ring) ring.clear();
+        highlightPictureClue(pic, s.__h, "is-ok");
         /* the other clues light up too: the child sees every proof in the picture */
-        spots.forEach(o => { if(o !== s && o.__h.ok) setTimeout(()=> picRing(pic, o.__h, "is-ok is-also"), 500); });
+        spots.forEach(o => { if(o !== s && o.__h.ok) setTimeout(()=> highlightPictureClue(pic, o.__h, "is-ok"), 500); });
         SwiftPAL.emit("pic_qa_item", { slide_id: slide.id, kind: "clue", spot: s.__h.label, first_try: hints.total() === 0 });
         solved(slide, hints, wrap, A(slide, "correct"));
       } else {
-        setTimeout(()=>{ mark.classList.add("px-out"); setTimeout(()=> mark.remove(), 400); }, 900);
         hints.wrong("_", s);
       }
     }));

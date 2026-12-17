@@ -51,17 +51,65 @@ html,body{ margin:0; height:100%; overflow:hidden; background:#dbb98e; font-fami
 .sentence .opt{ display:flex; align-items:center; justify-content:center; gap:12px; font-size:30px; min-height:64px; padding:6px 16px; }
 .sentence .opt img{ width:44px; height:44px; object-fit:contain; pointer-events:none; }
 #scene img.pic{ width:100%; height:100%; object-fit:cover; display:block; }
-#scene.has-stickers{ background:#fffdf8; }
 #scene .question-sticker{ position:absolute; display:block; width:auto; max-width:100%;
   object-fit:contain; transform:translate(-50%,-50%); pointer-events:none; }
+#scene::before, #scene[data-question="A2"]::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+}
+#scene[data-question="A2"]::before{
+  background:radial-gradient(ellipse, #36231366, transparent 72%) 52% 96% / 42% 11% no-repeat;
+}
+#scene[data-question="A2"]::after{
+  z-index:1;
+  background:radial-gradient(ellipse, #49231280, transparent 72%) 51% 61% / 16% 5% no-repeat;
+}
+#scene[data-question="A2"] [data-sticker="billi"]{ z-index:2; }
+#scene[data-question="A3"]::before{
+  background:radial-gradient(ellipse, #2926297a, transparent 72%) 64% 96% / 27% 6% no-repeat;
+}
+/* The sari continues behind the counter's back edge. */
+#scene[data-question="A3"] [data-sticker="khana-banati-maa"]{ clip-path:inset(0 0 12.5%); }
+#scene[data-question="B1"]::before{
+  background:radial-gradient(ellipse, #50332166, transparent 72%) 51% 91.8% / 28% 8% no-repeat;
+}
+#scene[data-question="B2"]::before{
+  background:radial-gradient(ellipse, #301a3d80, transparent 72%) 34% 95% / 21% 8% no-repeat,
+             radial-gradient(ellipse, #301a3d70, transparent 72%) 65% 92% / 19% 8% no-repeat;
+}
+#scene[data-question="B3"]::before{
+  background:radial-gradient(ellipse, #32476970, transparent 72%) 27% 96% / 21% 9% no-repeat,
+             radial-gradient(ellipse, #32476970, transparent 72%) 73% 96% / 21% 9% no-repeat;
+}
+/* B4: SME picture already has its own shadows. */
+#scene[data-question="G7"]::before{
+  background:radial-gradient(ellipse, #50332160, transparent 72%) 37% 92% / 22% 7% no-repeat,
+             radial-gradient(ellipse, #50332160, transparent 72%) 63% 94% / 16% 5% no-repeat;
+}
+/* Scale the balloon around the end of its string so the child's grip stays aligned. */
+#scene [data-sticker="gubbara"]{ transform-origin:41.4% 90.3%; }
 .opt.shake{ animation:shake .48s ease; }
 @keyframes shake{ 20%{ transform:translateX(-10px); } 40%{ transform:translateX(10px); } 60%{ transform:translateX(-7px); } 80%{ transform:translateX(7px); } }
-.ring{ position:absolute; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%; pointer-events:none; z-index:3;
-  border:4px solid var(--gold); box-shadow:0 0 0 2px #fff9; }
-.ring.ok{ border-color:var(--ok); }
-.ring.no{ border-color:#F93544; }
+/* 2026-12-17 «game puzzle ka images ka element bhi aisa hi highlight jaisa T aur G screen ka»: only while it is the clue,
+   the piece gets a thick white sticker outline (die-cut look) and breathes; before that it is plain. */
+#scene .question-sticker.clue-pulse{
+  --clue-color:rgba(255,206,80,.85); --o:4px;
+  filter:drop-shadow(var(--o) 0 0 #fff) drop-shadow(calc(-1 * var(--o)) 0 0 #fff) drop-shadow(0 var(--o) 0 #fff) drop-shadow(0 calc(-1 * var(--o)) 0 #fff)
+         drop-shadow(0 0 4px var(--clue-color));
+  animation:questionCluePulse 1.15s ease-in-out infinite;
+}
+#scene .question-sticker.clue-pulse.ok{ --clue-color:rgba(53,203,134,.9); }
+@keyframes questionCluePulse{
+  50%{ transform:translate(-50%,-50%) scale(1.06);
+       filter:drop-shadow(var(--o) 0 0 #fff) drop-shadow(calc(-1 * var(--o)) 0 0 #fff) drop-shadow(0 var(--o) 0 #fff) drop-shadow(0 calc(-1 * var(--o)) 0 #fff)
+              drop-shadow(0 0 12px var(--clue-color)); }
+}
+/* pieces standing on the ground / on the table do not grow (they would float); they breathe in the outline glow */
+#scene:not([data-question="A1"]) .question-sticker.clue-pulse{ animation-name:groundedCluePulse; }
+@keyframes groundedCluePulse{
+  50%{ filter:drop-shadow(var(--o) 0 0 #fff) drop-shadow(calc(-1 * var(--o)) 0 0 #fff) drop-shadow(0 var(--o) 0 #fff) drop-shadow(0 calc(-1 * var(--o)) 0 #fff)
+              drop-shadow(0 0 12px var(--clue-color)) brightness(1.1); }
+}
 .spot{ position:absolute; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%; border:0; background:transparent; z-index:4; cursor:pointer; padding:0; }
-.spot.glow{ animation:glow 1.1s ease-in-out infinite; }
 .spot.off{ pointer-events:none; }
 #lens{ position:absolute; z-index:6; width:64px; height:64px; pointer-events:none; opacity:0; transform:translate(-28%,-28%); transition:opacity .2s; }
 #lens.on{ opacity:1; }
@@ -78,7 +126,21 @@ html,body{ margin:0; height:100%; overflow:hidden; background:#dbb98e; font-fami
 @keyframes pop{ 40%{ transform:scale(1.08); } }
 .opt.dim{ opacity:.45; } .opt.off{ opacity:.35; filter:grayscale(.7); pointer-events:none; }
 .opt.glow{ animation:glow 1.1s ease-in-out infinite; }
-@keyframes glow{ 50%{ box-shadow:0 0 0 10px rgba(255,194,26,.55), 0 0 30px 10px rgba(255,194,26,.45); } }
+/* 2026-12-17 «red to kahin use nahi kar raha - Bindu-aur-Chandrabindu ka mechanism lo»: the reference's option states,
+   as in the lesson's G1-G6 - wrong = buzz shake only (no red, no grey) · hint 2 = the option being read turns orange and
+   1.08x · hint 3 = the others .35 and locked, the answer an orange border with a soft yellow ring · right = the answer
+   orange and bigger, the others float away. */
+.opt.shake{ animation:buzz .4s; }
+@keyframes buzz{ 0%,100%{ transform:translateX(0); } 20%{ transform:translateX(-9px); } 40%{ transform:translateX(9px); }
+  60%{ transform:translateX(-6px); } 80%{ transform:translateX(6px); } }
+.opt.trying{ scale:1.08; color:#FF8A00; transition:scale .15s ease; }
+.opt.off{ opacity:.35; filter:none; pointer-events:none; transition:opacity .3s; animation:none; }
+.opt.glow{ border-color:#F2A100; animation:none; box-shadow:0 0 0 8px rgba(255,200,60,.35), 0 4px 0 #D98E00; }
+.opt.right{ background:#fff; border-color:#F2A100; color:#FF8A00; box-shadow:0 4px 0 #D98E00; scale:1;
+  animation:okPop .45s cubic-bezier(.3,1.4,.5,1); }
+@keyframes okPop{ 0%{ transform:scale(1); } 45%{ transform:scale(1.08); } 100%{ transform:scale(1); } }
+.opt.away{ animation:optAway .9s cubic-bezier(.5,0,.75,.6) forwards; pointer-events:none; }
+@keyframes optAway{ to{ transform:translateY(-60px); opacity:0; } }
 #clueHint{ margin-top:16px; text-align:center; font:800 26px/1.3 var(--font); color:#6b4a12; background:#FFF6DD; border:3px dashed #FFC21A; border-radius:20px; padding:10px; }
 
 /* The eight interlocking pieces are the focus of the gameplay screen. */
@@ -93,14 +155,29 @@ html,body{ margin:0; height:100%; overflow:hidden; background:#dbb98e; font-fami
 /* The clipped face is the hit area, including the interlocking tabs. */
 .pc{ position:absolute; z-index:2; pointer-events:none; filter:drop-shadow(0 0 1px #9b6f43) drop-shadow(0 2px 2px #4b2e1855); }
 .pc .pf{ position:absolute; inset:0; background-repeat:no-repeat; display:flex; align-items:center; justify-content:center; }
-.pc.q{ filter:drop-shadow(0 0 1px var(--paper-edge)) drop-shadow(0 2px 2px #4b2e1855); }
-.pc.q .pf{ background:var(--paper) !important;
-  background:linear-gradient(145deg,color-mix(in srgb,var(--paper) 75%,white),var(--paper) 73%) !important; }
-.pc .qm{ display:none; font:800 98px/1 var(--font); color:#103768; }
-.pc.q .qm{ display:block; }
+.pc.q .pf{ background:transparent !important; }
+.pc .qface, .pc .qbadge, .pc .qsp, .pc .qrim{ display:none; }
+.pc.q .qrim{ display:block; position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
+/* the board wears a white frame, like the reference picture card */
+#board{ box-shadow:0 0 0 8px #fff, 0 3px 5px 8px #57381855, 0 14px 28px 8px #57381833; border-radius:6px; }
+/* closed piece, as in Alu-Malu-Kalu: a thick edge in the theme colour, candy gradient, white dots and a shine */
+.pc.q{ filter:drop-shadow(0 3px 3px #4b2e1840); transition:transform .18s ease, filter .18s ease; }
+.pc.q .qface{ display:block; position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse 34% 9% at 40% 25%, rgba(255,255,255,.30) 98%, transparent 100%),
+    radial-gradient(circle at 16px 16px, rgba(255,255,255,.22) 6.5px, transparent 7.5px) 0 0 / 64px 64px,
+    radial-gradient(circle at 48px 48px, rgba(255,255,255,.22) 3.5px, transparent 4.5px) 0 0 / 64px 64px,
+    linear-gradient(150deg, var(--ql) 18%, var(--qd) 72%); }
+.pc.q .qbadge{ display:block; position:relative; overflow:visible; pointer-events:none; filter:drop-shadow(0 3px 3px rgba(0,0,0,.12)); }
+.pc.q .qbob{ transform-box:fill-box; transform-origin:50% 50%; animation:qpBob 2.6s ease-in-out var(--qp-d,0s) infinite; }
+.pc.q .qsp{ display:block; position:absolute; translate:-50% -50%; pointer-events:none; animation:qpTwinkle 1.8s ease-in-out infinite; }
+.pc.q .qsp2{ animation-delay:-.6s; } .pc.q .qsp3{ animation-delay:-1.2s; }
+@keyframes qpBob{ 0%,100%{ transform:translateY(0) rotate(-4deg); } 50%{ transform:translateY(-10px) rotate(4deg); } }
+@keyframes qpTwinkle{ 0%,100%{ opacity:.25; transform:scale(.6); } 50%{ opacity:1; transform:scale(1.15); } }
+@media (prefers-reduced-motion:reduce){ .pc.q .qbob, .pc.q .qsp{ animation:none; } }
 .pc.q.ask .pf{ pointer-events:auto; cursor:pointer; }
-.pc.q.ask:hover{ z-index:3; filter:drop-shadow(0 0 1px var(--paper-edge)) drop-shadow(0 4px 5px #4b2e1880); }
-.pc.q.ask:hover .pf{ filter:brightness(1.08); }
+.pc.q.ask:hover{ z-index:3; transform:translateY(-4px); filter:drop-shadow(0 10px 12px rgba(11,61,140,.28)); }
+.pc.q.ask:hover .pf{ filter:brightness(1.04); }
 .pc.open{ opacity:.25; pointer-events:none; }
 .pc.got{ pointer-events:none; }
 #board.done .pc{ filter:none; }
@@ -202,13 +279,13 @@ html,body{ margin:0; height:100%; overflow:hidden; background:#dbb98e; font-fami
 </div>
 <script>
 "use strict";
-const ITEMS = [{"id": "A1", "picture": "a1_balloon", "strand": "A", "t": "pick", "scn": "scn_g_patang", "kind": "देखकर", "q": "बच्चे के हाथ में क्या है?", "opts": [{"t": "पतंग"}, {"t": "गुब्बारा"}, {"t": "चिड़िया"}], "ans": "गुब्बारा", "clue": [61, 19, 10], "h1": "बच्चे के हाथ में देखिए।", "h2": "पतंग, गुब्बारा, चिड़िया।", "h3": "बच्चे के हाथ में गुब्बारा है। यह सही उत्तर है, इस पर टैप कीजिए।"}, {"id": "A2", "picture": "a2_cat_on_table", "strand": "A", "t": "pick", "scn": "scn_g_tuta", "kind": "देखकर", "q": "मेज़ के ऊपर कौन बैठा है?", "opts": [{"t": "कुत्ता"}, {"t": "बिल्ली"}, {"t": "गिलहरी"}], "ans": "बिल्ली", "clue": [60, 36, 14], "h1": "मेज़ के ऊपर ध्यान से देखिए।", "h2": "कुत्ता, बिल्ली, गिलहरी।", "h3": "मेज़ के ऊपर बिल्ली बैठी है। यह सही उत्तर है, इस पर टैप कीजिए।"}, {"id": "A3", "picture": "a3_cooking", "strand": "A", "t": "pick", "scn": "scn_g_rasoi", "kind": "देखकर", "q": "माँ क्या बना रही है?", "opts": [{"t": "खिलौना"}, {"t": "पतंग"}, {"t": "खाना"}], "ans": "खाना", "clue": [69, 70, 15], "h1": "ध्यान से देखिए, माँ कहाँ खड़ी हैं?", "h2": "खिलौना, पतंग, खाना।", "h3": "माँ खाना बना रही हैं। यह सही उत्तर है, इस पर टैप कीजिए।"}, {"id": "B1", "picture": "b1_hurt_knee", "strand": "B", "t": "pick", "scn": "scn_g_baal", "kind": "सोचकर", "q": "लड़की क्यों रो रही है?", "say": "चित्र में लड़की क्यों रो रही है?", "opts": [{"t": "उसे चोट लगी है।"}, {"t": "उसे भूख लगी है।", "tag": "own"}, {"t": "उसे नींद आ रही है।", "tag": "own"}], "ans": "उसे चोट लगी है।", "clue": [44, 57, 7], "h1": "लड़की के घुटने को देखिए।", "h2": "उसे चोट लगी है। उसे भूख लगी है। उसे नींद आ रही है।", "h3": "लड़की को चोट लगी है। यह सही उत्तर है, इस पर टैप कीजिए।"}, {"id": "B2", "picture": "b2_sleepy_boy", "strand": "B", "t": "pick", "scn": "scn_g_raat", "kind": "सोचकर", "q": "बच्चे के बारे में कौन-सी बात सही है?", "say": "चित्र देखकर बताइए, बच्चे के बारे में कौन-सी बात सही है?", "opts": [{"t": "वह गुस्से में है।", "tag": "own"}, {"t": "उसे नींद आ रही है।"}, {"t": "वह पढ़ रहा है।", "tag": "own"}], "ans": "उसे नींद आ रही है।", "clue": [48, 43, 12], "h1": "चित्र में बच्चे का चेहरा देखिए।", "h2": "वह गुस्से में है। उसे नींद आ रही है। वह पढ़ रहा है।", "h3": "बच्चे को नींद आ रही है। यह सही उत्तर है, इस पर टैप कीजिए।"}, {"id": "B3", "picture": "b3_cold_weather", "strand": "B", "t": "pick", "scn": "scn_g_sardi", "kind": "सोचकर", "q": "बच्चों ने स्वेटर क्यों पहने हैं?", "say": "चित्र देखिए और बताइए, बच्चों ने स्वेटर क्यों पहने हैं?", "opts": [{"t": "बहुत धूप हो रही है।", "tag": "own"}, {"t": "बहुत बरसात हो रही है।", "tag": "own"}, {"t": "बहुत ठंड हो रही है।"}], "ans": "बहुत ठंड हो रही है।", "clue": [43, 59, 9], "h1": "चित्र को ध्यान से देखिए।", "h2": "बहुत धूप हो रही है। बहुत बरसात हो रही है। बहुत ठंड हो रही है।", "h3": "बहुत ठंड हो रही है। यह सही उत्तर है, इस पर टैप कीजिए।"}, {"id": "B4", "picture": "b4_wet_floor", "strand": "B", "t": "pick", "scn": "scn_g_gila_farsh", "kind": "सोचकर", "q": "अध्यापिका बच्चे को क्यों रोक रही होंगी?", "say": "चित्र देखिए और बताइए, अध्यापिका बच्चे को क्यों रोक रही होंगी?", "opts": [{"t": "बच्चे के जूते गंदे हो सकते हैं।", "tag": "own"}, {"t": "बच्चे की किताबें गीली हो सकती हैं।", "tag": "own"}, {"t": "बच्चा गीले फर्श पर फिसल सकता है।"}], "ans": "बच्चा गीले फर्श पर फिसल सकता है।", "clue": [51, 87, 7], "h1": "फर्श को ध्यान से देखिए।", "h2": "बच्चे के जूते गंदे हो सकते हैं। बच्चे की किताबें गीली हो सकती हैं। बच्चा गीले फर्श पर फिसल सकता है।", "h3": "बच्चा गीले फर्श पर फिसल सकता है। यह सही उत्तर है, इस पर टैप कीजिए।"}, {"id": "G7", "picture": "scn_icecream", "strand": "S", "t": "pick", "kind": "वाक्य पूरा कीजिए", "q": "बच्ची उदास है क्योंकि उसकी ____ गिर गई।", "sentence": {"pre": "बच्ची उदास है क्योंकि उसकी ", "post": " गिर गई।", "prompt": "सही शब्द चुनकर वाक्य पूरा कीजिए।"}, "opts": [{"t": "किताब", "picture": "obj_kitab"}, {"t": "आइसक्रीम", "picture": "obj_icecream"}, {"t": "टोपी", "picture": "obj_topi"}], "ans": "आइसक्रीम", "say": "चित्र देखकर सही शब्द चुनकर वाक्य पूरा कीजिए।", "h1": "फिर से देखिए। चित्र देखकर सही शब्द चुनकर वाक्य पूरा कीजिए।", "h2": "बच्ची उदास है क्योंकि उसकी आइसक्रीम गिर गई।", "h3": "चित्र में बच्ची की आइसक्रीम ज़मीन पर गिरी है। आइसक्रीम शब्द को खाली जगह में डालिए।"}];
+const ITEMS = [{"id": "A1", "picture": "a1_balloon", "strand": "A", "t": "pick", "scn": "scn_g_patang", "kind": "देखकर", "q": "बच्चे के हाथ में क्या है?", "opts": [{"t": "पतंग"}, {"t": "गुब्बारा"}, {"t": "चिड़िया"}], "ans": "गुब्बारा", "h1": "बच्चे के हाथ में देखिए।", "h2": "पतंग, गुब्बारा, चिड़िया।", "h3": "बच्चे के हाथ में गुब्बारा है। यह सही उत्तर है, इस पर टैप कीजिए।", "clueStickers": ["gubbara"], "backdrop": "question-a1-balloon", "stickers": [{"id": "gubbara", "src": "a1-balloon/gubbara.webp", "alt": "धागे वाला लाल गुब्बारा", "x": 58.1, "y": 34.5, "size": 55}, {"id": "gubbare-wala-ladka", "src": "a1-balloon/gubbare-wala-ladka.webp", "alt": "गुब्बारे की डोर पकड़े बच्चा", "x": 35, "y": 63.5, "size": 91}]}, {"id": "A2", "picture": "a2_cat_on_table", "strand": "A", "t": "pick", "scn": "scn_g_tuta", "kind": "देखकर", "q": "मेज़ के ऊपर कौन बैठा है?", "opts": [{"t": "कुत्ता"}, {"t": "बिल्ली"}, {"t": "गिलहरी"}], "ans": "बिल्ली", "h1": "मेज़ के ऊपर ध्यान से देखिए।", "h2": "कुत्ता, बिल्ली, गिलहरी।", "h3": "मेज़ के ऊपर बिल्ली बैठी है। यह सही उत्तर है, इस पर टैप कीजिए।", "clueStickers": ["billi"], "backdrop": "question-a2-billi", "stickers": [{"id": "mez", "src": "a2-billi/mez.webp", "alt": "लकड़ी की मेज़", "x": 50, "y": 70, "size": 86}, {"id": "billi", "src": "a2-billi/billi.webp", "alt": "मेज़ पर बैठी नारंगी बिल्ली", "x": 51, "y": 38, "size": 56}]}, {"id": "A3", "picture": "a3_cooking", "strand": "A", "t": "pick", "scn": "scn_g_rasoi", "kind": "देखकर", "q": "माँ क्या बना रही है?", "opts": [{"t": "खिलौना"}, {"t": "पतंग"}, {"t": "खाना"}], "ans": "खाना", "h1": "ध्यान से देखिए, माँ कहाँ खड़ी हैं?", "h2": "खिलौना, पतंग, खाना।", "h3": "माँ खाना बना रही हैं। यह सही उत्तर है, इस पर टैप कीजिए।", "clueStickers": ["sabzi-ki-kadhai"], "backdrop": "question-a3-khana", "stickers": [{"id": "gas-chulha", "src": "a3-khana/gas-chulha.webp", "alt": "नीली लौ वाला गैस चूल्हा", "x": 60.5, "y": 90, "size": 18}, {"id": "sabzi-ki-kadhai", "src": "a3-khana/sabzi-ki-kadhai.webp", "alt": "गैस चूल्हे पर सब्ज़ियों से भरी कड़ाही", "x": 60.5, "y": 65, "size": 67}, {"id": "khana-banati-maa", "src": "a3-khana/khana-banati-maa.webp", "alt": "कड़ाही में करछी चलाती माँ", "x": 34, "y": 48.6, "size": 98}]}, {"id": "B1", "picture": "b1_hurt_knee", "strand": "B", "t": "pick", "scn": "scn_g_baal", "kind": "सोचकर", "q": "लड़की क्यों रो रही है?", "say": "चित्र में लड़की क्यों रो रही है?", "opts": [{"t": "उसे चोट लगी है।"}, {"t": "उसे भूख लगी है।", "tag": "own"}, {"t": "उसे नींद आ रही है।", "tag": "own"}], "ans": "उसे चोट लगी है।", "h1": "लड़की के घुटने को देखिए।", "h2": "उसे चोट लगी है। उसे भूख लगी है। उसे नींद आ रही है।", "h3": "लड़की को चोट लगी है। यह सही उत्तर है, इस पर टैप कीजिए।", "clueStickers": ["ghutne-par-chot-wali-ladki"], "backdrop": "question-b1-chot", "stickers": [{"id": "ghutne-par-chot-wali-ladki", "src": "b1-chot/ghutne-par-chot-wali-ladki.webp", "alt": "घुटना पकड़कर रोती हुई लड़की", "x": 50, "y": 51, "size": 87}]}, {"id": "B2", "picture": "b2_sleepy_boy", "strand": "B", "t": "pick", "scn": "scn_g_raat", "kind": "सोचकर", "q": "बच्चे के बारे में कौन-सी बात सही है?", "say": "चित्र देखकर बताइए, बच्चे के बारे में कौन-सी बात सही है?", "opts": [{"t": "वह गुस्से में है।", "tag": "own"}, {"t": "उसे नींद आ रही है।"}, {"t": "वह पढ़ रहा है।", "tag": "own"}], "ans": "उसे नींद आ रही है।", "h1": "चित्र में बच्चे का चेहरा देखिए।", "h2": "वह गुस्से में है। उसे नींद आ रही है। वह पढ़ रहा है।", "h3": "बच्चे को नींद आ रही है। यह सही उत्तर है, इस पर टैप कीजिए।", "clueStickers": ["jamhaai-leta-ladka-full"], "backdrop": "question-b2-neend", "stickers": [{"id": "kursi", "src": "b2-neend/kursi.webp", "alt": "कुर्सी", "x": 64, "y": 66, "size": 54}, {"id": "jamhaai-leta-ladka-full", "src": "b2-neend/jamhaai-leta-ladka-full.webp", "alt": "पाजामा पहने जम्हाई लेता बच्चा", "x": 36, "y": 52, "size": 81}]}, {"id": "B3", "picture": "b3_cold_weather", "strand": "B", "t": "pick", "scn": "scn_g_sardi", "kind": "सोचकर", "q": "बच्चों ने स्वेटर क्यों पहने हैं?", "say": "चित्र देखिए और बताइए, बच्चों ने स्वेटर क्यों पहने हैं?", "opts": [{"t": "बहुत धूप हो रही है।", "tag": "own"}, {"t": "बहुत बरसात हो रही है।", "tag": "own"}, {"t": "बहुत ठंड हो रही है।"}], "ans": "बहुत ठंड हो रही है।", "h1": "चित्र को ध्यान से देखिए।", "h2": "बहुत धूप हो रही है। बहुत बरसात हो रही है। बहुत ठंड हो रही है।", "h3": "बहुत ठंड हो रही है। यह सही उत्तर है, इस पर टैप कीजिए।", "clueStickers": ["sardi-mein-ladka-full", "sardi-mein-ladki-full"], "backdrop": "question-b3-sardi", "stickers": [{"id": "sardi-mein-ladka-full", "src": "b3-sardi/sardi-mein-ladka-full.webp", "alt": "स्वेटर और टोपी पहना लड़का", "x": 31, "y": 52, "size": 82}, {"id": "sardi-mein-ladki-full", "src": "b3-sardi/sardi-mein-ladki-full.webp", "alt": "स्वेटर और टोपी पहनी लड़की", "x": 69, "y": 52, "size": 82}]}, {"id": "B4", "picture": "b4_wet_floor", "strand": "B", "t": "pick", "scn": "scn_g_gila_farsh", "kind": "सोचकर", "q": "अध्यापिका बच्चे को क्यों रोक रही होंगी?", "say": "चित्र देखिए और बताइए, अध्यापिका बच्चे को क्यों रोक रही होंगी?", "opts": [{"t": "बच्चे के जूते गंदे हो सकते हैं।", "tag": "own"}, {"t": "बच्चे की किताबें गीली हो सकती हैं।", "tag": "own"}, {"t": "बच्चा गीले फर्श पर फिसल सकता है।"}], "ans": "बच्चा गीले फर्श पर फिसल सकता है।", "h1": "फर्श को ध्यान से देखिए।", "h2": "बच्चे के जूते गंदे हो सकते हैं। बच्चे की किताबें गीली हो सकती हैं। बच्चा गीले फर्श पर फिसल सकता है।", "h3": "बच्चा गीले फर्श पर फिसल सकता है। यह सही उत्तर है, इस पर टैप कीजिए।", "clueStickers": ["geela-farsh"], "backdrop": "question-b4-geela-farsh", "stickers": [{"id": "geela-farsh", "src": "b4-geela-farsh/geela-farsh.webp", "alt": "फ़र्श पर फैला पानी", "x": 52.14, "y": 86.47, "size": 17.48}]}, {"id": "G7", "picture": "scn_icecream", "strand": "S", "t": "pick", "kind": "वाक्य पूरा कीजिए", "q": "बच्ची उदास है क्योंकि उसकी ____ गिर गई।", "sentence": {"pre": "बच्ची उदास है क्योंकि उसकी ", "post": " गिर गई।", "prompt": "सही शब्द चुनकर वाक्य पूरा कीजिए।"}, "opts": [{"t": "किताब", "picture": "obj_kitab"}, {"t": "आइसक्रीम", "picture": "obj_icecream"}, {"t": "टोपी", "picture": "obj_topi"}], "ans": "आइसक्रीम", "say": "सही शब्द चुनकर वाक्य पूरा कीजिए।", "h1": "फिर से देखिए। सही शब्द चुनकर वाक्य पूरा कीजिए।", "h2": "बच्ची उदास है क्योंकि उसकी आइसक्रीम गिर गई।", "h3": "चित्र में बच्ची की आइसक्रीम ज़मीन पर गिरी है। यह सही उत्तर है, इस पर टैप कीजिए।", "clueStickers": ["giri-icecream-scoop"], "backdrop": "question-g7-icecream", "stickers": [{"id": "udaas-ladki-alag", "src": "g7-icecream/udaas-ladki-alag.webp", "alt": "खाली कोन लिए उदास बच्ची", "x": 38, "y": 53, "size": 82}, {"id": "giri-icecream-scoop", "src": "g7-icecream/giri-icecream-scoop.webp", "alt": "ज़मीन पर गिरी आइसक्रीम", "x": 62, "y": 84, "size": 15}]}];
 const STRANDS = {"A": "सीधे प्रश्न", "B": "क्यों / कैसा", "S": "वाक्य पूरा कीजिए"};
 const STRAND_ORDER = ["A", "B", "S"];
 const REPLAY = {"A": "G1, G2, G4, G5", "B": "T3, G3, G6", "S": "T3, G3, G6"};
 const PRAISE = ["praise1", "praise2", "praise3", "praise4"];
-const VO = {"start": "आइए अब चित्र देखकर इन प्रश्नों के उत्तर दीजिए और चित्र पहेली सुलझाइए। पहले पूरा चित्र ध्यान से देखिए।", "start_go": "यह चित्र ध्यान से देखिए।", "break": "अरे! चित्र टुकड़ों में बँट गया! कोई भी प्रश्न वाला टुकड़ा चुनिए।", "pick": "अब अगला टुकड़ा चुनिए।", "praise1": "शाबाश! एक टुकड़ा मिला!", "praise2": "बहुत बढ़िया, जासूस!", "praise3": "वाह, बिलकुल सही!", "praise4": "सही! पहेली बनती जा रही है।", "why_own": "यह आप अपने मन से सोच रहे हैं। चित्र में इसका कोई सुराग नहीं है।", "why_lit": "यह चित्र में दिखता है, पर यह इस प्रश्न का उत्तर नहीं है।", "puzzle_done": "वाह! पहेली पूरी हो गई! आपने पूरा चित्र वापस जोड़ दिया!", "end_win": "आपने हर प्रश्न का उत्तर पहली बार में ही चित्र से ढूँढ लिया। आप सच्चे चित्र जासूस हैं!", "end_notyet": "बहुत अच्छी कोशिश! आपने पहेली पूरी कर ली। चलिए, थोड़ा और अभ्यास करते हैं।", "A1_q": "चित्र देखिए। बच्चे के हाथ में क्या है?", "A1_h1": "बच्चे के हाथ में देखिए।", "A1_h2": "पतंग, गुब्बारा, चिड़िया।", "A1_h3": "बच्चे के हाथ में गुब्बारा है। यह सही उत्तर है, इस पर टैप कीजिए।", "A2_q": "चित्र देखिए। मेज़ के ऊपर कौन बैठा है?", "A2_h1": "मेज़ के ऊपर ध्यान से देखिए।", "A2_h2": "कुत्ता, बिल्ली, गिलहरी।", "A2_h3": "मेज़ के ऊपर बिल्ली बैठी है। यह सही उत्तर है, इस पर टैप कीजिए।", "A3_q": "चित्र देखिए। माँ क्या बना रही है?", "A3_h1": "ध्यान से देखिए, माँ कहाँ खड़ी हैं?", "A3_h2": "खिलौना, पतंग, खाना।", "A3_h3": "माँ खाना बना रही हैं। यह सही उत्तर है, इस पर टैप कीजिए।", "B1_q": "चित्र में लड़की क्यों रो रही है?", "B1_h1": "लड़की के घुटने को देखिए।", "B1_h2": "उसे चोट लगी है। उसे भूख लगी है। उसे नींद आ रही है।", "B1_h3": "लड़की को चोट लगी है। यह सही उत्तर है, इस पर टैप कीजिए।", "B2_q": "चित्र देखकर बताइए, बच्चे के बारे में कौन-सी बात सही है?", "B2_h1": "चित्र में बच्चे का चेहरा देखिए।", "B2_h2": "वह गुस्से में है। उसे नींद आ रही है। वह पढ़ रहा है।", "B2_h3": "बच्चे को नींद आ रही है। यह सही उत्तर है, इस पर टैप कीजिए।", "B3_q": "चित्र देखिए और बताइए, बच्चों ने स्वेटर क्यों पहने हैं?", "B3_h1": "चित्र को ध्यान से देखिए।", "B3_h2": "बहुत धूप हो रही है। बहुत बरसात हो रही है। बहुत ठंड हो रही है।", "B3_h3": "बहुत ठंड हो रही है। यह सही उत्तर है, इस पर टैप कीजिए।", "B4_q": "चित्र देखिए और बताइए, अध्यापिका बच्चे को क्यों रोक रही होंगी?", "B4_h1": "फर्श को ध्यान से देखिए।", "B4_h2": "बच्चे के जूते गंदे हो सकते हैं। बच्चे की किताबें गीली हो सकती हैं। बच्चा गीले फर्श पर फिसल सकता है।", "B4_h3": "बच्चा गीले फर्श पर फिसल सकता है। यह सही उत्तर है, इस पर टैप कीजिए।", "G7_q": "चित्र देखकर सही शब्द चुनकर वाक्य पूरा कीजिए।", "G7_h1": "फिर से देखिए। चित्र देखकर सही शब्द चुनकर वाक्य पूरा कीजिए।", "G7_h2": "बच्ची उदास है क्योंकि उसकी आइसक्रीम गिर गई।", "G7_h3": "चित्र में बच्ची की आइसक्रीम ज़मीन पर गिरी है। आइसक्रीम शब्द को खाली जगह में डालिए।", "G7_correct": "शाबाश! बच्ची उदास है क्योंकि उसकी आइसक्रीम गिर गई।"};
-const ART = ["a1_balloon", "a2_cat_on_table", "a3_cooking", "b1_hurt_knee", "b2_sleepy_boy", "b3_cold_weather", "b4_wet_floor", "bg_game_desk", "bg_puzzle_table", "magnifier", "obj_icecream", "obj_kitab", "obj_topi", "piece_badge", "puzzle_park", "puzzle_park_sme", "puzzle_picture", "puzzle_picture_anim", "puzzle_tray", "scn_g_baal", "scn_g_baal_anim", "scn_g_gila_farsh", "scn_g_gila_farsh_anim", "scn_g_patang", "scn_g_patang_anim", "scn_g_raat", "scn_g_raat_anim", "scn_g_rasoi", "scn_g_rasoi_anim", "scn_g_sardi", "scn_g_sardi_anim", "scn_g_tuta", "scn_g_tuta_anim", "scn_icecream", "sw_celebrate", "sw_celebrate_anim", "sw_hint", "sw_hint_anim", "sw_neutral", "sw_talking", "sw_tryagain", "sw_tryagain_anim", "sw_wave", "swiftee_detective", "swiftee_detective_cheer_anim", "swiftee_detective_idle_anim", "swiftee_detective_think_anim", "title_sticker"];
+const VO = {"start": "आइए अब चित्र देखकर इन प्रश्नों के उत्तर दीजिए और चित्र पहेली सुलझाइए। पहले पूरा चित्र ध्यान से देखिए।", "start_go": "यह चित्र ध्यान से देखिए।", "break": "अरे! चित्र टुकड़ों में बँट गया! कोई भी प्रश्न वाला टुकड़ा चुनिए।", "pick": "अब अगला टुकड़ा चुनिए।", "praise1": "शाबाश! एक टुकड़ा मिला!", "praise2": "बहुत बढ़िया, जासूस!", "praise3": "वाह, बिलकुल सही!", "praise4": "सही! पहेली बनती जा रही है।", "why_own": "यह आप अपने मन से सोच रहे हैं। चित्र में इसका कोई सुराग नहीं है।", "why_lit": "यह चित्र में दिखता है, पर यह इस प्रश्न का उत्तर नहीं है।", "puzzle_done": "वाह! पहेली पूरी हो गई! आपने पूरा चित्र वापस जोड़ दिया!", "end_win": "आपने हर प्रश्न का उत्तर पहली बार में ही चित्र से ढूँढ लिया। आप सच्चे चित्र जासूस हैं!", "end_notyet": "बहुत अच्छी कोशिश! आपने पहेली पूरी कर ली। चलिए, थोड़ा और अभ्यास करते हैं।", "A1_q": "चित्र देखिए। बच्चे के हाथ में क्या है?", "A1_h1": "बच्चे के हाथ में देखिए।", "A1_h2": "पतंग, गुब्बारा, चिड़िया।", "A1_h3": "बच्चे के हाथ में गुब्बारा है। यह सही उत्तर है, इस पर टैप कीजिए।", "A2_q": "चित्र देखिए। मेज़ के ऊपर कौन बैठा है?", "A2_h1": "मेज़ के ऊपर ध्यान से देखिए।", "A2_h2": "कुत्ता, बिल्ली, गिलहरी।", "A2_h3": "मेज़ के ऊपर बिल्ली बैठी है। यह सही उत्तर है, इस पर टैप कीजिए।", "A3_q": "चित्र देखिए। माँ क्या बना रही है?", "A3_h1": "ध्यान से देखिए, माँ कहाँ खड़ी हैं?", "A3_h2": "खिलौना, पतंग, खाना।", "A3_h3": "माँ खाना बना रही हैं। यह सही उत्तर है, इस पर टैप कीजिए।", "B1_q": "चित्र में लड़की क्यों रो रही है?", "B1_h1": "लड़की के घुटने को देखिए।", "B1_h2": "उसे चोट लगी है। उसे भूख लगी है। उसे नींद आ रही है।", "B1_h3": "लड़की को चोट लगी है। यह सही उत्तर है, इस पर टैप कीजिए।", "B2_q": "चित्र देखकर बताइए, बच्चे के बारे में कौन-सी बात सही है?", "B2_h1": "चित्र में बच्चे का चेहरा देखिए।", "B2_h2": "वह गुस्से में है। उसे नींद आ रही है। वह पढ़ रहा है।", "B2_h3": "बच्चे को नींद आ रही है। यह सही उत्तर है, इस पर टैप कीजिए।", "B3_q": "चित्र देखिए और बताइए, बच्चों ने स्वेटर क्यों पहने हैं?", "B3_h1": "चित्र को ध्यान से देखिए।", "B3_h2": "बहुत धूप हो रही है। बहुत बरसात हो रही है। बहुत ठंड हो रही है।", "B3_h3": "बहुत ठंड हो रही है। यह सही उत्तर है, इस पर टैप कीजिए।", "B4_q": "चित्र देखिए और बताइए, अध्यापिका बच्चे को क्यों रोक रही होंगी?", "B4_h1": "फर्श को ध्यान से देखिए।", "B4_h2": "बच्चे के जूते गंदे हो सकते हैं। बच्चे की किताबें गीली हो सकती हैं। बच्चा गीले फर्श पर फिसल सकता है।", "B4_h3": "बच्चा गीले फर्श पर फिसल सकता है। यह सही उत्तर है, इस पर टैप कीजिए।", "G7_q": "सही शब्द चुनकर वाक्य पूरा कीजिए।", "G7_h1": "फिर से देखिए। सही शब्द चुनकर वाक्य पूरा कीजिए।", "G7_h2": "बच्ची उदास है क्योंकि उसकी आइसक्रीम गिर गई।", "G7_h3": "चित्र में बच्ची की आइसक्रीम ज़मीन पर गिरी है। यह सही उत्तर है, इस पर टैप कीजिए।", "G7_correct": "शाबाश! बच्ची उदास है क्योंकि उसकी आइसक्रीम गिर गई।"};
+const ART = ["a1_balloon", "a2_cat_on_table", "a3_cooking", "b1_hurt_knee", "b2_sleepy_boy", "b3_cold_weather", "b4_wet_floor", "bg_game_desk", "bg_puzzle_table", "magnifier", "obj_icecream", "obj_kitab", "obj_topi", "piece_badge", "puzzle_park", "puzzle_park_sme", "puzzle_picture", "puzzle_picture_anim", "puzzle_tray", "question-a1-balloon", "question-a2-billi", "question-a3-khana", "question-b1-chot", "question-b2-neend", "question-b3-sardi", "question-b4-geela-farsh", "question-g7-icecream", "scn_g_baal", "scn_g_baal_anim", "scn_g_gila_farsh", "scn_g_gila_farsh_anim", "scn_g_patang", "scn_g_patang_anim", "scn_g_raat", "scn_g_raat_anim", "scn_g_rasoi", "scn_g_rasoi_anim", "scn_g_sardi", "scn_g_sardi_anim", "scn_g_tuta", "scn_g_tuta_anim", "scn_icecream", "sw_celebrate", "sw_celebrate_anim", "sw_hint", "sw_hint_anim", "sw_neutral", "sw_talking", "sw_tryagain", "sw_tryagain_anim", "sw_wave", "swiftee_detective", "swiftee_detective_cheer_anim", "swiftee_detective_idle_anim", "swiftee_detective_think_anim", "title_sticker"];
 const CLIPS = ["A1_h1", "A1_h2", "A1_h3", "A1_q", "A2_h1", "A2_h2", "A2_h3", "A2_q", "A3_h1", "A3_h2", "A3_h3", "A3_q", "B1_h1", "B1_h2", "B1_h3", "B1_q", "B2_h1", "B2_h2", "B2_h3", "B2_q", "B3_h1", "B3_h2", "B3_h3", "B3_q", "B4_h1", "B4_h2", "B4_h3", "B4_q", "G7_correct", "G7_h1", "G7_h2", "G7_h3", "G7_q", "break", "end_notyet", "end_win", "pick", "praise1", "praise2", "praise3", "praise4", "puzzle_done", "start", "start_go", "why_lit", "why_own"];
 const Q = new URLSearchParams(location.search), REVIEW = Q.has("review"), EMBED = window.parent !== window;
 const $ = id => document.getElementById(id);
@@ -265,10 +342,22 @@ function stopVoice(){ if(cur){ try{ cur.pause(); }catch(e){} cur = null; } if(wi
 const COLS = 4, ROWS = 2, BW = $("board").clientWidth, BH = $("board").clientHeight;
 const CW = BW / COLS, CH = BH / ROWS, PAD = Math.round(CW * .3);
 const PANEL_W = 1168, PANEL_H = 600;
-const COLORS = [
-  ["#ff9850","#c25c23"], ["#58c8f4","#237fad"], ["#b697ff","#7754bf"], ["#78d954","#448d2c"],
-  ["#ff85b3","#bd4979"], ["#ffcf42","#ad8019"], ["#40d9cc","#248e87"], ["#ff7979","#bd4344"]
+/* 2026-12-17 «Alu_malu_Kalu jaisa puzzle game ka question pieces ka design and colour, but isme 8 hai»: the closed
+   pieces of HI02H04_L04_S01 (app.js PIECE_THEMES) - candy gradient light -> dark, white polka dots, a glossy shine,
+   a thick edge in the theme's dark colour, a white "?" badge that bobs and three twinkling sparkles. That lesson has
+   6 themes (blue, purple, orange, yellow, pink, teal); pink is left out (kit: no pink) and green, coral and indigo
+   are added in the same light/dark/edge style, so all 8 differ and no two neighbours look alike. */
+const THEMES = [
+  {light:"#7FD8FF", dark:"#1E96F0", edge:"#0F6FC4"},   // 0 blue    (Alu)
+  {light:"#C9A6FF", dark:"#8A5CF6", edge:"#6538D1"},   // 1 purple  (Alu)
+  {light:"#FFC58A", dark:"#FF8A3D", edge:"#D9621A"},   // 2 orange  (Alu)
+  {light:"#FFE680", dark:"#FFBE1A", edge:"#D99600"},   // 3 yellow  (Alu)
+  {light:"#FFAE9E", dark:"#F2604F", edge:"#C23E2F"},   // 4 coral   (added)
+  {light:"#B4F08A", dark:"#5CC63A", edge:"#3A9322"},   // 5 green   (added)
+  {light:"#A9B8FF", dark:"#5770F2", edge:"#3A4FC4"},   // 6 indigo  (added)
+  {light:"#8EE6E6", dark:"#1FB5BF", edge:"#138A93"},   // 7 teal    (Alu)
 ];
+const COLORS = THEMES.map(t => [t.dark, t.edge]);
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const rs = (()=>{ let s = 20261211; return ()=> (s = (s * 16807) % 2147483647) / 2147483647; })();
 const HT = [...Array(ROWS - 1)].map(()=> [...Array(COLS)].map(()=> rs() < .5 ? 1 : -1));   // between row r and r+1
@@ -303,6 +392,8 @@ function positionPiece(piece, slot){
   piece.style.left = (c * CW - PAD) + "px";
   piece.style.top = (r * CH - PAD) + "px";
   piece.firstElementChild.style.clipPath = 'path("' + piecePath(c, r, PAD, PAD) + '")';
+  const rim = piece.querySelector(".qrim");
+  if(rim) rim.querySelectorAll("path").forEach(pth => pth.setAttribute("d", piecePath(c, r, PAD, PAD)));
 }
 function makePiece(i){
   const c = i % COLS, r = (i / COLS) | 0, w = document.createElement("div");
@@ -310,9 +401,36 @@ function makePiece(i){
   w.style.setProperty("--paper", COLORS[i][0]);
   w.style.setProperty("--paper-edge", COLORS[i][1]);
   w.style.width = (CW + PAD * 2) + "px"; w.style.height = (CH + PAD * 2) + "px";
-  const f = document.createElement("div"); f.className = "pf"; faceStyle(f, c, r); f.innerHTML = '<span class="qm">?</span>';
-  w.appendChild(f); positionPiece(w, i); $("board").appendChild(w);
+  const f = document.createElement("div"); f.className = "pf"; faceStyle(f, c, r); f.innerHTML = closedArt(i);
+  /* card rim (asked 2026-12-17 «puzzle ka kuch border do, cards ka puzzle look»): inside the outline a white edge with a
+     band of the piece's dark colour behind it, so each closed piece reads as its own card and the seams show white */
+  const rim = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  rim.setAttribute("class", "qrim"); rim.setAttribute("viewBox", "0 0 " + (CW + PAD * 2) + " " + (CH + PAD * 2));
+  rim.innerHTML = '<defs><clipPath id="rimc' + i + '"><path/></clipPath></defs><g clip-path="url(#rimc' + i + ')">' +
+    '<path class="rb" fill="none" stroke="' + THEMES[i].edge + '" stroke-width="14"/><path class="rw" fill="none" stroke="#fff" stroke-width="8"/></g>';
+  w.appendChild(f); w.appendChild(rim); positionPiece(w, i); $("board").appendChild(w);
   return w;
+}
+/* the closed (question) face: gradient + polka dots + shine as CSS layers on the clipped face; badge + sparkles as svg */
+function closedArt(i){
+  /* the badge stays inside the piece's own body: a side notch bites CW*.27 in at mid-height, so the badge's radius is
+     kept under the CW*.23 left free in the middle (asked 2026-12-17 «pieces ke upar question mark overlap ho raha») */
+  const t = THEMES[i], d = Math.round((CW * .23 - 14) * 2 * 72 / 67.5), q = "M-21 -20C-21 -45 23 -45 23 -21C23 -5 2 -4 2 13";
+  const spark = (x, y, r, k)=> '<svg class="qsp qsp' + k + '" style="left:calc(50% + ' + x + 'px);top:calc(50% + ' + y + 'px);width:' + (2 * r) + 'px;height:' + (2 * r) + 'px" viewBox="-1 -1 2 2"><path d="M0 -1Q0 0 .62 0Q0 0 0 1Q0 0 -.62 0Q0 0 0 -1Z" fill="#fff"/></svg>';
+  return '<div class="qface" style="--ql:' + t.light + ';--qd:' + t.dark + ';--qe:' + t.edge + '"></div>' +
+    '<svg class="qbadge" style="width:' + d + 'px;height:' + d + 'px;--qp-d:' + (-(i * .45)) + 's" viewBox="-72 -72 144 144"><g class="qbob">' +
+      '<circle r="64" cy="7" fill="' + t.edge + '" fill-opacity=".35"/>' +
+      '<circle r="64" fill="#fff" stroke="' + t.edge + '" stroke-width="7"/>' +
+      '<circle r="50" fill="none" stroke="' + t.light + '" stroke-width="5" stroke-dasharray="6 10" stroke-linecap="round"/>' +
+      '<g transform="scale(.8)" fill="none" stroke-linecap="round" stroke-linejoin="round">' +
+        '<path d="' + q + '" stroke="rgba(0,0,0,.14)" stroke-width="18" transform="translate(0 4)"/>' +
+        '<path d="' + q + '" stroke="' + t.edge + '" stroke-width="18"/>' +
+        '<path d="M-14 -27C-9 -37 8 -38 14 -30" stroke="' + t.light + '" stroke-width="5" opacity=".9"/>' +
+        '<circle cx="2" cy="38" r="11" fill="rgba(0,0,0,.14)" stroke="none" transform="translate(0 4)"/>' +
+        '<circle cx="2" cy="38" r="11" fill="' + t.edge + '" stroke="none"/>' +
+        '<circle cx="-1" cy="35" r="3.5" fill="' + t.light + '" stroke="none" opacity=".9"/>' +
+      "</g></g></svg>" +
+    spark(-CW * .28, -CH * .3, 13, 1) + spark(CW * .27, CH * .3, 10, 2) + spark(CW * .26, -CH * .38, 7, 3);
 }
 function buildPieces(){
   return Array.from({length:ROWS * COLS}, (_, i) => makePiece(i));
@@ -463,9 +581,9 @@ function render(){
   else $("qtext").innerHTML = it.q.split(/\s+/).map(w => '<span class="qw">' + w + "</span>").join(" ");
   $("qtext").classList.add("wait");
   const sc = $("scene");
+  sc.dataset.question = it.id;
   const stickers = it.stickers || [];
-  sc.classList.toggle("has-stickers", stickers.length > 0);
-  let h = stickers.length ? "" : '<img class="pic" src="' + art(it.picture) + '" alt="">';
+  let h = '<img class="pic" src="' + art(it.backdrop || it.picture) + '" alt="">';
   if(it.t === "clue") h += it.spots.map((s, i)=> '<button class="spot" data-i="' + i + '" aria-label="' + s.label + '" style="' + P(s.at) + '"></button>').join("") +
     '<img id="lens" src="' + art("magnifier") + '" alt="">';
   sc.innerHTML = h;
@@ -473,6 +591,7 @@ function render(){
     const img = new Image();
     img.className = "question-sticker";
     img.alt = sticker.alt;
+    img.dataset.sticker = sticker.id;
     img.draggable = false;
     img.style.left = sticker.x + "%";
     img.style.top = sticker.y + "%";
@@ -538,9 +657,16 @@ function askQuestion(it, done){
     }, 40);
   }, 600);
 }
-function ring(at, cls){ const r = document.createElement("span"); r.className = "ring " + (cls || ""); r.style.cssText = P(at); $("scene").appendChild(r); return r; }
-let clueRing = null;
-function showClue(it){ if(!it.clue || clueRing?.isConnected) return; clueRing = ring(it.clue); sfx("sfx_gm_magnify", .5); }
+function highlightClue(it, correct = false){
+  let started = false;
+  for(const sticker of $("scene").querySelectorAll(".question-sticker")){
+    if(!it.clueStickers?.includes(sticker.dataset.sticker)) continue;
+    started ||= !sticker.classList.contains("clue-pulse");
+    sticker.classList.add("clue-pulse");
+    sticker.classList.toggle("ok", correct);
+  }
+  if(started && !correct) sfx("sfx_gm_magnify", .5);
+}
 function answer(i, el){
   const it = ORDER[idx];
   if(busy || el.classList.contains("off")) return;
@@ -548,16 +674,16 @@ function answer(i, el){
   if(isOk(it, i)){
     busy = true; $("hand").style.display = "none"; record(it, misses === 0);
     if(it.t === "pick"){
-      el.classList.add("right");
-      document.querySelectorAll(".opt").forEach(o => { if(o !== el) o.classList.add("dim"); o.classList.remove("glow"); });
+      el.classList.remove("glow", "trying"); el.classList.add("right");
+      document.querySelectorAll(".opt").forEach(o => { if(o !== el){ o.classList.remove("trying"); o.classList.add("away"); } });
       if(it.sentence){
         const blank = $("sentenceBlank");
         blank.textContent = it.ans;
         blank.className = "filled";
         blank.removeAttribute("aria-label");
-      }else ring(it.clue, "ok");
+      }
     }
-    else { ring(it.spots[i].at, "ok"); it.spots.forEach((s, k)=>{ if(k !== i && s.ok) setTimeout(()=> ring(s.at, "ok"), 450); }); }
+    highlightClue(it, true);
     sfx("sfx_gm_correct", .6);
     const next = ()=> setTimeout(advance, 500);
     if(it.sentence) say(it.id + "_correct", next);
@@ -565,8 +691,7 @@ function answer(i, el){
     return;
   }
   misses++; (WR.get(it) || WR.set(it, []).get(it)).push(i);
-  if(it.t === "clue"){ const nr = ring(it.spots[i].at, "no"); setTimeout(()=> nr.remove(), 900); }
-  else { el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
+  el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
   sfx("sfx_gm_wrong", .5); busy = true;
   rung(Math.min(misses, 3), i);
 }
@@ -574,18 +699,36 @@ function rung(n, i){
   const it = ORDER[idx];
   if(n === 1) say(it.id + "_h1", ()=>{ busy = false; });
   else if(n === 2){
-    showClue(it);
+    highlightClue(it);
     const tag = it.t === "pick" ? (it.opts[i] && it.opts[i].tag) : null;
     const why = it.t === "clue" ? (it.spots[i] && it.spots[i].why ? it.id + "_why" + i : null) : (tag ? "why_" + tag : null);
-    sayAll([why, it.id + "_h2"], ()=>{ busy = false; });
+    sayAll([why], ()=> walkOptions(it, it.id + "_h2", ()=>{ busy = false; }));
   } else {
-    revealed = true; showClue(it);
+    revealed = true; highlightClue(it);
     const k = ansIndex(it), el = it.t === "pick" ? document.querySelectorAll(".opt")[k] : document.querySelectorAll(".spot")[k];
     document.querySelectorAll(it.t === "pick" ? ".opt" : ".spot").forEach((b, j)=>{ if(j !== k) b.classList.add("off"); });
-    el.classList.add("glow");
+    if(it.t === "pick"){ document.querySelectorAll(".opt").forEach(o => o.classList.remove("trying")); el.classList.add("glow"); }
     pointAt(el);
     say(it.id + "_h3", ()=>{ busy = false; });
   }
+}
+/* hint 2 (Bindu reference): the line names the options; each one turns orange and grows while it is being said. The
+   options' places in the line's text give their moments in the clip (the clip's own clock, cur.currentTime). */
+function walkOptions(it, key, done){
+  const opts = [...document.querySelectorAll(".opt")], text = VO[key] || "";
+  const at = (it.opts || []).map((o, j)=> ({ j, s: text.indexOf(o.t.replace(/[।.?]\s*$/, "")), n: o.t.length }))
+    .filter(x => x.s >= 0).sort((a, b)=> a.s - b.s);
+  const light = (j)=> opts.forEach((o, k)=> o.classList.toggle("trying", k === j));
+  let poll = null;
+  say(key, ()=>{ clearInterval(poll); light(-1); done && done(); });
+  if(!at.length || !text) return;
+  const t0 = Date.now(), guess = 2500 + text.length * 60;
+  poll = setInterval(()=>{
+    const frac = cur && cur.duration ? cur.currentTime / cur.duration : (Date.now() - t0) / guess;
+    const pos = frac * text.length * 1.04;
+    let j = -1; for(const x of at) if(pos >= x.s - 1 && pos < x.s + x.n + 2) j = x.j;
+    light(j);
+  }, 50);
 }
 function pointAt(el){ const w = world.getBoundingClientRect(), r = el.getBoundingClientRect(), k = SCALE();
   const h = $("hand"); h.style.left = ((r.left + r.width * .55 - w.left) / k) + "px"; h.style.top = ((r.top + r.height * .45 - w.top) / k) + "px"; h.style.display = "block"; }
@@ -732,7 +875,20 @@ async function finale(){
   video.muted = muted;
   await startVideo();
 }
+/* 2026-12-17 «ya screen nhi chahiye»: no «शाबाश, जासूस!» card after the video. The finished park picture stays on
+   screen and the lesson moves on (swiftee:game_done). The old card is still there for ?review (win / notyet). */
+let gameDone = false;
 function endScreen(){
+  if(!REVIEW){
+    const video = $("finaleVideo");
+    video.pause(); video.hidden = true; $("finalePlay").hidden = true;
+    $("finaleImg").hidden = false;
+    if(gameDone) return; gameDone = true;
+    const all = results.length === ORDER.length && results.every(r => r.first);
+    if(EMBED) parent.postMessage({ type: "swiftee:game_done", game: "chitra_jasoos", mastered: all,
+      first_try: results.filter(r => r.first).length, total: ORDER.length }, "*");
+    return;
+  }
   $("finale").classList.add("hidden");
   const all = results.length === ORDER.length && results.every(r => r.first);
   $("endHero").src = art("swiftee_detective");
@@ -768,7 +924,7 @@ async function begin(){
     bgm.pause();
     bgm = null;
   }
-  $("end").classList.add("hidden"); $("teacher").style.display = "none"; $("teacherBtn").style.display = "none";
+  gameDone = false; $("end").classList.add("hidden"); $("teacher").style.display = "none"; $("teacherBtn").style.display = "none";
   buildOrder(); idx = 0; results = []; WR = new Map(); pcs = []; busy = true; boardReady = false;
   openSlot = null;
   $("qpanel").classList.remove("on");
