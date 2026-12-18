@@ -316,7 +316,7 @@
     "demo": [
      {
       "kind": "सोचकर",
-      "q": "अब दूसरा प्रश्न देखिए, बाहर कैसा मौसम है?",
+      "q": "बाहर कैसा मौसम है?",
       "a": "बारिश होने वाली है",
       "clue": {
        "x": 66,
@@ -732,7 +732,7 @@
    "prompt_hi": "आइए अब चित्र देखकर इन प्रश्नों के उत्तर दीजिए और चित्र पहेली सुलझाइए।",
    "audio": {},
    "data": {
-    "src": "Swiftee_Chitra_Jasoos/index.html?v=2a3ae70b2fe5",
+    "src": "Swiftee_Chitra_Jasoos/index.html?v=d3d299551e9e",
     "auto_next": true
    }
   },

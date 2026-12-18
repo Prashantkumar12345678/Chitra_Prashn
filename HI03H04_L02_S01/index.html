@@ -4889,7 +4889,7 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
 body:not(.is-start,.is-end) #stage.g0d-background::before,
 body:not(.is-start,.is-end) #stage.g0d-background::after{
   content:""; position:absolute; bottom:30px; width:132px; height:59px; pointer-events:none;
-  background:url("assets/Images/g0d_wildflowers.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0") center bottom / contain no-repeat;
+  background:url("assets/Images/g0d_wildflowers.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc15722088194db8") center bottom / contain no-repeat;
 }
 #stage.g0d-background::before{ left:8%; }
 #stage.g0d-background::after{ right:10%; scale:-.85 .85; transform-origin:center bottom; }
@@ -4909,7 +4909,7 @@ body:not(.is-start,.is-end) #stage.g0d-background::after{
 .hi03-cover .sg-card {
   height: 536px;
   background: linear-gradient(rgba(255, 255, 255, .37), rgba(255, 255, 255, .12)),
-    #bce5fa url("assets/Images/bg_sky.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0") center bottom / cover no-repeat;
+    #bce5fa url("assets/Images/bg_sky.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc15722088194db8") center bottom / cover no-repeat;
   border-radius: 44px;
   box-shadow: inset 0 0 0 9px #fff;
 }
@@ -5504,7 +5504,7 @@ body:has(#stage.vh-jeep) .stage-wrap{
 
 /* Courtyard cover, with the birds anchored to the painted branch. */
 #startGate.vh-lesson-cover .sg-card{
-  background:#b7e6f7 url("assets/UI/landing-courtyard-tree.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0") center / 100% 100% no-repeat;
+  background:#b7e6f7 url("assets/UI/landing-courtyard-tree.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc15722088194db8") center / 100% 100% no-repeat;
 }
 #startGate.vh-lesson-cover .sg-content{ inset:0; gap:0; }
 #startGate.vh-lesson-cover .sg-title{ z-index:1; margin-top:46px; font-size:68px !important; }
@@ -5520,20 +5520,20 @@ body:has(#stage.vh-jeep) .stage-wrap{
 }
 #sgHero.vh-landing .sg-acell:nth-child(1){
   --perch-x:30%; --perch-y:52.7%; --flight-dx:-148px; --tilt:-13deg;
-  --bird-art:url("assets/UI/landing-courtyard-violet.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0");
-  --bird-flight:url("assets/UI/landing-courtyard-violet-flight.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0");
+  --bird-art:url("assets/UI/landing-courtyard-violet.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc15722088194db8");
+  --bird-flight:url("assets/UI/landing-courtyard-violet-flight.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc15722088194db8");
   --tag-ink:#56297b; --tag-edge:#c09ae3;
 }
 #sgHero.vh-landing .sg-acell:nth-child(2){
   --perch-x:50%; --perch-y:54.2%; --flight-dx:-108px; --tilt:-8deg;
-  --bird-art:url("assets/UI/landing-courtyard-teal.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0");
-  --bird-flight:url("assets/UI/landing-courtyard-teal-flight.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0");
+  --bird-art:url("assets/UI/landing-courtyard-teal.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc15722088194db8");
+  --bird-flight:url("assets/UI/landing-courtyard-teal-flight.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc15722088194db8");
   --tag-ink:#095665; --tag-edge:#85c9ca;
 }
 #sgHero.vh-landing .sg-acell:nth-child(3){
   --perch-x:70%; --perch-y:53.5%; --flight-dx:148px; --tilt:13deg;
-  --bird-art:url("assets/UI/landing-courtyard-gold.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0");
-  --bird-flight:url("assets/UI/landing-courtyard-gold-flight.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0");
+  --bird-art:url("assets/UI/landing-courtyard-gold.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc15722088194db8");
+  --bird-flight:url("assets/UI/landing-courtyard-gold-flight.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc15722088194db8");
   --tag-ink:#713e05; --tag-edge:#e9b765;
 }
 #sgHero.vh-landing .sg-acell:not(.vh-in){ visibility:hidden; }
@@ -5687,9 +5687,17 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
 .pic-sticker-scene .pic-scene-sticker{
   position:absolute; object-fit:contain; transform-origin:center; pointer-events:none;
 }
-.pic-sticker-scene [data-sticker="jhaadu"]{ transform:rotate(9deg); transform-origin:69% 25%; }
+.pic-sticker-scene .pic-courtyard-walk{
+  display:none; position:absolute; inset:0; width:100%; height:100%;
+  object-fit:fill; pointer-events:none;
+}
+@media (prefers-reduced-motion:no-preference){
+  .pic-courtyard-walk-ready .pic-courtyard-walk{ display:block; }
+  .pic-courtyard-walk-ready :is([data-sticker="ladki-dustpan"], [data-sticker="jhaadu"], .pic-broom-grip){ display:none; }
+}
+.pic-sticker-scene [data-sticker="jhaadu"]{ transform:rotate(-6deg); transform-origin:70% 23%; }
 .pic-sticker-scene .pic-broom-grip{
-  clip-path:polygon(20.5% 51.1%, 24.6% 50%, 29.6% 50%, 32.3% 51.8%, 31.3% 54.1%, 29.1% 55.6%, 24.4% 55.4%, 20.5% 54%);
+  clip-path:polygon(17% 50.7%, 20.8% 49.7%, 23% 50.8%, 23.8% 52.5%, 22.2% 54.8%, 19.9% 56.1%, 17.4% 56.1%, 16.8% 54.5%);
 }
 .pic-sticker-scene .pic-pot-soil{
   clip-path:polygon(25% 35%, 58% 12%, 62% 48%, 70% 62%, 54% 63%, 46% 56%, 36% 60%, 28% 64%);
@@ -5716,8 +5724,9 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
 
 .pic-kite-thread{
   position:absolute; inset:0; pointer-events:none; background:#fff5d9;
-  clip-path:polygon(50.15% 82%, 57.5% 71.2%, 64.5% 59.8%, 71% 48.3%, 76.5% 38.3%,
-    76.65% 38.35%, 71.15% 48.5%, 64.65% 60%, 57.65% 71.4%, 50.3% 82%);
+  /* The lower endpoint sits inside the white winding; the reel covers the tip. */
+  clip-path:polygon(49% 81%, 53% 77.6%, 60% 69.8%, 67.6% 59.5%, 74.5% 49.2%, 80.55% 39%,
+    80.7% 39.1%, 74.65% 49.35%, 67.75% 59.7%, 60.15% 70%, 53.15% 77.8%, 49.15% 81.05%);
 }
 .pic-kite-grip-left{ clip-path:polygon(39% 63%, 44% 61.5%, 48% 62%, 51% 64%, 52% 67%, 49% 71%, 45% 72%, 40% 71%, 38% 68%); }
 .pic-kite-grip-right{ clip-path:polygon(61% 63%, 66% 62%, 69% 62.5%, 71% 65%, 70% 71%, 67% 73%, 64% 72%, 61% 69%, 60% 66%); }
@@ -5725,9 +5734,11 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
 .pic-kite-foreground-branch{
   position:absolute; inset:0; pointer-events:none;
   background-image:inherit; background-position:center; background-size:100% 100%;
-  /* Sample the original bark where it passes in front of the kite's top corner. */
-  clip-path:polygon(76% 16.65%, 78% 14.6%, 80% 17.1%, 82% 19.3%, 84% 20.55%, 87.5% 21.8%,
-    88% 30.6%, 86% 28.1%, 84% 26.45%, 82% 24.7%, 80% 22.2%, 78% 19%);
+  /* Bring the thin fork in front of the folded corner and leave the rest of the kite visible. */
+  clip-path:polygon(86% 12.8%, 86.6% 13.7%, 87.2% 14.1%, 87.7% 13.4%, 88.4% 12.9%,
+    88.7% 13.4%, 88% 14.7%, 87.9% 16.6%, 88.3% 18.9%, 89.1% 21%, 90.8% 24%,
+    92.9% 24.8%, 93% 34%, 91% 33.4%, 89.5% 30.9%, 88.4% 28.6%, 87.3% 25.5%,
+    86.5% 22.35%, 86.7% 20.1%, 86.65% 18%, 86.4% 15.8%);
 }
 .pic-sticker-scene :is([data-sticker="patang"], [data-sticker="charkhi"], [data-sticker="charkhi-pakadta-ladka"], [data-sticker="jhaadu"], [data-sticker="mitti"], [data-sticker="toota-gamla-gira-hua"]).clue-pulse{
   animation-name:picAttachedCluePulse;
@@ -5860,7 +5871,9 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
 /* T2 / T3 sit inside the blue tutorial frame, which is narrower */
 .pq-demo{ grid-template-columns:580px 540px; column-gap:26px; align-content:start; }
 /* Swiftie stands bottom-left in the frame: the picture sits at the top so his head stays clear of it */
-.pq-demo .pq-scene{ width:580px; align-self:start; margin-top:40px; }  /* 2026-12-17 «thoda niche karo» */
+.pq-demo .pq-scene{ width:580px; align-self:start; margin-top:40px; }
+/* 2026-12-18 «question box aur option ko niche karo»: the question card starts level with the picture */
+.pq-demo .pq-col{ margin-top:40px; }  /* 2026-12-17 «thoda niche karo» */
 
 /* SENTENCE_COMPLETE (engine module): the picture gets the same white rim */
 .sc-scene.px-frame{ overflow:hidden; }
@@ -5885,16 +5898,16 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
 /* ---------------------------------------------------------------- the landing: four detective birds, each on its own
    branch with a blank board - the question word is written on the board (art ld_kya/kaun/kahan/kyon, cut out) */
 #startGate.vh-lesson-cover .sg-card{
-  background:#bfe6fb url("assets/UI/landing-quiet-meadow.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0") center / 100% 100% no-repeat;
+  background:#bfe6fb url("assets/UI/landing-quiet-meadow.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc15722088194db8") center / 100% 100% no-repeat;
 }
 #sgHero.vh-landing .sg-acell:nth-child(1){ --perch-x:13%; --perch-y:94%; --flight-dx:-150px; --tilt:-13deg; --tag-ink:#0d4f78;
-  --bird-art:url("assets/Images/ld_kya.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0"); }
+  --bird-art:url("assets/Images/ld_kya.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc15722088194db8"); }
 #sgHero.vh-landing .sg-acell:nth-child(2){ --perch-x:31%; --perch-y:92%; --flight-dx:-110px; --tilt:-8deg; --tag-ink:#6b4300;
-  --bird-art:url("assets/Images/ld_kaun.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0"); }
+  --bird-art:url("assets/Images/ld_kaun.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc15722088194db8"); }
 #sgHero.vh-landing .sg-acell:nth-child(3){ --perch-x:69%; --perch-y:92%; --flight-dx:110px; --tilt:8deg; --tag-ink:#1f5d1a;
-  --bird-art:url("assets/Images/ld_kahan.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0"); }
+  --bird-art:url("assets/Images/ld_kahan.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc15722088194db8"); }
 #sgHero.vh-landing .sg-acell:nth-child(4){ --perch-x:87%; --perch-y:94%; --flight-dx:150px; --tilt:13deg; --tag-ink:#4f2477;
-  --bird-art:url("assets/Images/ld_kyon.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0"); }
+  --bird-art:url("assets/Images/ld_kyon.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc15722088194db8"); }
 #sgHero.vh-landing .vh-ld-bird{ width:200px; height:300px; left:-100px; bottom:0; transform-origin:50% 75%; }
 #sgHero.vh-landing .vh-ld-bird::after{ display:none; }                 /* this art has no flight strip */
 #sgHero.vh-landing .vh-in .vh-ld-bird::before{ animation:none; }
@@ -5914,7 +5927,7 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
    (the strip it leaves at the top is the picture's own sky colour) and the birds on it move down with it */
 #startGate.vh-roof-cover{ --roof-drop:56px; }
 #startGate.vh-roof-cover .sg-card{
-  background:#7fccfc url("assets/UI/landing-khaprail-close.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0") center var(--roof-drop) / 100% 100% no-repeat;
+  background:#7fccfc url("assets/UI/landing-khaprail-close.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc15722088194db8") center var(--roof-drop) / 100% 100% no-repeat;
 }
 #startGate.vh-roof-cover .sg-title{
   margin-top:55px;
@@ -5926,10 +5939,10 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
 }
 #startGate.vh-roof-cover .sg-btn{ bottom:19px; }   /* = Viram-Chihn repo (2026-12-15) */
 #startGate.vh-roof-cover #sgHero .sg-acell{ --perch-y:calc(50% + var(--roof-drop)); }
-#startGate.vh-roof-cover #sgHero .sg-acell:nth-child(1){ --perch-x:18%; --tag-edge:#168399; --bird-art:url("assets/UI/landing-roof-kya.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0"); }
-#startGate.vh-roof-cover #sgHero .sg-acell:nth-child(2){ --perch-x:36%; --tag-edge:#b66d16; --bird-art:url("assets/UI/landing-roof-kaun.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0"); }
-#startGate.vh-roof-cover #sgHero .sg-acell:nth-child(3){ --perch-x:61%; --tag-edge:#548735; --bird-art:url("assets/UI/landing-roof-kahan.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0"); }
-#startGate.vh-roof-cover #sgHero .sg-acell:nth-child(4){ --perch-x:84%; --tag-edge:#8855ac; --bird-art:url("assets/UI/landing-roof-kyon.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0"); }
+#startGate.vh-roof-cover #sgHero .sg-acell:nth-child(1){ --perch-x:18%; --tag-edge:#168399; --bird-art:url("assets/UI/landing-roof-kya.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc15722088194db8"); }
+#startGate.vh-roof-cover #sgHero .sg-acell:nth-child(2){ --perch-x:36%; --tag-edge:#b66d16; --bird-art:url("assets/UI/landing-roof-kaun.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc15722088194db8"); }
+#startGate.vh-roof-cover #sgHero .sg-acell:nth-child(3){ --perch-x:61%; --tag-edge:#548735; --bird-art:url("assets/UI/landing-roof-kahan.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc15722088194db8"); }
+#startGate.vh-roof-cover #sgHero .sg-acell:nth-child(4){ --perch-x:84%; --tag-edge:#8855ac; --bird-art:url("assets/UI/landing-roof-kyon.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc15722088194db8"); }
 #startGate.vh-roof-cover #sgHero .vh-ld-bird{ width:148px; height:162px; left:-74px; bottom:0; transform-origin:50% 100%; }
 #startGate.vh-roof-cover #sgHero .vh-in .vh-ld-bird{ animation:none; }
 #startGate.vh-roof-cover #sgHero .vh-ld-tag{
@@ -6004,9 +6017,73 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
 /* T1: the answer the hand points at is tappable */
 .pq-demo .pq-opt.pq-tapme{ pointer-events:auto; cursor:pointer; }
 
+/* ---- 2026-12-18 «hawa chalta hua animation» (scn_kapde_layers: wind:true) ----
+   white gusts blow left to right across the sky, the clouds drift, the two shirts hanging on the line swing from
+   their pegs. The blue shirt in Maa's hand stays still (it would come off her hand). Individual translate/rotate
+   properties are used so they add to the clue pulse's transform instead of fighting it. */
+.pic-wind{ position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:4; }
+.pic-gust{ position:absolute; left:0; width:26%; height:10%; opacity:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 40'%3E%3Cg fill='none' stroke='%23fff' stroke-linecap='round'%3E%3Cpath d='M4 16 C40 2 70 28 110 14 S170 4 196 12 C210 16 212 26 202 28 C194 29 190 22 196 18' stroke-width='6'/%3E%3Cpath d='M30 32 C60 24 90 38 130 30 S170 26 186 30' stroke-width='4.5' opacity='.85'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+  filter:drop-shadow(0 0 3px rgba(40,70,130,.55));
+  animation:picGust 4.2s linear infinite; }
+.pic-gust0{ top:9%;  animation-delay:0s; }
+.pic-gust1{ top:24%; width:16%; animation-delay:1.3s; animation-duration:3.6s; }
+.pic-gust2{ top:16%; width:19%; animation-delay:2.4s; }
+.pic-gust3{ top:42%; width:14%; animation-delay:3.1s; animation-duration:3.8s; }
+.pic-gust4{ top:5%;  width:13%; animation-delay:.7s;  animation-duration:4.8s; }
+@keyframes picGust{
+  0%{ translate:-30% 0; opacity:0; } 15%{ opacity:1; } 70%{ opacity:.95; } 100%{ translate:480% -6%; opacity:0; } }
+.pic-sticker-scene [data-sticker="chhote-baadal"]{ animation:picCloudDrift 7s ease-in-out infinite alternate; }
+.pic-sticker-scene [data-sticker="chhote-baadal"]:nth-of-type(2){ animation-duration:8.5s; animation-delay:-3s; }
+.pic-sticker-scene [data-sticker="chhote-baadal"]:nth-of-type(3){ animation-duration:6s; animation-delay:-1.5s; }
+@keyframes picCloudDrift{ from{ translate:-3% 0; } to{ translate:4% 0; } }
+.pic-sticker-scene :is([data-sticker="peeli-shirt"], [data-sticker="baingani-kurta"]){
+  transform-origin:50% 6%; animation:picClothSwing 1.9s ease-in-out infinite alternate; }
+.pic-sticker-scene [data-sticker="baingani-kurta"]{ animation-delay:-.8s; animation-duration:2.2s; }
+@keyframes picClothSwing{ from{ rotate:-3deg; } to{ rotate:5deg; } }
+/* while a cloud is the clue it keeps drifting under the pulse */
+.pic-sticker-scene [data-sticker="chhote-baadal"].clue-pulse{
+  animation:picStickerPulse 1.15s ease-in-out infinite, picCloudDrift 7s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion:reduce){
+  .pic-wind{ display:none; }
+  .pic-sticker-scene :is([data-sticker="chhote-baadal"], [data-sticker="peeli-shirt"], [data-sticker="baingani-kurta"]){ animation:none; }
+}
+
+/* ---- 2026-12-18 «option box color and style check karo, aisa hi chahiye» (विराम चिह्न .cf-opt):
+   white tile, 3px #CFE3FA rim, 16px corners, a crisp 3px shadow under it, navy text ---- */
+.pq-stage .pq-opt{ background:#fff; border:3px solid var(--pq-rim); border-radius:16px;
+  box-shadow:0 3px 0 rgba(11,61,140,.10); color:var(--pq-navy); }
+.pq-stage .pq-opt .pq-ot{ color:var(--pq-navy); }
+.pq-stage .pq-opt:hover{ transform:translateY(-3px); }
+.pq-stage .pq-opt:active{ transform:none; border-bottom-width:3px; }
+/* the ladder states keep their orange, on the same 16px tile with the same crisp shadow */
+.pq-stage .pq-opt.pq-glow{ border-color:#F2A100; box-shadow:0 0 0 8px rgba(255,200,60,.35), 0 3px 0 #D98E00; }
+.pq-stage .pq-opt.pq-right{ border-color:#F2A100; box-shadow:0 3px 0 #D98E00; }
+.pq-stage .pq-opt.pq-trying .pq-ot, .pq-stage .pq-opt.pq-right .pq-ot{ color:#FF8A00; }
+/* 2026-12-18 «sahi hone par aisa» (screenshot): the right answer = white box, 3px green rim, thick green edge under it,
+   the text stays navy (no orange) */
+.pq-stage .pq-opt.pq-right, .pq-pick .pq-opt.pq-right, .pq-demo .pq-opt.pq-right{ background:#fff; border-color:#4FAE46;
+  border-bottom-color:#4FAE46; box-shadow:0 6px 0 #42943B; color:var(--pq-navy); }
+.pq-stage .pq-opt.pq-right .pq-ot{ color:var(--pq-navy); }
+/* 2026-12-18 «option text size bada karo» (T1-T3) */
+.pq-demo .pq-opt{ font-size:48px; padding:12px 24px; }
+.pq-demo .pq-opts.pq-long .pq-opt{ font-size:42px; line-height:1.25; padding:12px 18px; }
+/* 2026-12-18 «hawa ki line bahut moti aur badi hai, minimal aur attractive karo»: fine hairline gusts with one small
+   curl, smaller and softer, drifting in a gentle wave */
+.pic-gust{ width:13%; height:4.2%;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 30'%3E%3Cg fill='none' stroke='%23fff' stroke-linecap='round'%3E%3Cpath d='M2 14 C30 8 52 18 82 12 S124 6 136 11 C146 15 144 24 136 23 C130 22 130 16 136 15' stroke-width='2.4'/%3E%3Cpath d='M22 23 C42 19 60 25 88 21' stroke-width='1.6' opacity='.7'/%3E%3C/g%3E%3C/svg%3E");
+  filter:drop-shadow(0 0 2px rgba(60,100,170,.35)); }
+.pic-gust1{ width:10%; } .pic-gust2{ width:12%; } .pic-gust3{ width:9%; } .pic-gust4{ width:8%; }
+@keyframes picGust{
+  0%{ translate:-40% 0; opacity:0; }
+  20%{ opacity:.85; }
+  50%{ translate:260% -18%; }
+  80%{ opacity:.7; }
+  100%{ translate:560% 4%; opacity:0; } }
+
 /* == TRAIN STYLES :: END == */
 </style>
-<link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-khaprail-close.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-roof-kya.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-roof-kaun.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-roof-kahan.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-roof-kyon.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0"><style id="swcKitCss">
+<link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-khaprail-close.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc15722088194db8"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-roof-kya.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc15722088194db8"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-roof-kaun.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc15722088194db8"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-roof-kahan.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc15722088194db8"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-roof-kyon.webp?v=f9379278a8b7172cae9a0aa7ab6ddedacc15722088194db8"><style id="swcKitCss">
 /* Swiftie celebration kit — the sprite fills its host's HEIGHT; the art is 420/358 of the host so the
    jump's head-room rises above the host box (the layout box, and anything placed under it, keeps the
    standard 358 px mascot geometry). Give the host a height (e.g. 358px) and a width (~300px). */
@@ -6455,7 +6532,7 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
     "demo": [
      {
       "kind": "सोचकर",
-      "q": "अब दूसरा प्रश्न देखिए, बाहर कैसा मौसम है?",
+      "q": "बाहर कैसा मौसम है?",
       "a": "बारिश होने वाली है",
       "clue": {
        "x": 66,
@@ -6871,7 +6948,7 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
    "prompt_hi": "आइए अब चित्र देखकर इन प्रश्नों के उत्तर दीजिए और चित्र पहेली सुलझाइए।",
    "audio": {},
    "data": {
-    "src": "Swiftee_Chitra_Jasoos/index.html?v=2a3ae70b2fe5",
+    "src": "Swiftee_Chitra_Jasoos/index.html?v=d3d299551e9e",
     "auto_next": true
    }
   },
@@ -7460,7 +7537,7 @@ var __AUDIO_V = "bdece85d206b";
 /* [S05] THE LESSON'S PICTURES ARE VERSIONED TOO. They are replaced under the SAME names (obj_bandar.webp
    …), and a browser that had the old file kept drawing it. The builder stamps this from the content of
    assets/Images, so a changed picture gets a new address; unchanged, the cache still works. */
-var __IMG_V = "f9379278a8b7172cae9a0aa7ab6ddedacc154b02f81450b0";
+var __IMG_V = "f9379278a8b7172cae9a0aa7ab6ddedacc15722088194db8";
 const _iv = (u)=> (/^__IMG/.test(__IMG_V) ? u : u + "?v=" + __IMG_V);
 function _av(src){
   if(typeof src !== "string" || src.indexOf("assets/Audio/") < 0) return src;
@@ -20513,8 +20590,11 @@ if(document.fonts && document.fonts.load){
   function picSound(key){ if(key) kPlay("sfx_scn_" + key.replace(/^scn_/, ""), .32); }
   const STICKER_SCENES = {
     scn_kapde_layers: {
-      folder:"kapde", backdrop:"scn_kapde_terrace",
+      folder:"kapde", backdrop:"scn_kapde_terrace", wind:true,   // 2026-12-18 «hawa chalta hua animation»
       pieces:[
+        // 2026-12-18 «thode badal aur dikhao»: two more dark clouds (same clue name, so all of them light together)
+        ["chhote-baadal", "काले बादल", 15, 1, 22, 14],
+        ["chhote-baadal", "काले बादल", 77, 2, 21, 13.5],
         ["chhote-baadal", "काले बादल", 40, 3, 45, 24],
         ["kapdon-ki-tokri", "फर्श पर कपड़ों की टोकरी", 59, 72, 23, 24],
         ["ladka", "आसमान की ओर इशारा करता लड़का", 13.88, 40.67, 15.13, 57.11],
@@ -20531,21 +20611,25 @@ if(document.fonts && document.fonts.load){
         // 2026-12-17: the pointing boy in the blue shirt (ishara-karta-ladka) taken out, asked «ya blue bacha hataa doo»
         ["charkhi-pakadta-ladka", "पीली कमीज़ में उदास लड़का", 35, 39, 25, 65],
         ["charkhi", "सफ़ेद डोर वाली चरखी", 42.65, 71.4, 12.8, 20],
-        ["patang", "पेड़ की डाल में अटकी लाल पतंग", 68.8, 14.9, 20, 36]
+        ["patang", "दो टहनियों के बीच मुड़े कोने से फँसी लाल पतंग", 73.6, 13.6, 20, 38.5, "patang-muda-kona"]
       ]
     },
     scn_gamla: {
       folder:"gamla", backdrop:"scn_gamla_backdrop",
       pieces:[
-        ["ladka", "नीली कमीज़ में लड़का", 4, 11, 31, 81],
-        ["ladki-dustpan", "हरा डस्टपैन लिए लड़की", 71, 20, 25, 66],
-        ["jhaadu", "झाड़ू", 67.65, 46, 14, 40],
+        ["peechhe-ka-gamla", "दीवार के पास छोटा गमला", 53.5, 46, 10, 17.5, "gamla"],
+        ["doosra-chhota-gamla", "दीवार के पास दूसरा छोटा गमला", 61.5, 49, 8, 14.2, "gamla"],
+        ["ladka", "माथे पर हाथ रखे नीली कमीज़ वाला लड़का", 9.8, 26.5, 18, 52.3, "ladka-saaf-haath"],
+        ["ladki-dustpan", "हरा डस्टपैन लिए टूटे गमले की ओर आती लड़की", 67.3, 21, 25.5, 63.5, "ladki-gamle-ki-or"],
+        ["jhaadu", "हाथ में पकड़ी झाड़ू", 62.8, 47.5, 14, 34],
         ["mitti", "बिखरी मिट्टी", 46.7, 75.2, 19, 17.5],
+        ["gira-paudha", "टूटे गमले के मुँह से निकला फूलों का पौधा", 53.8, 61.2, 14.5, 25.8],
         ["toota-gamla-gira-hua", "करवट पर गिरा टूटा गमला और उसके टुकड़े", 43.5, 67, 22.5, 23],
         ["football", "फ़ुटबॉल", 29, 61, 17, 31]
       ]
     }
   };
+  let courtyardWalkRun = 0;
   function picScene(d, frameClass, imgClass, emojiClass){
     const scene = STICKER_SCENES[d.img];
     const frame = chEl("div", frameClass + " px-frame",
@@ -20554,14 +20638,14 @@ if(document.fonts && document.fonts.load){
     frame.classList.add("pic-sticker-scene");
     frame.style.backgroundImage = 'url("' + _iv("assets/Images/" + scene.backdrop + ".webp") + '")';
     let boy, girl, soil;
-    for(const [name, alt, x, y, w, h] of scene.pieces){
+    for(const [name, alt, x, y, w, h, file] of scene.pieces){
       if(scene.kite && name === "charkhi") frame.appendChild(chEl("span", "pic-kite-thread"));
       const img = new Image();
       img.className = "pic-scene-sticker";
       img.alt = alt;
       img.dataset.sticker = name;
       Object.assign(img.style, {left:x + "%", top:y + "%", width:w + "%", height:h + "%"});
-      img.src = _iv("assets/Stickers/" + scene.folder + "/" + name + ".webp");
+      img.src = _iv("assets/Stickers/" + scene.folder + "/" + (file || name) + ".webp");
       frame.appendChild(img);
       if(scene.kite && name === "charkhi-pakadta-ladka") boy = img;
       if(scene.kite && name === "charkhi"){
@@ -20569,11 +20653,30 @@ if(document.fonts && document.fonts.load){
         appendStickerDetail(frame, boy, "pic-kite-grip-right");
       }
       if(name === "ladki-dustpan") girl = img;
-      if(name === "jhaadu") appendStickerDetail(frame, girl, "pic-broom-grip");
+      if(name === "jhaadu"){
+        appendStickerDetail(frame, girl, "pic-broom-grip");
+        if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+          const walk = new Image();
+          walk.className = "pic-courtyard-walk";
+          walk.alt = "झाड़ू और डस्टपैन लिए टूटे गमले की ओर चलती लड़की";
+          walk.addEventListener("load", () => frame.classList.add("pic-courtyard-walk-ready"), {once:true});
+          const url = _iv("assets/Stickers/gamla/ladki-jhadu-approved.webp");
+          // Give each visit its own playback state so the walk starts from the right.
+          walk.src = url + (url.includes("?") ? "&" : "?") + "walk=" + (++courtyardWalkRun);
+          frame.appendChild(walk);
+        }
+      }
       if(name === "mitti") soil = img;
       if(name === "toota-gamla-gira-hua") appendStickerDetail(frame, soil, "pic-pot-soil");
     }
     if(scene.kite) frame.appendChild(chEl("span", "pic-kite-foreground-branch"));
+    /* 2026-12-18 «hawa chalta hua animation»: white gusts blow across the sky (the shirts on the line and the
+       clouds move with them in the styles) */
+    if(scene.wind){
+      const wnd = chEl("div", "pic-wind");
+      for(let k = 0; k < 5; k++) wnd.appendChild(chEl("i", "pic-gust pic-gust" + k));
+      frame.appendChild(wnd);
+    }
     return frame;
   }
   // Keep foreground details registered to their source sticker.
@@ -20585,7 +20688,7 @@ if(document.fonts && document.fonts.load){
     frame.appendChild(detail);
   }
   function highlightPictureClue(frame, clue, kind){
-    const pieces = (clue.stickers || []).map(name => frame.querySelector(`[data-sticker="${name}"]`)).filter(Boolean);
+    const pieces = (clue.stickers || []).flatMap(name => [...frame.querySelectorAll(`[data-sticker="${name}"]`)]);
     pieces.forEach(img => img.classList.add("clue-pulse", kind));
     return {
       confirm: () => pieces.forEach(img => img.classList.add("is-ok")),
@@ -20674,7 +20777,7 @@ if(document.fonts && document.fonts.load){
     const rows = [];
     const cards = d.demo.map(it => {
       const c = chEl("div", "pq-qa pq-qcard pq-gone",
-        '<div class="pq-q">' + badge(it.kind) + '<span class="pq-qt">' + it.q + "</span></div>");
+        '<div class="pq-q"><span class="pq-qt">' + it.q + "</span></div>");   /* 2026-12-18: no देखकर/सोचकर badge on T1-T3 */
       col.appendChild(c);
       const list = it.options || [it.a];
       const row = chEl("div", "pq-opts pq-gone" + (list.some(o => o.length > 14) ? " pq-long" : ""),
@@ -20786,7 +20889,8 @@ if(document.fonts && document.fonts.load){
     else { col.appendChild(q); wrap.appendChild(pic); wrap.appendChild(col); wrap.appendChild(opts); }
     host.appendChild(wrap);
     let ring = null;
-    const showRing = ()=>{ if(!ring && d.clue){ ring = highlightPictureClue(pic, d.clue, "is-clue"); kPlay("sfx_k_sparkle", .45); } };
+    /* 2026-12-18 «guided ke kisi bhi question mein picture mein kuch highlight nahi karna»: no hint lights the picture */
+    const showRing = ()=>{};
     const hints = makeHints(slide, {
       host: wrap,
       /* 2026-12-17 «Bindu-aur-Chandrabindu ka mechanism lo - wrong, right, hint sab»: that lesson's ladder (makeLadder +
@@ -20824,7 +20928,6 @@ if(document.fonts && document.fonts.load){
         b.classList.remove("pq-glow", "pq-trying"); b.classList.add("pq-right"); chSpark(b);
         if(typeof stopNudge === "function") stopNudge();
         btns.forEach(x => { if(x !== b){ x.classList.remove("pq-trying"); x.classList.add("pq-away"); } });
-        if(ring) ring.confirm(); else if(d.clue) highlightPictureClue(pic, d.clue, "is-ok");
         SwiftPAL.emit("pic_qa_item", { slide_id: slide.id, kind: d.kind, first_try: hints.total() === 0 });
         solved(slide, hints, wrap, A(slide, "correct"));
       } else {
@@ -20835,12 +20938,15 @@ if(document.fonts && document.fonts.load){
     /* the question is read word by word, then the options pop in one by one (asked 2026-12-15) */
     /* the options start as the LAST word of the question is said - not when the clip (and its silent tail) is over
        (asked 2026-12-15 «question bolne ke baad option 1-2 sec baad kyon aata hai») */
-    let optsShown = false;
+    let optsShown = false, unlocked = false;
+    /* 2026-12-18 «option par tap karta hoon to 3-4 second baad hota hai»: the options take taps the moment they have
+       popped in, not when the question clip (and its silent tail) has ended */
+    const unlock = ()=>{ if(unlocked || state.idx !== mine) return; unlocked = true; state.revealing = false; picSound(d.img); hints.arm(); };
     const showOpts = ()=>{ if(optsShown) return; optsShown = true;
-      btns.forEach((b, k)=> setTimeout(()=>{ if(state.idx === mine) pqShowOpt(b); }, k * 200)); };
+      btns.forEach((b, k)=> setTimeout(()=>{ if(state.idx === mine) pqShowOpt(b); }, k * 200));
+      setTimeout(unlock, btns.length * 200 + 150); };
     const qw = pqWords(centred ? $("promptText") : q.querySelector(".pq-qt"));
-    pqKaraoke(A(slide, "prompt"), qw, ()=>{ showOpts();
-      setTimeout(()=>{ if(state.idx !== mine) return; state.revealing = false; picSound(d.img); hints.arm(); }, btns.length * 200); },
+    pqKaraoke(A(slide, "prompt"), qw, ()=>{ showOpts(); },
       (i)=>{ if(i === qw.length - 1) setTimeout(showOpts, 250); });
     setTimeout(()=>{ if(state.revealing && !isPlaying && state.idx === mine){ btns.forEach(pqShowOpt); state.revealing = false; hints.arm(); } }, 16000);
   }
@@ -20862,7 +20968,8 @@ if(document.fonts && document.fonts.load){
     pic.addEventListener("pointerleave", ()=> lens.classList.remove("on"));
     wrap.appendChild(q); wrap.appendChild(pic); host.appendChild(wrap);
     let ring = null;
-    const showRing = ()=>{ if(!ring && d.clue){ ring = highlightPictureClue(pic, d.clue, "is-clue"); kPlay("sfx_k_sparkle", .45); } };
+    /* 2026-12-18 «guided ke kisi bhi question mein picture mein kuch highlight nahi karna»: no hint lights the picture */
+    const showRing = ()=>{};
     const first = spots.find(s => s.__h.ok);
     const hints = makeHints(slide, {
       host: wrap,
@@ -20947,8 +21054,9 @@ if(document.fonts && document.fonts.load){
         window.removeEventListener("message", onMsg);
         if(state.idx !== myIdx) return;
         SwiftPAL.emit("mini_game_complete", { slide_id: slide.id, game: e.data.game || "" });
-        mood("celebrate"); sfxSparkle();
-        navOn(slide, ()=> completeSlide(true));
+        /* 2026-12-18 «video khatm hone ke baad 1 sec screen kyon aati hai, seedha celebration aaye»: straight on */
+        mood("celebrate");
+        completeSlide(true);
       };
       window.addEventListener("message", onMsg);
     }

@@ -136,7 +136,8 @@ html,body{ margin:0; height:100%; overflow:hidden; background:#dbb98e; font-fami
 .opt.trying{ scale:1.08; color:#FF8A00; transition:scale .15s ease; }
 .opt.off{ opacity:.35; filter:none; pointer-events:none; transition:opacity .3s; animation:none; }
 .opt.glow{ border-color:#F2A100; animation:none; box-shadow:0 0 0 8px rgba(255,200,60,.35), 0 4px 0 #D98E00; }
-.opt.right{ background:#fff; border-color:#F2A100; color:#FF8A00; box-shadow:0 4px 0 #D98E00; scale:1;
+/* 2026-12-18 «sahi hone par» (screenshot): white box, green rim, thick green edge under it, the text stays navy */
+.opt.right{ background:#fff; border-color:#4FAE46; color:#0B3D8C; box-shadow:0 6px 0 #42943B; scale:1;
   animation:okPop .45s cubic-bezier(.3,1.4,.5,1); }
 @keyframes okPop{ 0%{ transform:scale(1); } 45%{ transform:scale(1.08); } 100%{ transform:scale(1); } }
 .opt.away{ animation:optAway .9s cubic-bezier(.5,0,.75,.6) forwards; pointer-events:none; }
@@ -239,6 +240,48 @@ html,body{ margin:0; height:100%; overflow:hidden; background:#dbb98e; font-fami
 #sub{ position:absolute; left:50%; bottom:10px; transform:translateX(-50%); z-index:79; font:700 20px/1.3 var(--font); color:#fff; background:#0b3d8ccc;
   padding:6px 16px; border-radius:12px; display:none; max-width:900px; text-align:center; }
 @media (prefers-reduced-motion:reduce){ *{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition:none !important; } }
+
+/* ---- 2026-12-18 «piece jab khulta hai uska design» (Alu-Malu-Kalu .qp-big): the open piece wears its own closed
+   colours - candy gradient, white dots, shine - with the same dark edge + white line; the question sits in a navy box
+   (14px corners, white text); the answers are white cards with a grey ledge ---- */
+#questionFace{ position:absolute; inset:-64px; width:1296px; height:728px; pointer-events:none;
+  background:
+    radial-gradient(ellipse 30% 9% at 30% 16%, rgba(255,255,255,.28) 98%, transparent 100%),
+    radial-gradient(circle at 20px 20px, rgba(255,255,255,.22) 9px, transparent 10.5px) 0 0 / 96px 96px,
+    radial-gradient(circle at 68px 68px, rgba(255,255,255,.22) 5px, transparent 6.5px) 0 0 / 96px 96px,
+    linear-gradient(150deg, var(--ql,#7FD8FF) 15%, var(--qd,#1E96F0) 75%); }
+#questionShape path{ fill:none; }
+#questionShape{ filter:none; }
+#questionFaceWrap{ position:absolute; inset:0; pointer-events:none; filter:drop-shadow(0 5px 9px #492f244d); }
+#questionShape path.qe{ stroke:var(--qe,#0F6FC4); stroke-width:6px; stroke-linejoin:round; }
+#questionShape path.qw2{ stroke:#fff; stroke-width:3px; stroke-linejoin:round; }
+#qtext{ justify-self:center; width:fit-content; max-width:100%; background:#0B3D8C; color:#fff; border-radius:14px;
+  padding:10px 48px; font-size:46px; }
+#qtext.saying{ color:#fff; }
+.sentence #qtext{ font-size:34px; padding:10px 28px; }
+#scene{ border-color:#fff; }
+.opt{ border:3px solid #DADBDF; border-radius:28px; background:#fff; color:#0B3D8C; box-shadow:0 7px 0 #D3D4D8; }
+.opt:active{ box-shadow:0 3px 0 #D3D4D8; }
+.opt.right{ border-color:#4FAE46; box-shadow:0 7px 0 #42943B; color:#0B3D8C; }
+.opt.glow{ border-color:#F2A100; box-shadow:0 0 0 8px rgba(255,200,60,.35), 0 7px 0 #D98E00; }
+
+/* 2026-12-18 «picture mein white line aa rahi hai, aisa hi chahiye» (Alu-Malu-Kalu, opened pieces): a revealed piece
+   shows the picture with a thin white line along its whole shape (tabs included), so the seams read white */
+.pc.got .qrim{ display:block; position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
+.pc.got .qrim .rb{ display:none; }
+.pc.got .qrim .rw{ stroke-width:3px; }
+.pc.got{ filter:drop-shadow(0 1px 2px rgba(75,46,24,.25)); }
+#board.done .pc .qrim{ display:none; }
+
+/* first-pick hand: a soft tap on the first piece */
+#hand.nudge{ animation:handTap 1.1s ease-in-out infinite; transform-origin:30% 10%; }
+@keyframes handTap{ 0%,100%{ translate:0 0; scale:1; } 45%{ translate:6px 12px; scale:.92; } 60%{ translate:6px 12px; scale:.92; } }
+@media (prefers-reduced-motion:reduce){ #hand.nudge{ animation:none; } }
+
+/* 2026-12-18 «B4 mein image blur hai, sahi karo; image badi karo»: the SME picture is shown whole in its own 3:2 shape
+   (no blurred side fill) and the picture column is wider */
+#questionGrid:has(#scene[data-question="B4"]){ grid-template-columns:minmax(0,1.95fr) minmax(0,1fr); }
+#scene[data-question="B4"]{ aspect-ratio:3/2; }
 </style>
 </head>
 <body>
@@ -249,7 +292,8 @@ html,body{ margin:0; height:100%; overflow:hidden; background:#dbb98e; font-fami
   <div id="right"><div id="board"></div></div>
   <div id="assemblyHelp" hidden>टुकड़ों की जगह बदलकर चित्र पूरा कीजिए।</div>
   <section id="qpanel" aria-labelledby="qtext">
-    <svg id="questionShape" viewBox="-64 -64 1296 728" aria-hidden="true"><path></path></svg>
+    <div id="questionFaceWrap" aria-hidden="true"><div id="questionFace"></div></div>
+    <svg id="questionShape" viewBox="-64 -64 1296 728" aria-hidden="true"><path class="qe"></path><path class="qw2"></path></svg>
     <div id="questionBody">
       <h2 id="qtext"></h2>
       <div id="questionGrid"><div id="scene"></div><div id="opts"></div></div>
@@ -279,7 +323,7 @@ html,body{ margin:0; height:100%; overflow:hidden; background:#dbb98e; font-fami
 </div>
 <script>
 "use strict";
-const ITEMS = [{"id": "A1", "picture": "a1_balloon", "strand": "A", "t": "pick", "scn": "scn_g_patang", "kind": "देखकर", "q": "बच्चे के हाथ में क्या है?", "opts": [{"t": "पतंग"}, {"t": "गुब्बारा"}, {"t": "चिड़िया"}], "ans": "गुब्बारा", "h1": "बच्चे के हाथ में देखिए।", "h2": "पतंग, गुब्बारा, चिड़िया।", "h3": "बच्चे के हाथ में गुब्बारा है। यह सही उत्तर है, इस पर टैप कीजिए।", "clueStickers": ["gubbara"], "backdrop": "question-a1-balloon", "stickers": [{"id": "gubbara", "src": "a1-balloon/gubbara.webp", "alt": "धागे वाला लाल गुब्बारा", "x": 58.1, "y": 34.5, "size": 55}, {"id": "gubbare-wala-ladka", "src": "a1-balloon/gubbare-wala-ladka.webp", "alt": "गुब्बारे की डोर पकड़े बच्चा", "x": 35, "y": 63.5, "size": 91}]}, {"id": "A2", "picture": "a2_cat_on_table", "strand": "A", "t": "pick", "scn": "scn_g_tuta", "kind": "देखकर", "q": "मेज़ के ऊपर कौन बैठा है?", "opts": [{"t": "कुत्ता"}, {"t": "बिल्ली"}, {"t": "गिलहरी"}], "ans": "बिल्ली", "h1": "मेज़ के ऊपर ध्यान से देखिए।", "h2": "कुत्ता, बिल्ली, गिलहरी।", "h3": "मेज़ के ऊपर बिल्ली बैठी है। यह सही उत्तर है, इस पर टैप कीजिए।", "clueStickers": ["billi"], "backdrop": "question-a2-billi", "stickers": [{"id": "mez", "src": "a2-billi/mez.webp", "alt": "लकड़ी की मेज़", "x": 50, "y": 70, "size": 86}, {"id": "billi", "src": "a2-billi/billi.webp", "alt": "मेज़ पर बैठी नारंगी बिल्ली", "x": 51, "y": 38, "size": 56}]}, {"id": "A3", "picture": "a3_cooking", "strand": "A", "t": "pick", "scn": "scn_g_rasoi", "kind": "देखकर", "q": "माँ क्या बना रही है?", "opts": [{"t": "खिलौना"}, {"t": "पतंग"}, {"t": "खाना"}], "ans": "खाना", "h1": "ध्यान से देखिए, माँ कहाँ खड़ी हैं?", "h2": "खिलौना, पतंग, खाना।", "h3": "माँ खाना बना रही हैं। यह सही उत्तर है, इस पर टैप कीजिए।", "clueStickers": ["sabzi-ki-kadhai"], "backdrop": "question-a3-khana", "stickers": [{"id": "gas-chulha", "src": "a3-khana/gas-chulha.webp", "alt": "नीली लौ वाला गैस चूल्हा", "x": 60.5, "y": 90, "size": 18}, {"id": "sabzi-ki-kadhai", "src": "a3-khana/sabzi-ki-kadhai.webp", "alt": "गैस चूल्हे पर सब्ज़ियों से भरी कड़ाही", "x": 60.5, "y": 65, "size": 67}, {"id": "khana-banati-maa", "src": "a3-khana/khana-banati-maa.webp", "alt": "कड़ाही में करछी चलाती माँ", "x": 34, "y": 48.6, "size": 98}]}, {"id": "B1", "picture": "b1_hurt_knee", "strand": "B", "t": "pick", "scn": "scn_g_baal", "kind": "सोचकर", "q": "लड़की क्यों रो रही है?", "say": "चित्र में लड़की क्यों रो रही है?", "opts": [{"t": "उसे चोट लगी है।"}, {"t": "उसे भूख लगी है।", "tag": "own"}, {"t": "उसे नींद आ रही है।", "tag": "own"}], "ans": "उसे चोट लगी है।", "h1": "लड़की के घुटने को देखिए।", "h2": "उसे चोट लगी है। उसे भूख लगी है। उसे नींद आ रही है।", "h3": "लड़की को चोट लगी है। यह सही उत्तर है, इस पर टैप कीजिए।", "clueStickers": ["ghutne-par-chot-wali-ladki"], "backdrop": "question-b1-chot", "stickers": [{"id": "ghutne-par-chot-wali-ladki", "src": "b1-chot/ghutne-par-chot-wali-ladki.webp", "alt": "घुटना पकड़कर रोती हुई लड़की", "x": 50, "y": 51, "size": 87}]}, {"id": "B2", "picture": "b2_sleepy_boy", "strand": "B", "t": "pick", "scn": "scn_g_raat", "kind": "सोचकर", "q": "बच्चे के बारे में कौन-सी बात सही है?", "say": "चित्र देखकर बताइए, बच्चे के बारे में कौन-सी बात सही है?", "opts": [{"t": "वह गुस्से में है।", "tag": "own"}, {"t": "उसे नींद आ रही है।"}, {"t": "वह पढ़ रहा है।", "tag": "own"}], "ans": "उसे नींद आ रही है।", "h1": "चित्र में बच्चे का चेहरा देखिए।", "h2": "वह गुस्से में है। उसे नींद आ रही है। वह पढ़ रहा है।", "h3": "बच्चे को नींद आ रही है। यह सही उत्तर है, इस पर टैप कीजिए।", "clueStickers": ["jamhaai-leta-ladka-full"], "backdrop": "question-b2-neend", "stickers": [{"id": "kursi", "src": "b2-neend/kursi.webp", "alt": "कुर्सी", "x": 64, "y": 66, "size": 54}, {"id": "jamhaai-leta-ladka-full", "src": "b2-neend/jamhaai-leta-ladka-full.webp", "alt": "पाजामा पहने जम्हाई लेता बच्चा", "x": 36, "y": 52, "size": 81}]}, {"id": "B3", "picture": "b3_cold_weather", "strand": "B", "t": "pick", "scn": "scn_g_sardi", "kind": "सोचकर", "q": "बच्चों ने स्वेटर क्यों पहने हैं?", "say": "चित्र देखिए और बताइए, बच्चों ने स्वेटर क्यों पहने हैं?", "opts": [{"t": "बहुत धूप हो रही है।", "tag": "own"}, {"t": "बहुत बरसात हो रही है।", "tag": "own"}, {"t": "बहुत ठंड हो रही है।"}], "ans": "बहुत ठंड हो रही है।", "h1": "चित्र को ध्यान से देखिए।", "h2": "बहुत धूप हो रही है। बहुत बरसात हो रही है। बहुत ठंड हो रही है।", "h3": "बहुत ठंड हो रही है। यह सही उत्तर है, इस पर टैप कीजिए।", "clueStickers": ["sardi-mein-ladka-full", "sardi-mein-ladki-full"], "backdrop": "question-b3-sardi", "stickers": [{"id": "sardi-mein-ladka-full", "src": "b3-sardi/sardi-mein-ladka-full.webp", "alt": "स्वेटर और टोपी पहना लड़का", "x": 31, "y": 52, "size": 82}, {"id": "sardi-mein-ladki-full", "src": "b3-sardi/sardi-mein-ladki-full.webp", "alt": "स्वेटर और टोपी पहनी लड़की", "x": 69, "y": 52, "size": 82}]}, {"id": "B4", "picture": "b4_wet_floor", "strand": "B", "t": "pick", "scn": "scn_g_gila_farsh", "kind": "सोचकर", "q": "अध्यापिका बच्चे को क्यों रोक रही होंगी?", "say": "चित्र देखिए और बताइए, अध्यापिका बच्चे को क्यों रोक रही होंगी?", "opts": [{"t": "बच्चे के जूते गंदे हो सकते हैं।", "tag": "own"}, {"t": "बच्चे की किताबें गीली हो सकती हैं।", "tag": "own"}, {"t": "बच्चा गीले फर्श पर फिसल सकता है।"}], "ans": "बच्चा गीले फर्श पर फिसल सकता है।", "h1": "फर्श को ध्यान से देखिए।", "h2": "बच्चे के जूते गंदे हो सकते हैं। बच्चे की किताबें गीली हो सकती हैं। बच्चा गीले फर्श पर फिसल सकता है।", "h3": "बच्चा गीले फर्श पर फिसल सकता है। यह सही उत्तर है, इस पर टैप कीजिए।", "clueStickers": ["geela-farsh"], "backdrop": "question-b4-geela-farsh", "stickers": [{"id": "geela-farsh", "src": "b4-geela-farsh/geela-farsh.webp", "alt": "फ़र्श पर फैला पानी", "x": 52.14, "y": 86.47, "size": 17.48}]}, {"id": "G7", "picture": "scn_icecream", "strand": "S", "t": "pick", "kind": "वाक्य पूरा कीजिए", "q": "बच्ची उदास है क्योंकि उसकी ____ गिर गई।", "sentence": {"pre": "बच्ची उदास है क्योंकि उसकी ", "post": " गिर गई।", "prompt": "सही शब्द चुनकर वाक्य पूरा कीजिए।"}, "opts": [{"t": "किताब", "picture": "obj_kitab"}, {"t": "आइसक्रीम", "picture": "obj_icecream"}, {"t": "टोपी", "picture": "obj_topi"}], "ans": "आइसक्रीम", "say": "सही शब्द चुनकर वाक्य पूरा कीजिए।", "h1": "फिर से देखिए। सही शब्द चुनकर वाक्य पूरा कीजिए।", "h2": "बच्ची उदास है क्योंकि उसकी आइसक्रीम गिर गई।", "h3": "चित्र में बच्ची की आइसक्रीम ज़मीन पर गिरी है। यह सही उत्तर है, इस पर टैप कीजिए।", "clueStickers": ["giri-icecream-scoop"], "backdrop": "question-g7-icecream", "stickers": [{"id": "udaas-ladki-alag", "src": "g7-icecream/udaas-ladki-alag.webp", "alt": "खाली कोन लिए उदास बच्ची", "x": 38, "y": 53, "size": 82}, {"id": "giri-icecream-scoop", "src": "g7-icecream/giri-icecream-scoop.webp", "alt": "ज़मीन पर गिरी आइसक्रीम", "x": 62, "y": 84, "size": 15}]}];
+const ITEMS = [{"id": "A1", "picture": "a1_balloon", "strand": "A", "t": "pick", "scn": "scn_g_patang", "kind": "देखकर", "q": "बच्चे के हाथ में क्या है?", "opts": [{"t": "पतंग"}, {"t": "गुब्बारा"}, {"t": "चिड़िया"}], "ans": "गुब्बारा", "h1": "बच्चे के हाथ में देखिए।", "h2": "पतंग, गुब्बारा, चिड़िया।", "h3": "बच्चे के हाथ में गुब्बारा है। यह सही उत्तर है, इस पर टैप कीजिए।", "clueStickers": ["gubbara"], "backdrop": "question-a1-balloon", "stickers": [{"id": "gubbara", "src": "a1-balloon/gubbara.webp", "alt": "धागे वाला लाल गुब्बारा", "x": 58.1, "y": 34.5, "size": 55}, {"id": "gubbare-wala-ladka", "src": "a1-balloon/gubbare-wala-ladka.webp", "alt": "गुब्बारे की डोर पकड़े बच्चा", "x": 35, "y": 63.5, "size": 91}]}, {"id": "A2", "picture": "a2_cat_on_table", "strand": "A", "t": "pick", "scn": "scn_g_tuta", "kind": "देखकर", "q": "मेज़ के ऊपर कौन बैठा है?", "opts": [{"t": "कुत्ता"}, {"t": "बिल्ली"}, {"t": "गिलहरी"}], "ans": "बिल्ली", "h1": "मेज़ के ऊपर ध्यान से देखिए।", "h2": "कुत्ता, बिल्ली, गिलहरी।", "h3": "मेज़ के ऊपर बिल्ली बैठी है। यह सही उत्तर है, इस पर टैप कीजिए।", "clueStickers": ["billi"], "backdrop": "question-a2-billi", "stickers": [{"id": "mez", "src": "a2-billi/mez.webp", "alt": "लकड़ी की मेज़", "x": 50, "y": 70, "size": 86}, {"id": "billi", "src": "a2-billi/billi.webp", "alt": "मेज़ पर बैठी नारंगी बिल्ली", "x": 51, "y": 38, "size": 56}]}, {"id": "A3", "picture": "a3_cooking", "strand": "A", "t": "pick", "scn": "scn_g_rasoi", "kind": "देखकर", "q": "माँ क्या बना रही है?", "opts": [{"t": "खिलौना"}, {"t": "पतंग"}, {"t": "खाना"}], "ans": "खाना", "h1": "ध्यान से देखिए, माँ कहाँ खड़ी हैं?", "h2": "खिलौना, पतंग, खाना।", "h3": "माँ खाना बना रही हैं। यह सही उत्तर है, इस पर टैप कीजिए।", "clueStickers": ["sabzi-ki-kadhai"], "backdrop": "question-a3-khana", "stickers": [{"id": "gas-chulha", "src": "a3-khana/gas-chulha.webp", "alt": "नीली लौ वाला गैस चूल्हा", "x": 60.5, "y": 90, "size": 18}, {"id": "sabzi-ki-kadhai", "src": "a3-khana/sabzi-ki-kadhai.webp", "alt": "गैस चूल्हे पर सब्ज़ियों से भरी कड़ाही", "x": 60.5, "y": 65, "size": 67}, {"id": "khana-banati-maa", "src": "a3-khana/khana-banati-maa.webp", "alt": "कड़ाही में करछी चलाती माँ", "x": 34, "y": 48.6, "size": 98}]}, {"id": "B1", "picture": "b1_hurt_knee", "strand": "B", "t": "pick", "scn": "scn_g_baal", "kind": "सोचकर", "q": "लड़की क्यों रो रही है?", "say": "चित्र में लड़की क्यों रो रही है?", "opts": [{"t": "उसे चोट लगी है।"}, {"t": "उसे भूख लगी है।", "tag": "own"}, {"t": "उसे नींद आ रही है।", "tag": "own"}], "ans": "उसे चोट लगी है।", "h1": "लड़की के घुटने को देखिए।", "h2": "उसे चोट लगी है। उसे भूख लगी है। उसे नींद आ रही है।", "h3": "लड़की को चोट लगी है। यह सही उत्तर है, इस पर टैप कीजिए।", "clueStickers": ["ghutne-par-chot-wali-ladki"], "backdrop": "question-b1-chot", "stickers": [{"id": "ghutne-par-chot-wali-ladki", "src": "b1-chot/ghutne-par-chot-wali-ladki.webp", "alt": "घुटना पकड़कर रोती हुई लड़की", "x": 50, "y": 51, "size": 87}]}, {"id": "B2", "picture": "b2_sleepy_boy", "strand": "B", "t": "pick", "scn": "scn_g_raat", "kind": "सोचकर", "q": "बच्चे के बारे में कौन-सी बात सही है?", "say": "चित्र देखकर बताइए, बच्चे के बारे में कौन-सी बात सही है?", "opts": [{"t": "वह गुस्से में है।", "tag": "own"}, {"t": "उसे नींद आ रही है।"}, {"t": "वह पढ़ रहा है।", "tag": "own"}], "ans": "उसे नींद आ रही है।", "h1": "चित्र में बच्चे का चेहरा देखिए।", "h2": "वह गुस्से में है। उसे नींद आ रही है। वह पढ़ रहा है।", "h3": "बच्चे को नींद आ रही है। यह सही उत्तर है, इस पर टैप कीजिए।", "clueStickers": ["jamhaai-leta-ladka-full"], "backdrop": "question-b2-neend", "stickers": [{"id": "kursi", "src": "b2-neend/kursi.webp", "alt": "कुर्सी", "x": 64, "y": 66, "size": 54}, {"id": "jamhaai-leta-ladka-full", "src": "b2-neend/jamhaai-leta-ladka-full.webp", "alt": "पाजामा पहने जम्हाई लेता बच्चा", "x": 36, "y": 52, "size": 81}]}, {"id": "B3", "picture": "b3_cold_weather", "strand": "B", "t": "pick", "scn": "scn_g_sardi", "kind": "सोचकर", "q": "बच्चों ने स्वेटर क्यों पहने हैं?", "say": "चित्र देखिए और बताइए, बच्चों ने स्वेटर क्यों पहने हैं?", "opts": [{"t": "बहुत धूप हो रही है।", "tag": "own"}, {"t": "बहुत बरसात हो रही है।", "tag": "own"}, {"t": "बहुत ठंड हो रही है।"}], "ans": "बहुत ठंड हो रही है।", "h1": "चित्र को ध्यान से देखिए।", "h2": "बहुत धूप हो रही है। बहुत बरसात हो रही है। बहुत ठंड हो रही है।", "h3": "बहुत ठंड हो रही है। यह सही उत्तर है, इस पर टैप कीजिए।", "clueStickers": ["sardi-mein-ladka-full", "sardi-mein-ladki-full"], "backdrop": "question-b3-sardi", "stickers": [{"id": "sardi-mein-ladka-full", "src": "b3-sardi/sardi-mein-ladka-full.webp", "alt": "स्वेटर और टोपी पहना लड़का", "x": 31, "y": 52, "size": 82}, {"id": "sardi-mein-ladki-full", "src": "b3-sardi/sardi-mein-ladki-full.webp", "alt": "स्वेटर और टोपी पहनी लड़की", "x": 69, "y": 52, "size": 82}]}, {"id": "B4", "picture": "b4_wet_floor", "strand": "B", "t": "pick", "scn": "scn_g_gila_farsh", "kind": "सोचकर", "q": "अध्यापिका बच्चे को क्यों रोक रही होंगी?", "say": "चित्र देखिए और बताइए, अध्यापिका बच्चे को क्यों रोक रही होंगी?", "opts": [{"t": "बच्चे के जूते गंदे हो सकते हैं।", "tag": "own"}, {"t": "बच्चे की किताबें गीली हो सकती हैं।", "tag": "own"}, {"t": "बच्चा गीले फर्श पर फिसल सकता है।"}], "ans": "बच्चा गीले फर्श पर फिसल सकता है।", "h1": "फर्श को ध्यान से देखिए।", "h2": "बच्चे के जूते गंदे हो सकते हैं। बच्चे की किताबें गीली हो सकती हैं। बच्चा गीले फर्श पर फिसल सकता है।", "h3": "बच्चा गीले फर्श पर फिसल सकता है। यह सही उत्तर है, इस पर टैप कीजिए।", "clueStickers": ["geela-farsh"], "backdrop": "question-b4-geela-farsh", "stickers": [{"id": "geela-farsh", "src": "b4-geela-farsh/geela-farsh.webp", "alt": "फ़र्श पर फैला पानी", "x": 52.54, "y": 86.47, "size": 17.48}]}, {"id": "G7", "picture": "scn_icecream", "strand": "S", "t": "pick", "kind": "वाक्य पूरा कीजिए", "q": "बच्ची उदास है क्योंकि उसकी ____ गिर गई।", "sentence": {"pre": "बच्ची उदास है क्योंकि उसकी ", "post": " गिर गई।", "prompt": "सही शब्द चुनकर वाक्य पूरा कीजिए।"}, "opts": [{"t": "किताब", "picture": "obj_kitab"}, {"t": "आइसक्रीम", "picture": "obj_icecream"}, {"t": "टोपी", "picture": "obj_topi"}], "ans": "आइसक्रीम", "say": "सही शब्द चुनकर वाक्य पूरा कीजिए।", "h1": "फिर से देखिए। सही शब्द चुनकर वाक्य पूरा कीजिए।", "h2": "बच्ची उदास है क्योंकि उसकी आइसक्रीम गिर गई।", "h3": "चित्र में बच्ची की आइसक्रीम ज़मीन पर गिरी है। यह सही उत्तर है, इस पर टैप कीजिए।", "clueStickers": ["giri-icecream-scoop"], "backdrop": "question-g7-icecream", "stickers": [{"id": "udaas-ladki-alag", "src": "g7-icecream/udaas-ladki-alag.webp", "alt": "खाली कोन लिए उदास बच्ची", "x": 38, "y": 53, "size": 82}, {"id": "giri-icecream-scoop", "src": "g7-icecream/giri-icecream-scoop.webp", "alt": "ज़मीन पर गिरी आइसक्रीम", "x": 62, "y": 84, "size": 15}]}];
 const STRANDS = {"A": "सीधे प्रश्न", "B": "क्यों / कैसा", "S": "वाक्य पूरा कीजिए"};
 const STRAND_ORDER = ["A", "B", "S"];
 const REPLAY = {"A": "G1, G2, G4, G5", "B": "T3, G3, G6", "S": "T3, G3, G6"};
@@ -406,8 +450,10 @@ function makePiece(i){
      band of the piece's dark colour behind it, so each closed piece reads as its own card and the seams show white */
   const rim = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   rim.setAttribute("class", "qrim"); rim.setAttribute("viewBox", "0 0 " + (CW + PAD * 2) + " " + (CH + PAD * 2));
-  rim.innerHTML = '<defs><clipPath id="rimc' + i + '"><path/></clipPath></defs><g clip-path="url(#rimc' + i + ')">' +
-    '<path class="rb" fill="none" stroke="' + THEMES[i].edge + '" stroke-width="14"/><path class="rw" fill="none" stroke="#fff" stroke-width="8"/></g>';
+  /* 2026-12-18 «game ke border dekho» (Alu-Malu-Kalu): exactly that lesson's piece outline - the piece's dark edge
+     (stroke 6) with a white line on it (stroke 3), along the whole shape including the tabs, not clipped */
+  rim.innerHTML = '<path class="rb" fill="none" stroke="' + THEMES[i].edge + '" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path class="rw" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>';
   w.appendChild(f); w.appendChild(rim); positionPiece(w, i); $("board").appendChild(w);
   return w;
 }
@@ -504,8 +550,10 @@ function setQuestionPiece(i){
   const panel = $("qpanel");
   panel.style.setProperty("--paper", COLORS[i][0]);
   panel.style.setProperty("--paper-edge", COLORS[i][1]);
-  $("questionShape").firstElementChild.setAttribute("d",
-    piecePath(i % COLS, Math.floor(i / COLS), 0, 0, PANEL_W, PANEL_H, CW));
+  const t = THEMES[i], c = i % COLS, r = Math.floor(i / COLS);
+  panel.style.setProperty("--ql", t.light); panel.style.setProperty("--qd", t.dark); panel.style.setProperty("--qe", t.edge);
+  $("questionShape").querySelectorAll("path").forEach(pth => pth.setAttribute("d", piecePath(c, r, 0, 0, PANEL_W, PANEL_H, CW)));
+  $("questionFace").style.clipPath = 'path("' + piecePath(c, r, 64, 64, PANEL_W, PANEL_H, CW) + '")';
 }
 function tileTransform(p){
   const tile = wRect(p), panel = wRect($("qpanel"));
@@ -518,6 +566,7 @@ async function openPiece(p){
   busy = true;
   stopVoice(); startBgm(); sfx("sfx_gm_magnify", .45);
   pcs.forEach(x => x.classList.remove("ask"));
+  $("hand").classList.remove("nudge"); $("hand").style.display = "none";
   p.classList.add("open");
   openSlot = p;
   setQuestionPiece(+p.dataset.slot);
@@ -880,9 +929,9 @@ async function finale(){
 let gameDone = false;
 function endScreen(){
   if(!REVIEW){
-    const video = $("finaleVideo");
-    video.pause(); video.hidden = true; $("finalePlay").hidden = true;
-    $("finaleImg").hidden = false;
+    /* the video's last frame stays up (no swap to the still picture) while the lesson moves straight on */
+    const video = $("finaleVideo"); video.pause(); $("finalePlay").hidden = true;
+    if(video.error){ video.hidden = true; $("finaleImg").hidden = false; }   /* no video: the picture stays instead */
     if(gameDone) return; gameDone = true;
     const all = results.length === ORDER.length && results.every(r => r.first);
     if(EMBED) parent.postMessage({ type: "swiftee:game_done", game: "chitra_jasoos", mastered: all,
@@ -961,6 +1010,12 @@ async function begin(){
   $("prompt").textContent = BOARD_PROMPT;
   busy = false;
   say("break");
+  /* 2026-12-18 «puzzle question aata hai to sirf pehle wale par hand nudge aaye ki is par tap karo»: only before the very
+     first pick, the hand taps on the first piece (top-left); it goes as soon as any piece is tapped */
+  const qs = [...$("board").querySelectorAll(".pc.q")].map(p =>{ const r = p.querySelector(".qbadge")?.getBoundingClientRect() || p.getBoundingClientRect(); return {p, r}; });
+  qs.sort((a, b)=> (Math.round(a.r.top / 40) - Math.round(b.r.top / 40)) || (a.r.left - b.r.left));
+  const first = qs.length ? qs[0].p : null;   /* the piece that is top-left on screen */
+  if(first){ pointAt(first.querySelector(".qbadge") || first); $("hand").classList.add("nudge"); }
 }
 $("again").onclick = begin;
 window.addEventListener("load", () => setTimeout(begin, 2400), {once:true});
