@@ -162,7 +162,6 @@
    "vo_t2_prompt": "assets/Audio/vo_t2_prompt.ogg",
    "vo_t2_q1": "assets/Audio/vo_t2_q1.ogg",
    "vo_t2_q2": "assets/Audio/vo_t2_q2.ogg",
-   "vo_t2_summary": "assets/Audio/vo_t2_summary.ogg",
    "vo_t3_a1": "assets/Audio/vo_t3_a1.ogg",
    "vo_t3_o2": "assets/Audio/vo_t3_o2.ogg",
    "vo_t3_prompt": "assets/Audio/vo_t3_prompt.ogg",
@@ -189,7 +188,14 @@
    "sfx_k_tap": "assets/Audio/sfx_k_tap.ogg",
    "sfx_k_sparkle": "assets/Audio/sfx_k_sparkle.ogg",
    "sfx_k_land": "assets/Audio/sfx_k_land.ogg",
-   "sfx_k_flap": "assets/Audio/sfx_k_flap.ogg"
+   "sfx_k_flap": "assets/Audio/sfx_k_flap.ogg",
+   "sfx_cute_pop": "assets/Audio/sfx_cute_pop.ogg",
+   "sfx_cute_tap": "assets/Audio/sfx_cute_tap.ogg",
+   "sfx_cute_sparkle": "assets/Audio/sfx_cute_sparkle.ogg",
+   "sfx_cute_correct": "assets/Audio/sfx_cute_correct.ogg",
+   "sfx_scn_t1_mausam": "assets/Audio/sfx_scn_t1_mausam.ogg",
+   "sfx_scn_t2_baadal": "assets/Audio/sfx_scn_t2_baadal.ogg",
+   "sfx_scn_t3_baarish": "assets/Audio/sfx_scn_t3_baarish.ogg"
   },
   "audio_text": {
    "vo_t2_prompt": "आइए, इस चित्र को देखते हैं।",
@@ -198,11 +204,10 @@
    "vo_t2_a1": "हाँ, बिल्कुल सही! माँ तार से कपड़े उतार रही हैं। यह हमें चित्र में सीधे दिख रहा है।",
    "vo_t2_q2": "अब दूसरा प्रश्न देखिए, बाहर कैसा मौसम है?",
    "vo_t2_a2": "बिल्कुल सही, बाहर बारिश होने वाली है। आसमान में काले बादल दिख रहे हैं और हवा चल रही है। हमने देखा है कि जब बारिश होने वाली होती है, तब ऐसा ही होता है।",
-   "vo_t2_summary": "पहले प्रश्न का उत्तर हमें चित्र में सीधा दिख रहा है, जबकि दूसरे प्रश्न का उत्तर हमने चित्र में दिए सुराग देखकर सोचा।",
    "vo_t3_prompt": "आइए, एक और प्रश्न देखते हैं।",
    "vo_t3_q1": "माँ जल्दी-जल्दी कपड़े क्यों उतार रही हैं?",
    "vo_t3_a1": "कपड़ों को भीगने से बचाने के लिए।",
-   "vo_t3_summary": "चित्र के सुराग देखिए, आसमान में काले बादल छाए हुए हैं। इससे पता चलता है कि बारिश होने वाली है। इसलिए सही उत्तर है, कपड़ों को भीगने से बचाने के लिए। यह सही उत्तर है, इस पर टैप कीजिए। इस तरह हम चित्र देखकर प्रश्नों के उत्तर देते हैं।",
+   "vo_t3_summary": "चित्र के सुराग देखिए, आसमान में काले बादल छाए हुए हैं। इससे पता चलता है कि बारिश होने वाली है। इसलिए सही उत्तर है, कपड़ों को भीगने से बचाने के लिए। इस तरह हम चित्र देखकर प्रश्नों के उत्तर देते हैं।",
    "vo_t1_prompt": "चित्र देखकर हमने जाना कि प्रश्नों के उत्तर कैसे देते हैं।",
    "vo_t1_c1": "कुछ प्रश्नों के उत्तर हमें चित्र में सीधे दिखते हैं। जैसे, क्या है? कौन है? कहाँ है?",
    "vo_t1_c2": "कुछ प्रश्नों के उत्तर चित्र में सीधे नहीं दिखते। चित्र के सुराग देखकर हम अनुमान लगाते हैं।",
@@ -293,11 +298,25 @@
        "पतंग"
       ],
       "audio_opts": "vo_t2_o1",
+      "opt_marks": [
+       [
+        0.28,
+        0.67
+       ],
+       [
+        1.11,
+        1.51
+       ],
+       [
+        2.05,
+        2.47
+       ]
+      ],
       "tap": true
      }
     ],
     "img": "scn_kapde_layers",
-    "scene_sound": "scn_kapde",
+    "scene_sound": "scn_t1_mausam",
     "emoji": "🌧️",
     "no_heading": true
    }
@@ -308,9 +327,7 @@
    "eis": "iconic",
    "type": "PIC_QA",
    "prompt_hi": "",
-   "audio": {
-    "summary": "vo_t2_summary"
-   },
+   "audio": {},
    "data": {
     "auto": true,
     "demo": [
@@ -334,11 +351,25 @@
        "सर्दी हो रही है"
       ],
       "audio_opts": "vo_t2_o2",
+      "opt_marks": [
+       [
+        0.29,
+        1.38
+       ],
+       [
+        1.51,
+        2.84
+       ],
+       [
+        3.2,
+        4.29
+       ]
+      ],
       "tap": true
      }
     ],
     "img": "scn_kapde_layers",
-    "scene_sound": "scn_kapde",
+    "scene_sound": "scn_t2_baadal",
     "emoji": "🌧️",
     "no_heading": true
    }
@@ -375,11 +406,21 @@
        "कपड़ों को धूप में सुखाने के लिए।"
       ],
       "audio_opts": "vo_t3_o2",
+      "opt_marks": [
+       [
+        0.3,
+        2.4
+       ],
+       [
+        2.88,
+        4.84
+       ]
+      ],
       "tap": true
      }
     ],
     "img": "scn_kapde_layers",
-    "scene_sound": "scn_kapde",
+    "scene_sound": "scn_t3_baarish",
     "emoji": "🌧️",
     "no_heading": true
    }
@@ -541,7 +582,7 @@
      "y": 63,
      "r": 12.4,
      "stickers": [
-      "jhaadu",
+      "ladki-dustpan",
       "mitti"
      ]
     },
@@ -581,8 +622,8 @@
     ],
     "answer": "पेड़ की डाल पर",
     "clue": {
-     "x": 82,
-     "y": 14,
+     "x": 67,
+     "y": 26,
      "r": 7.6,
      "stickers": [
       "patang"
@@ -624,8 +665,8 @@
     ],
     "answer": "चरखी",
     "clue": {
-     "x": 49,
-     "y": 80,
+     "x": 43,
+     "y": 84,
      "r": 5.7,
      "stickers": [
       "charkhi"
@@ -668,7 +709,7 @@
     "answer": "उदास",
     "clue": {
      "x": 42,
-     "y": 57,
+     "y": 55,
      "r": 6.2,
      "stickers": [
       "charkhi-pakadta-ladka"
@@ -711,7 +752,7 @@
     "answer": "उदास",
     "clue": {
      "x": 42,
-     "y": 57,
+     "y": 55,
      "r": 6.2,
      "stickers": [
       "charkhi-pakadta-ladka"
