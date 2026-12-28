@@ -6046,9 +6046,20 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
 /* 2026-12-22 «question text size alag, option text size alag - T1 T2 T3 mein sab same rakho»: one size for the
    question and every option (short or long) on all three tutorial screens */
 .pq-demo .pq-qt, .pq-demo .pq-opt, .pq-demo .pq-opts.pq-long .pq-opt, .pq-demo .pq-opt .pq-ot{ font-size:42px; line-height:1.3; }
-/* 2026-12-22 «badal ka highlight ladies ke upar se nahi chahiye»: a lit cloud stays in its own layer (behind Maa and
-   the children), so its white outline and glow never cover anyone's head */
-.pic-sticker-scene [data-sticker="chhote-baadal"].clue-pulse{ z-index:0; }
+/* Repaint the canopy from the registered terrace backdrop in front of the cloud stickers. */
+.pic-sticker-scene[data-sticker-scene="kapde"]::before{
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:1;
+  background:inherit;
+  clip-path:polygon(62.3% 36%, 62.8% 33%, 63.2% 31.7%, 64% 31.1%, 64.8% 31%,
+    65.7% 28.7%, 67% 28.5%, 67.8% 27.9%, 68.7% 28%, 69.5% 28.4%, 69.9% 25.8%,
+    70.8% 25.3%, 71.2% 24.7%, 71.6% 24.8%, 72.4% 23.5%, 73.3% 23%, 74.5% 23.5%,
+    75.4% 22.5%, 76.2% 22.4%, 77% 22.6%, 77.5% 21.6%, 78.3% 20.9%, 78.7% 20.9%,
+    80% 21.4%, 80.8% 21.3%, 81.6% 22%, 82.1% 22.6%, 82.9% 24%, 83.3% 23.9%,
+    84.2% 24.6%, 85% 26.4%, 85.8% 29.1%, 86.2% 28.5%, 87.1% 28.6%,
+    88% 29.6%, 89% 31.7%, 90% 34%, 90% 38%, 62.3% 38%);
+}
+.pic-sticker-scene[data-sticker-scene="kapde"] .pic-scene-sticker:where(:not(.clue-pulse)){ z-index:2; }
+.pic-sticker-scene[data-sticker-scene="kapde"] [data-sticker="chhote-baadal"]{ z-index:0; }
 /* 2026-12-22 «G3 ka option text size aur G2 ka option text size same nahi»: long options on the G screens keep the
    same 38px as every other G option (they wrap to two lines instead of shrinking) */
 .pq-pick .pq-opts.pq-long .pq-opt, .pq-pick .pq-opts.pq-long .pq-opt .pq-ot{ font-size:38px; line-height:1.25; }
@@ -6345,7 +6356,7 @@ body.vh-spk-hold .sg-vo{ pointer-events:none !important; opacity:.45; filter:gra
  },
  "phase_transition_title": {
   "tutorial": "चलिए, शुरू करें!",
-  "guided": "साथ में करें!"
+  "guided": "चलिए, साथ में करें!"
  },
  "phase_distribution": {
   "tutorial": 4,
@@ -20830,7 +20841,6 @@ if(document.fonts && document.fonts.load){
         ["chhote-baadal", "काले बादल", 40, 3, 45, 24],
         ["kapdon-ki-tokri", "टोकरी में बेतरतीब रखे कपड़े", 59, 72, 23, 24, "tokri-bikhre-kapde"],
         ["ladka", "आसमान की ओर इशारा करता लड़का", 13.88, 40.67, 15.13, 57.11],
-        ["ladki", "लाल पोशाक में लड़की", 4.25, 52.67, 14.75, 47.33],
         ["maa", "तार से कपड़े उतारती माँ", 31, 23.78, 34.13, 76.22],
         ["neeli-shirt", "नीली कमीज़", 56.88, 32.22, 12.5, 28.44],
         ["peeli-shirt", "पीली कमीज़", 67.88, 35.11, 13.25, 24],
@@ -23656,7 +23666,8 @@ function afterConfetti(fn){
    means vo_pt_mastery is never played, so a card shipping it carries dead audio — verify_bundle's
    "silent gates: [vo_pt_mastery]" warn is a CHECKER ARTIFACT, not a defect.
    VO ids stay optional: play() treats a missing clip as a silent beat and the 2s peek still holds. */
-const PHASE_GATE_TITLE = { tutorial:"चलिए, शुरू करें!", guided:"साथ में करें!",
+const PHASE_GATE_TITLE = { tutorial:"चलिए, शुरू करें!", guided:"चलिए, साथ में करें!",   /* HI03 2026-12-28 «isme "chaliye" text add karo» */
+                          
                            practice:"अब आपकी बारी!", independent:"अब आपकी बारी!" };   // [16h] the lead’s official transition lines (VO = full sentences in the card manifest; NOTE aap-register — flagged)
 const PHASE_GATE_VO    = { tutorial:"vo_pt_tutorial", guided:"vo_pt_guided",
                            practice:"vo_pt_practice", independent:"vo_pt_independent" };
