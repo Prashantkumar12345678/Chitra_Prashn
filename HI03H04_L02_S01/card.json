@@ -57,7 +57,7 @@
  },
  "phase_distribution": {
   "tutorial": 4,
-  "guided": 9
+  "guided": 8
  },
  "ui_sfx": {
   "play": "sfx_play_button",
@@ -116,32 +116,52 @@
    "vo_g1_correct": "assets/Audio/vo_g1_correct.ogg",
    "vo_g1_hint1": "assets/Audio/vo_g1_hint1.ogg",
    "vo_g1_hint2": "assets/Audio/vo_g1_hint2.ogg",
+   "vo_g1_hint2_tail": "assets/Audio/vo_g1_hint2_tail.ogg",
    "vo_g1_hint3": "assets/Audio/vo_g1_hint3.ogg",
+   "vo_g1_opt1": "assets/Audio/vo_g1_opt1.ogg",
+   "vo_g1_opt2": "assets/Audio/vo_g1_opt2.ogg",
+   "vo_g1_opt3": "assets/Audio/vo_g1_opt3.ogg",
    "vo_g1_prompt": "assets/Audio/vo_g1_prompt.ogg",
    "vo_g2_correct": "assets/Audio/vo_g2_correct.ogg",
    "vo_g2_hint1": "assets/Audio/vo_g2_hint1.ogg",
    "vo_g2_hint2": "assets/Audio/vo_g2_hint2.ogg",
+   "vo_g2_hint2_tail": "assets/Audio/vo_g2_hint2_tail.ogg",
    "vo_g2_hint3": "assets/Audio/vo_g2_hint3.ogg",
+   "vo_g2_opt1": "assets/Audio/vo_g2_opt1.ogg",
+   "vo_g2_opt2": "assets/Audio/vo_g2_opt2.ogg",
+   "vo_g2_opt3": "assets/Audio/vo_g2_opt3.ogg",
    "vo_g2_prompt": "assets/Audio/vo_g2_prompt.ogg",
    "vo_g3_correct": "assets/Audio/vo_g3_correct.ogg",
    "vo_g3_hint1": "assets/Audio/vo_g3_hint1.ogg",
    "vo_g3_hint2": "assets/Audio/vo_g3_hint2.ogg",
    "vo_g3_hint3": "assets/Audio/vo_g3_hint3.ogg",
+   "vo_g3_opt1": "assets/Audio/vo_g3_opt1.ogg",
+   "vo_g3_opt2": "assets/Audio/vo_g3_opt2.ogg",
+   "vo_g3_opt3": "assets/Audio/vo_g3_opt3.ogg",
    "vo_g3_prompt": "assets/Audio/vo_g3_prompt.ogg",
    "vo_g4_correct": "assets/Audio/vo_g4_correct.ogg",
    "vo_g4_hint1": "assets/Audio/vo_g4_hint1.ogg",
    "vo_g4_hint2": "assets/Audio/vo_g4_hint2.ogg",
    "vo_g4_hint3": "assets/Audio/vo_g4_hint3.ogg",
+   "vo_g4_opt1": "assets/Audio/vo_g4_opt1.ogg",
+   "vo_g4_opt2": "assets/Audio/vo_g4_opt2.ogg",
+   "vo_g4_opt3": "assets/Audio/vo_g4_opt3.ogg",
    "vo_g4_prompt": "assets/Audio/vo_g4_prompt.ogg",
    "vo_g5_correct": "assets/Audio/vo_g5_correct.ogg",
    "vo_g5_hint1": "assets/Audio/vo_g5_hint1.ogg",
    "vo_g5_hint2": "assets/Audio/vo_g5_hint2.ogg",
    "vo_g5_hint3": "assets/Audio/vo_g5_hint3.ogg",
+   "vo_g5_opt1": "assets/Audio/vo_g5_opt1.ogg",
+   "vo_g5_opt2": "assets/Audio/vo_g5_opt2.ogg",
+   "vo_g5_opt3": "assets/Audio/vo_g5_opt3.ogg",
    "vo_g5_prompt": "assets/Audio/vo_g5_prompt.ogg",
    "vo_g6_correct": "assets/Audio/vo_g6_correct.ogg",
    "vo_g6_hint1": "assets/Audio/vo_g6_hint1.ogg",
    "vo_g6_hint2": "assets/Audio/vo_g6_hint2.ogg",
    "vo_g6_hint3": "assets/Audio/vo_g6_hint3.ogg",
+   "vo_g6_opt1": "assets/Audio/vo_g6_opt1.ogg",
+   "vo_g6_opt2": "assets/Audio/vo_g6_opt2.ogg",
+   "vo_g6_opt3": "assets/Audio/vo_g6_opt3.ogg",
    "vo_g6_prompt": "assets/Audio/vo_g6_prompt.ogg",
    "vo_landing": "assets/Audio/vo_landing.ogg",
    "vo_ld_kahan": "assets/Audio/vo_ld_kahan.ogg",
@@ -154,6 +174,9 @@
    "vo_t1_c1": "assets/Audio/vo_t1_c1.ogg",
    "vo_t1_c2": "assets/Audio/vo_t1_c2.ogg",
    "vo_t1_prompt": "assets/Audio/vo_t1_prompt.ogg",
+   "vo_t1_q1_opt1": "assets/Audio/vo_t1_q1_opt1.ogg",
+   "vo_t1_q1_opt2": "assets/Audio/vo_t1_q1_opt2.ogg",
+   "vo_t1_q1_opt3": "assets/Audio/vo_t1_q1_opt3.ogg",
    "vo_t1_rule": "assets/Audio/vo_t1_rule.ogg",
    "vo_t2_a1": "assets/Audio/vo_t2_a1.ogg",
    "vo_t2_a2": "assets/Audio/vo_t2_a2.ogg",
@@ -161,11 +184,16 @@
    "vo_t2_o2": "assets/Audio/vo_t2_o2.ogg",
    "vo_t2_prompt": "assets/Audio/vo_t2_prompt.ogg",
    "vo_t2_q1": "assets/Audio/vo_t2_q1.ogg",
+   "vo_t2_q1_opt1": "assets/Audio/vo_t2_q1_opt1.ogg",
+   "vo_t2_q1_opt2": "assets/Audio/vo_t2_q1_opt2.ogg",
+   "vo_t2_q1_opt3": "assets/Audio/vo_t2_q1_opt3.ogg",
    "vo_t2_q2": "assets/Audio/vo_t2_q2.ogg",
    "vo_t3_a1": "assets/Audio/vo_t3_a1.ogg",
    "vo_t3_o2": "assets/Audio/vo_t3_o2.ogg",
    "vo_t3_prompt": "assets/Audio/vo_t3_prompt.ogg",
    "vo_t3_q1": "assets/Audio/vo_t3_q1.ogg",
+   "vo_t3_q1_opt1": "assets/Audio/vo_t3_q1_opt1.ogg",
+   "vo_t3_q1_opt2": "assets/Audio/vo_t3_q1_opt2.ogg",
    "vo_t3_summary": "assets/Audio/vo_t3_summary.ogg",
    "vo_try_again": "assets/Audio/vo_try_again.ogg",
    "sfx_celebrate": "assets/Audio/sfx_celebrate.ogg",
@@ -253,6 +281,34 @@
    "vo_cel_prompt": "बहुत बढ़िया, दोस्त! आपने कमाल कर दिया!",
    "vo_t3_o2": "कपड़ों को भीगने से बचाने के लिए, कपड़ों को धूप में सुखाने के लिए।",
    "vo_t2_o2": "धूप खिली है, बारिश होने वाली है या सर्दी हो रही है?",
+   "vo_t1_q1_opt1": "फूल",
+   "vo_t1_q1_opt2": "कपड़े",
+   "vo_t1_q1_opt3": "पतंग",
+   "vo_t2_q1_opt1": "धूप खिली है",
+   "vo_t2_q1_opt2": "बारिश होने वाली है",
+   "vo_t2_q1_opt3": "सर्दी हो रही है",
+   "vo_t3_q1_opt1": "कपड़ों को भीगने से बचाने के लिए।",
+   "vo_t3_q1_opt2": "कपड़ों को धूप में सुखाने के लिए।",
+   "vo_g1_opt1": "कुर्सी",
+   "vo_g1_opt2": "गमला",
+   "vo_g1_opt3": "खिड़की",
+   "vo_g2_opt1": "फुटबॉल",
+   "vo_g2_opt2": "किताब",
+   "vo_g2_opt3": "रस्सी",
+   "vo_g3_opt1": "फुटबॉल खेलने के लिए।",
+   "vo_g3_opt2": "बिखरी मिट्टी साफ़ करने के लिए।",
+   "vo_g3_opt3": "पौधों को पानी देने के लिए।",
+   "vo_g4_opt1": "छत पर",
+   "vo_g4_opt2": "पेड़ की डाल पर",
+   "vo_g4_opt3": "झाड़ी में",
+   "vo_g5_opt1": "बल्ला",
+   "vo_g5_opt2": "डंडा",
+   "vo_g5_opt3": "चरखी",
+   "vo_g6_opt1": "खुश",
+   "vo_g6_opt2": "उदास",
+   "vo_g6_opt3": "रोता हुआ",
+   "vo_g1_hint2_tail": "देखिए, इनमें से क्या टूटा हुआ दिख रहा है?",
+   "vo_g2_hint2_tail": "इनमें से कौन-सी चीज़ आपको गमले के पास दिख रही है?",
    "vo_pt_guided": "चलिए, साथ में करें!"
   },
   "image": {
@@ -276,6 +332,7 @@
     "prompt": "vo_t2_prompt"
    },
    "data": {
+    "auto_next": true,
     "auto": true,
     "demo": [
      {
@@ -312,7 +369,12 @@
         2.47
        ]
       ],
-      "tap": true
+      "tap": true,
+      "audio_opt_each": [
+       "vo_t1_q1_opt1",
+       "vo_t1_q1_opt2",
+       "vo_t1_q1_opt3"
+      ]
      }
     ],
     "img": "scn_kapde_layers",
@@ -329,6 +391,7 @@
    "prompt_hi": "",
    "audio": {},
    "data": {
+    "auto_next": true,
     "auto": true,
     "demo": [
      {
@@ -365,7 +428,12 @@
         4.29
        ]
       ],
-      "tap": true
+      "tap": true,
+      "audio_opt_each": [
+       "vo_t2_q1_opt1",
+       "vo_t2_q1_opt2",
+       "vo_t2_q1_opt3"
+      ]
      }
     ],
     "img": "scn_kapde_layers",
@@ -385,6 +453,7 @@
     "summary": "vo_t3_summary"
    },
    "data": {
+    "auto_next": true,
     "auto": true,
     "demo": [
      {
@@ -416,7 +485,11 @@
         4.84
        ]
       ],
-      "tap": true
+      "tap": true,
+      "audio_opt_each": [
+       "vo_t3_q1_opt1",
+       "vo_t3_q1_opt2"
+      ]
      }
     ],
     "img": "scn_kapde_layers",
@@ -472,22 +545,27 @@
     "prompt": "vo_g1_prompt",
     "hint1": "vo_g1_hint1",
     "hint2": "vo_g1_hint2",
+    "hint2_tail": "vo_g1_hint2_tail",
     "hint3": "vo_g1_hint3",
     "correct": "vo_g1_correct"
    },
    "data": {
+    "auto_next": true,
     "mode": "pick",
     "kind": "देखकर",
     "q": "आँगन में कौन-सी वस्तु टूटी हुई है?",
     "options": [
      {
-      "t": "कुर्सी"
+      "t": "कुर्सी",
+      "audio": "vo_g1_opt1"
      },
      {
-      "t": "गमला"
+      "t": "गमला",
+      "audio": "vo_g1_opt2"
      },
      {
-      "t": "खिड़की"
+      "t": "खिड़की",
+      "audio": "vo_g1_opt3"
      }
     ],
     "answer": "गमला",
@@ -501,8 +579,7 @@
     },
     "hint3_hand": true,
     "img": "scn_gamla",
-    "emoji": "🪴",
-    "auto_next": true
+    "emoji": "🪴"
    }
   },
   {
@@ -515,6 +592,7 @@
     "prompt": "vo_g2_prompt",
     "hint1": "vo_g2_hint1",
     "hint2": "vo_g2_hint2",
+    "hint2_tail": "vo_g2_hint2_tail",
     "hint3": "vo_g2_hint3",
     "correct": "vo_g2_correct"
    },
@@ -524,13 +602,16 @@
     "q": "टूटे हुए गमले के पास क्या है?",
     "options": [
      {
-      "t": "फुटबॉल"
+      "t": "फुटबॉल",
+      "audio": "vo_g2_opt1"
      },
      {
-      "t": "किताब"
+      "t": "किताब",
+      "audio": "vo_g2_opt2"
      },
      {
-      "t": "रस्सी"
+      "t": "रस्सी",
+      "audio": "vo_g2_opt3"
      }
     ],
     "answer": "फुटबॉल",
@@ -567,13 +648,16 @@
     "q": "दूसरा बच्चा झाड़ू लेकर क्यों आ रहा है?",
     "options": [
      {
-      "t": "फुटबॉल खेलने के लिए।"
+      "t": "फुटबॉल खेलने के लिए।",
+      "audio": "vo_g3_opt1"
      },
      {
-      "t": "बिखरी मिट्टी साफ़ करने के लिए।"
+      "t": "बिखरी मिट्टी साफ़ करने के लिए।",
+      "audio": "vo_g3_opt2"
      },
      {
-      "t": "पौधों को पानी देने के लिए।"
+      "t": "पौधों को पानी देने के लिए।",
+      "audio": "vo_g3_opt3"
      }
     ],
     "answer": "बिखरी मिट्टी साफ़ करने के लिए।",
@@ -611,13 +695,16 @@
     "q": "पतंग कहाँ फँसी हुई है?",
     "options": [
      {
-      "t": "छत पर"
+      "t": "छत पर",
+      "audio": "vo_g4_opt1"
      },
      {
-      "t": "पेड़ की डाल पर"
+      "t": "पेड़ की डाल पर",
+      "audio": "vo_g4_opt2"
      },
      {
-      "t": "झाड़ी में"
+      "t": "झाड़ी में",
+      "audio": "vo_g4_opt3"
      }
     ],
     "answer": "पेड़ की डाल पर",
@@ -654,13 +741,16 @@
     "q": "बच्चे ने हाथ में क्या पकड़ा हुआ है?",
     "options": [
      {
-      "t": "बल्ला"
+      "t": "बल्ला",
+      "audio": "vo_g5_opt1"
      },
      {
-      "t": "डंडा"
+      "t": "डंडा",
+      "audio": "vo_g5_opt2"
      },
      {
-      "t": "चरखी"
+      "t": "चरखी",
+      "audio": "vo_g5_opt3"
      }
     ],
     "answer": "चरखी",
@@ -697,13 +787,16 @@
     "q": "चित्र में बच्चा कैसा दिख रहा है?",
     "options": [
      {
-      "t": "खुश"
+      "t": "खुश",
+      "audio": "vo_g6_opt1"
      },
      {
-      "t": "उदास"
+      "t": "उदास",
+      "audio": "vo_g6_opt2"
      },
      {
-      "t": "रोता हुआ"
+      "t": "रोता हुआ",
+      "audio": "vo_g6_opt3"
      }
     ],
     "answer": "उदास",
@@ -718,50 +811,6 @@
     "hint3_hand": true,
     "img": "scn_patang_ped",
     "emoji": "😟",
-    "auto_next": true
-   }
-  },
-  {
-   "id": "G6D",
-   "phase": "guided",
-   "eis": "symbolic",
-   "type": "PIC_QA",
-   "prompt_hi": "चित्र में बच्चा कैसा दिख रहा है?",
-   "audio": {
-    "prompt": "vo_g6_prompt",
-    "hint1": "vo_g6_hint1",
-    "hint2": "vo_g6_hint2",
-    "hint3": "vo_g6_hint3",
-    "correct": "vo_g6_correct"
-   },
-   "data": {
-    "mode": "pick",
-    "kind": "सोचकर",
-    "q": "चित्र में बच्चा कैसा दिख रहा है?",
-    "options": [
-     {
-      "t": "खुश"
-     },
-     {
-      "t": "उदास"
-     },
-     {
-      "t": "रोता हुआ"
-     }
-    ],
-    "answer": "उदास",
-    "clue": {
-     "x": 42,
-     "y": 55,
-     "r": 6.2,
-     "stickers": [
-      "charkhi-pakadta-ladka"
-     ]
-    },
-    "hint3_hand": true,
-    "img": "scn_patang_ped",
-    "emoji": "😟",
-    "layout": "picture_centre",
     "auto_next": true
    }
   },
@@ -773,7 +822,7 @@
    "prompt_hi": "आइए अब चित्र देखकर इन प्रश्नों के उत्तर दीजिए और चित्र पहेली सुलझाइए।",
    "audio": {},
    "data": {
-    "src": "Swiftee_Chitra_Jasoos/index.html?v=d3d299551e9e",
+    "src": "Swiftee_Chitra_Jasoos/index.html?v=c599361ed8ce",
     "auto_next": true
    }
   },

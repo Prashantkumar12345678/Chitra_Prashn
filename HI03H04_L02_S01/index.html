@@ -4889,7 +4889,7 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
 body:not(.is-start,.is-end) #stage.g0d-background::before,
 body:not(.is-start,.is-end) #stage.g0d-background::after{
   content:""; position:absolute; bottom:30px; width:132px; height:59px; pointer-events:none;
-  background:url("assets/Images/g0d_wildflowers.webp?v=dcbaa27f2c6b172cae9a0aa7ab6ddedacc151886848433bf") center bottom / contain no-repeat;
+  background:url("assets/Images/g0d_wildflowers.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf") center bottom / contain no-repeat;
 }
 #stage.g0d-background::before{ left:8%; }
 #stage.g0d-background::after{ right:10%; scale:-.85 .85; transform-origin:center bottom; }
@@ -4909,7 +4909,7 @@ body:not(.is-start,.is-end) #stage.g0d-background::after{
 .hi03-cover .sg-card {
   height: 536px;
   background: linear-gradient(rgba(255, 255, 255, .37), rgba(255, 255, 255, .12)),
-    #bce5fa url("assets/Images/bg_sky.webp?v=dcbaa27f2c6b172cae9a0aa7ab6ddedacc151886848433bf") center bottom / cover no-repeat;
+    #bce5fa url("assets/Images/bg_sky.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf") center bottom / cover no-repeat;
   border-radius: 44px;
   box-shadow: inset 0 0 0 9px #fff;
 }
@@ -5504,7 +5504,7 @@ body:has(#stage.vh-jeep) .stage-wrap{
 
 /* Courtyard cover, with the birds anchored to the painted branch. */
 #startGate.vh-lesson-cover .sg-card{
-  background:#b7e6f7 url("assets/UI/landing-courtyard-tree.webp?v=dcbaa27f2c6b172cae9a0aa7ab6ddedacc151886848433bf") center / 100% 100% no-repeat;
+  background:#b7e6f7 url("assets/UI/landing-courtyard-tree.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf") center / 100% 100% no-repeat;
 }
 #startGate.vh-lesson-cover .sg-content{ inset:0; gap:0; }
 #startGate.vh-lesson-cover .sg-title{ z-index:1; margin-top:46px; font-size:68px !important; }
@@ -5520,20 +5520,20 @@ body:has(#stage.vh-jeep) .stage-wrap{
 }
 #sgHero.vh-landing .sg-acell:nth-child(1){
   --perch-x:30%; --perch-y:52.7%; --flight-dx:-148px; --tilt:-13deg;
-  --bird-art:url("assets/UI/landing-courtyard-violet.webp?v=dcbaa27f2c6b172cae9a0aa7ab6ddedacc151886848433bf");
-  --bird-flight:url("assets/UI/landing-courtyard-violet-flight.webp?v=dcbaa27f2c6b172cae9a0aa7ab6ddedacc151886848433bf");
+  --bird-art:url("assets/UI/landing-courtyard-violet.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf");
+  --bird-flight:url("assets/UI/landing-courtyard-violet-flight.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf");
   --tag-ink:#56297b; --tag-edge:#c09ae3;
 }
 #sgHero.vh-landing .sg-acell:nth-child(2){
   --perch-x:50%; --perch-y:54.2%; --flight-dx:-108px; --tilt:-8deg;
-  --bird-art:url("assets/UI/landing-courtyard-teal.webp?v=dcbaa27f2c6b172cae9a0aa7ab6ddedacc151886848433bf");
-  --bird-flight:url("assets/UI/landing-courtyard-teal-flight.webp?v=dcbaa27f2c6b172cae9a0aa7ab6ddedacc151886848433bf");
+  --bird-art:url("assets/UI/landing-courtyard-teal.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf");
+  --bird-flight:url("assets/UI/landing-courtyard-teal-flight.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf");
   --tag-ink:#095665; --tag-edge:#85c9ca;
 }
 #sgHero.vh-landing .sg-acell:nth-child(3){
   --perch-x:70%; --perch-y:53.5%; --flight-dx:148px; --tilt:13deg;
-  --bird-art:url("assets/UI/landing-courtyard-gold.webp?v=dcbaa27f2c6b172cae9a0aa7ab6ddedacc151886848433bf");
-  --bird-flight:url("assets/UI/landing-courtyard-gold-flight.webp?v=dcbaa27f2c6b172cae9a0aa7ab6ddedacc151886848433bf");
+  --bird-art:url("assets/UI/landing-courtyard-gold.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf");
+  --bird-flight:url("assets/UI/landing-courtyard-gold-flight.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf");
   --tag-ink:#713e05; --tag-edge:#e9b765;
 }
 #sgHero.vh-landing .sg-acell:not(.vh-in){ visibility:hidden; }
@@ -5858,10 +5858,6 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
 .pq-demo{ grid-template-columns:580px 540px; column-gap:26px; align-content:start; }
 /* Swiftie stands bottom-left in the frame: the picture sits at the top so his head stays clear of it */
 .pq-demo .pq-scene{ width:580px; align-self:start; margin-top:40px; }
-/* Keep all layers registered as the picture gets taller. */
-.pq-demo .pq-scene[data-sticker-scene="kapde"]{
-  scale:1 1.09; transform-origin:top center; margin-bottom:30px;
-}
 /* 2026-12-18 «question box aur option ko niche karo»: the question card starts level with the picture */
 .pq-demo .pq-col{ margin-top:40px; }  /* 2026-12-17 «thoda niche karo» */
 
@@ -5888,16 +5884,16 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
 /* ---------------------------------------------------------------- the landing: four detective birds, each on its own
    branch with a blank board - the question word is written on the board (art ld_kya/kaun/kahan/kyon, cut out) */
 #startGate.vh-lesson-cover .sg-card{
-  background:#bfe6fb url("assets/UI/landing-quiet-meadow.webp?v=dcbaa27f2c6b172cae9a0aa7ab6ddedacc151886848433bf") center / 100% 100% no-repeat;
+  background:#bfe6fb url("assets/UI/landing-quiet-meadow.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf") center / 100% 100% no-repeat;
 }
 #sgHero.vh-landing .sg-acell:nth-child(1){ --perch-x:13%; --perch-y:94%; --flight-dx:-150px; --tilt:-13deg; --tag-ink:#0d4f78;
-  --bird-art:url("assets/Images/ld_kya.webp?v=dcbaa27f2c6b172cae9a0aa7ab6ddedacc151886848433bf"); }
+  --bird-art:url("assets/Images/ld_kya.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf"); }
 #sgHero.vh-landing .sg-acell:nth-child(2){ --perch-x:31%; --perch-y:92%; --flight-dx:-110px; --tilt:-8deg; --tag-ink:#6b4300;
-  --bird-art:url("assets/Images/ld_kaun.webp?v=dcbaa27f2c6b172cae9a0aa7ab6ddedacc151886848433bf"); }
+  --bird-art:url("assets/Images/ld_kaun.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf"); }
 #sgHero.vh-landing .sg-acell:nth-child(3){ --perch-x:69%; --perch-y:92%; --flight-dx:110px; --tilt:8deg; --tag-ink:#1f5d1a;
-  --bird-art:url("assets/Images/ld_kahan.webp?v=dcbaa27f2c6b172cae9a0aa7ab6ddedacc151886848433bf"); }
+  --bird-art:url("assets/Images/ld_kahan.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf"); }
 #sgHero.vh-landing .sg-acell:nth-child(4){ --perch-x:87%; --perch-y:94%; --flight-dx:150px; --tilt:13deg; --tag-ink:#4f2477;
-  --bird-art:url("assets/Images/ld_kyon.webp?v=dcbaa27f2c6b172cae9a0aa7ab6ddedacc151886848433bf"); }
+  --bird-art:url("assets/Images/ld_kyon.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf"); }
 #sgHero.vh-landing .vh-ld-bird{ width:200px; height:300px; left:-100px; bottom:0; transform-origin:50% 75%; }
 #sgHero.vh-landing .vh-ld-bird::after{ display:none; }                 /* this art has no flight strip */
 #sgHero.vh-landing .vh-in .vh-ld-bird::before{ animation:none; }
@@ -5917,22 +5913,18 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
    (the strip it leaves at the top is the picture's own sky colour) and the birds on it move down with it */
 #startGate.vh-roof-cover{ --roof-drop:56px; }
 #startGate.vh-roof-cover .sg-card{
-  background:#7fccfc url("assets/UI/landing-khaprail-close.webp?v=dcbaa27f2c6b172cae9a0aa7ab6ddedacc151886848433bf") center var(--roof-drop) / 100% 100% no-repeat;
+  background:#7fccfc url("assets/UI/landing-khaprail-close.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf") center var(--roof-drop) / 100% 100% no-repeat;
 }
-#startGate.vh-roof-cover .sg-title{
-  margin-top:55px;
-}
-#startGate.vh-roof-cover .pq-cover-title{ display:block; overflow:visible; }
-#startGate.vh-roof-cover .pq-cover-title text{
-  font:800 92px var(--font-hi); letter-spacing:0; fill:#163a9e; stroke:#fff;
-  stroke-width:14px; stroke-linejoin:round; paint-order:stroke fill;
+#startGate.vh-roof-cover .sg-title{ margin-top:40px; }
+#startGate.vh-roof-cover .pq-cover-title{
+  display:block; width:760px; height:182px; object-fit:contain; margin-inline:auto;
 }
 #startGate.vh-roof-cover .sg-btn{ bottom:19px; }   /* = Viram-Chihn repo (2026-12-15) */
 #startGate.vh-roof-cover #sgHero .sg-acell{ --perch-y:calc(50% + var(--roof-drop)); }
-#startGate.vh-roof-cover #sgHero .sg-acell:nth-child(1){ --perch-x:18%; --tag-edge:#168399; --bird-art:url("assets/UI/landing-roof-kya.webp?v=dcbaa27f2c6b172cae9a0aa7ab6ddedacc151886848433bf"); }
-#startGate.vh-roof-cover #sgHero .sg-acell:nth-child(2){ --perch-x:36%; --tag-edge:#b66d16; --bird-art:url("assets/UI/landing-roof-kaun.webp?v=dcbaa27f2c6b172cae9a0aa7ab6ddedacc151886848433bf"); }
-#startGate.vh-roof-cover #sgHero .sg-acell:nth-child(3){ --perch-x:61%; --tag-edge:#548735; --bird-art:url("assets/UI/landing-roof-kahan.webp?v=dcbaa27f2c6b172cae9a0aa7ab6ddedacc151886848433bf"); }
-#startGate.vh-roof-cover #sgHero .sg-acell:nth-child(4){ --perch-x:84%; --tag-edge:#8855ac; --bird-art:url("assets/UI/landing-roof-kyon.webp?v=dcbaa27f2c6b172cae9a0aa7ab6ddedacc151886848433bf"); }
+#startGate.vh-roof-cover #sgHero .sg-acell:nth-child(1){ --perch-x:18%; --tag-edge:#168399; --bird-art:url("assets/UI/landing-roof-kya.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf"); }
+#startGate.vh-roof-cover #sgHero .sg-acell:nth-child(2){ --perch-x:36%; --tag-edge:#b66d16; --bird-art:url("assets/UI/landing-roof-kaun.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf"); }
+#startGate.vh-roof-cover #sgHero .sg-acell:nth-child(3){ --perch-x:61%; --tag-edge:#548735; --bird-art:url("assets/UI/landing-roof-kahan.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf"); }
+#startGate.vh-roof-cover #sgHero .sg-acell:nth-child(4){ --perch-x:84%; --tag-edge:#8855ac; --bird-art:url("assets/UI/landing-roof-kyon.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf"); }
 #startGate.vh-roof-cover #sgHero .vh-ld-bird{ width:148px; height:162px; left:-74px; bottom:0; transform-origin:50% 100%; }
 #startGate.vh-roof-cover #sgHero .vh-in .vh-ld-bird{ animation:none; }
 /* 2026-12-22 «birds udte hue aati thi, ab nahi»: restored (lost after b29178d) - each bird flies in on its name
@@ -6060,13 +6052,102 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
 /* 2026-12-22 «G3 ka option text size aur G2 ka option text size same nahi»: long options on the G screens keep the
    same 38px as every other G option (they wrap to two lines instead of shrinking) */
 .pq-pick .pq-opts.pq-long .pq-opt, .pq-pick .pq-opts.pq-long .pq-opt .pq-ot{ font-size:38px; line-height:1.25; }
-/* 2026-12-22 «T mein image ki height badhao, length nahi, stretch nahi»: T1-T3 picture is a real 3:2 picture now (more
-   sky on top of the same art), so the vertical stretch is dropped - same 580px width, taller, nothing distorted */
-.pq-demo .pq-scene.pic-sticker-scene[data-sticker-scene="kapde"]{ aspect-ratio:3/2; scale:none; margin-bottom:0; }
+/* 2026-12-24 «bindu wali file jaisa» (बिन्दु और चंद्र बिन्दु title screen): the loading bar sits where ▶ will appear and
+   ▶ stays hidden behind it; after a tap on the title's speaker ▶ is grey until that line is over */
+body.hi03-coverspk #sgBtn.lt-play-shown{ pointer-events:none !important; opacity:.45 !important; filter:grayscale(.75) !important; animation:none !important; }
+body.hi03-loading #sgBtn{ visibility:hidden !important; opacity:0 !important; pointer-events:none !important; animation:none !important; }
+.hi03-load{ position:absolute; left:50%; bottom:34px; transform:translateX(-50%); z-index:5; width:340px;
+  display:flex; align-items:center; gap:12px; pointer-events:none; transition:opacity .3s ease, transform .3s ease; }
+.hi03-load-track{ flex:1; height:26px; border-radius:20px; background:rgba(255,255,255,.92); border:4px solid #fff;
+  box-shadow:0 4px 6px rgba(0,0,0,.22), inset 0 2px 5px rgba(11,61,140,.18); overflow:hidden; }
+.hi03-load-fill{ width:0; height:100%; border-radius:14px; transition:width .25s linear;
+  background:linear-gradient(180deg,#FFD35A 0%,#FCB717 55%,#E79A00 100%); box-shadow:inset 0 2px 3px rgba(255,255,255,.55); }
+.hi03-load-txt{ min-width:64px; font-family:var(--font-hi); font-weight:800; font-size:24px; color:var(--navy,#0B3D8C);
+  text-shadow:0 1px 0 #fff, 0 0 6px rgba(255,255,255,.9); font-variant-numeric:tabular-nums; }
+.hi03-load.hi03-load-out{ opacity:0; transform:translateX(-50%) scale(.85); }
+
+/* ==========================================================================================================
+   2026-12-28 «Image_Above_Designs»: picture above, compact options below.
+   T1-T3: inside the blue frame - the question on a white strip across the top (no Swiftee, no speaker in it),
+   the picture big in the middle, the options in ONE row under it: short answers 3 equal cards, long answers
+   2 wide cards with the text on 2 lines. Swiftee stays where she stands (bottom-left): the row is kept clear of her.
+   G1-G6D: G6D's layout everywhere (pic_modules mountPick) - the question in the instruction box.
+   ========================================================================================================== */
+.pq-stage.pq-demo{ display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:14px;
+  width:100%; margin:0; }
+.pq-demo .pq-col{ order:0; width:100%; margin:0; gap:0; }
+.pq-demo .pq-qcard{ min-height:0; padding:10px 30px; border-radius:22px; }
+.pq-demo .pq-q{ flex-direction:row; align-items:center; }
+.pq-demo .pq-qt{ font-size:42px; line-height:1.3; }
+.pq-demo .pq-scene, .pq-demo .pq-scene.pic-sticker-scene[data-sticker-scene="kapde"]{ order:1; width:auto; height:340px;
+  aspect-ratio:16/9; margin:0; align-self:center; scale:none; }
+.pq-demo .pq-opts, .pq-demo .pq-opts.pq-long{ order:2; display:flex; flex-direction:row; flex-wrap:nowrap; justify-content:center;
+  gap:22px; width:820px; margin:0; align-self:center; }
+.pq-demo .pq-opt, .pq-demo .pq-opts.pq-long .pq-opt{ flex:1 1 0; width:auto; min-width:0; justify-content:center; text-align:center;
+  padding:10px 16px; border-radius:22px; }
+.pq-demo .pq-opts.pq-long .pq-opt, .pq-demo .pq-opts.pq-long .pq-opt .pq-ot{ font-size:38px; line-height:1.25; }
+/* a question with no options (T2 Q2): its one answer card stays card-sized, not row-wide */
+.pq-demo .pq-opts:has(> .pq-opt:only-child) .pq-opt{ flex:0 1 auto; padding:10px 40px; }
+
+/* G: the देखकर/सोचकर tag sits in the instruction box, in front of the question */
+.prompt-band .prompt-text .pq-badge{ display:inline-block; vertical-align:middle; margin-right:10px; font-size:22px; position:relative; top:-3px; }
+/* G screens whose art is 64:45 (gamla, like patang) */
+.pq-centre:has([data-sticker-scene="gamla"]){ gap:14px; }
+.pq-centre .pq-scene[data-sticker-scene="gamla"]{ width:calc(380px * 16 / 9); height:430px; aspect-ratio:auto; }
+/* G3: three long answers - one row of three cards, the text on 2 lines */
+.pq-centre .pq-opts.pq-long{ width:1180px; gap:20px; }
+.pq-centre .pq-opts.pq-long .pq-opt, .pq-centre .pq-opts.pq-long .pq-opt .pq-ot{ font-size:34px; line-height:1.25; padding:10px 16px; }
+/* G4 «पेड़ की डाल पर» broke onto 2 lines and pushed the row off the bottom: the G row is wider and a short answer stays on one line */
+.pq-centre .pq-opts:not(.pq-long){ width:1060px; }
+.pq-centre .pq-opts:not(.pq-long) .pq-opt{ white-space:nowrap; font-size:44px; padding:14px 12px; }
+/* T1-T3: the frame had ~34px spare under the options - give it to the picture */
+.pq-demo .pq-scene, .pq-demo .pq-scene.pic-sticker-scene[data-sticker-scene="kapde"]{ height:370px; }
+.pq-demo:has(.pq-opts.pq-long) .pq-scene{ height:322px; }
+/* 2026-12-28 «question image ke upar center mein aaye, image pehle se hi apni position mein rahe»: the question is centred
+   in its strip, and the strip keeps its place while it is still hidden, so the picture never moves when the question
+   (or the options) come in. The picture's size is fixed from the first frame (a screen with long answers is decided by
+   any of its rows, shown or not). */
+.pq-demo .pq-q{ justify-content:center; text-align:center; }
+.pq-demo .pq-qcard{ justify-content:center; }
+.pq-demo .pq-col{ min-height:80px; }
+.pq-demo .pq-col:not(:has(> .pq-qcard:not(.pq-gone))){ visibility:hidden; }
+.pq-demo .pq-col, .pq-demo .pq-qcard{ height:80px; min-height:80px; box-sizing:border-box; }
+/* 2026-12-28 «is text box ko thoda niche karo, image par overlap na ho; box ki length thodi zyada hai»: the strip comes
+   12px down off the frame's top edge (the picture gives up those 12px so the options row stays where it is), and it is
+   only as wide as its question plus some air each side */
+.pq-demo .pq-col{ margin-top:12px; width:auto; max-width:100%; align-self:center; }
+.pq-demo .pq-qcard{ width:auto; min-width:640px; padding:10px 64px; }
+.pq-demo .pq-scene, .pq-demo .pq-scene.pic-sticker-scene[data-sticker-scene="kapde"]{ height:358px; }
+.pq-demo:has(.pq-opts.pq-long) .pq-scene{ height:310px; }
+/* 2026-12-28 «jo text size T1 ka hai wohi T2 T3 sabka hoga - question, option aur image bhi»: T1-T3 are one size -
+   question 42px, options 42px (long answers too, on 2 lines), picture 358px high */
+.pq-demo:has(.pq-opts.pq-long) .pq-scene, .pq-demo .pq-scene,
+.pq-demo .pq-scene.pic-sticker-scene[data-sticker-scene="kapde"]{ height:358px; }
+.pq-demo .pq-qt{ font-size:42px; }
+.pq-demo .pq-opt, .pq-demo .pq-opt .pq-ot,
+.pq-demo .pq-opts.pq-long .pq-opt, .pq-demo .pq-opts.pq-long .pq-opt .pq-ot{ font-size:42px; line-height:1.25; }
+/* Live Devanagari lettering on the feather banner. */
+#startGate.vh-roof-cover .sg-title.pq-cover-live{
+  width:472px; height:145px; margin:26px auto 0; flex:0 0 auto; box-sizing:border-box; padding:12px 6px 18px 0;
+  display:flex; align-items:center; justify-content:center; gap:.36em; overflow:visible;
+  background:url("assets/UI/title_banner_wide_crest.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf") center / 100% 100% no-repeat !important;
+  font-family:'Baloo 2','Noto Sans Devanagari',sans-serif !important; font-weight:800 !important;
+  font-size:80px !important; line-height:1 !important; letter-spacing:0 !important;
+  color:transparent !important; -webkit-text-stroke:0 !important; text-shadow:none !important; transform:none !important;
+  filter:drop-shadow(0 6px 10px rgba(40,60,110,.25)) !important;
+}
+#startGate.vh-roof-cover .sg-title.pq-cover-live .pq-ct-w{
+  transform:none !important; padding:.42em 0 .3em !important; box-decoration-break:clone; -webkit-box-decoration-break:clone;
+  background:linear-gradient(180deg,#2F6AD0 0%,#0B3D8C 45%,#072A6A 100%) !important;
+  -webkit-background-clip:text !important; background-clip:text !important;
+  color:transparent !important; -webkit-text-fill-color:transparent !important; -webkit-text-stroke:0 !important;
+  filter:drop-shadow(2.2px 0 0 #fff) drop-shadow(-2.2px 0 0 #fff) drop-shadow(0 2.2px 0 #fff) drop-shadow(0 -2.2px 0 #fff)
+         drop-shadow(0 2px 3px rgba(7,42,106,.25)) !important;
+}
 
 /* == TRAIN STYLES :: END == */
 </style>
-<link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-khaprail-close.webp?v=dcbaa27f2c6b172cae9a0aa7ab6ddedacc151886848433bf"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-roof-kya.webp?v=dcbaa27f2c6b172cae9a0aa7ab6ddedacc151886848433bf"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-roof-kaun.webp?v=dcbaa27f2c6b172cae9a0aa7ab6ddedacc151886848433bf"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-roof-kahan.webp?v=dcbaa27f2c6b172cae9a0aa7ab6ddedacc151886848433bf"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-roof-kyon.webp?v=dcbaa27f2c6b172cae9a0aa7ab6ddedacc151886848433bf"><style id="swcKitCss">
+<link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-khaprail-close.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-roof-kya.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-roof-kaun.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-roof-kahan.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/landing-roof-kyon.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf"><link rel="preload" as="image" fetchpriority="high" href="assets/UI/title_banner_wide_crest.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf"><style id="swcKitCss">
 /* Swiftie celebration kit — the sprite fills its host's HEIGHT; the art is 420/358 of the host so the
    jump's head-room rises above the host box (the layout box, and anything placed under it, keeps the
    standard 358 px mascot geometry). Give the host a height (e.g. 358px) and a width (~300px). */
@@ -6256,7 +6337,7 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
  },
  "phase_distribution": {
   "tutorial": 4,
-  "guided": 9
+  "guided": 8
  },
  "ui_sfx": {
   "play": "sfx_play_button",
@@ -6315,32 +6396,52 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
    "vo_g1_correct": "assets/Audio/vo_g1_correct.ogg",
    "vo_g1_hint1": "assets/Audio/vo_g1_hint1.ogg",
    "vo_g1_hint2": "assets/Audio/vo_g1_hint2.ogg",
+   "vo_g1_hint2_tail": "assets/Audio/vo_g1_hint2_tail.ogg",
    "vo_g1_hint3": "assets/Audio/vo_g1_hint3.ogg",
+   "vo_g1_opt1": "assets/Audio/vo_g1_opt1.ogg",
+   "vo_g1_opt2": "assets/Audio/vo_g1_opt2.ogg",
+   "vo_g1_opt3": "assets/Audio/vo_g1_opt3.ogg",
    "vo_g1_prompt": "assets/Audio/vo_g1_prompt.ogg",
    "vo_g2_correct": "assets/Audio/vo_g2_correct.ogg",
    "vo_g2_hint1": "assets/Audio/vo_g2_hint1.ogg",
    "vo_g2_hint2": "assets/Audio/vo_g2_hint2.ogg",
+   "vo_g2_hint2_tail": "assets/Audio/vo_g2_hint2_tail.ogg",
    "vo_g2_hint3": "assets/Audio/vo_g2_hint3.ogg",
+   "vo_g2_opt1": "assets/Audio/vo_g2_opt1.ogg",
+   "vo_g2_opt2": "assets/Audio/vo_g2_opt2.ogg",
+   "vo_g2_opt3": "assets/Audio/vo_g2_opt3.ogg",
    "vo_g2_prompt": "assets/Audio/vo_g2_prompt.ogg",
    "vo_g3_correct": "assets/Audio/vo_g3_correct.ogg",
    "vo_g3_hint1": "assets/Audio/vo_g3_hint1.ogg",
    "vo_g3_hint2": "assets/Audio/vo_g3_hint2.ogg",
    "vo_g3_hint3": "assets/Audio/vo_g3_hint3.ogg",
+   "vo_g3_opt1": "assets/Audio/vo_g3_opt1.ogg",
+   "vo_g3_opt2": "assets/Audio/vo_g3_opt2.ogg",
+   "vo_g3_opt3": "assets/Audio/vo_g3_opt3.ogg",
    "vo_g3_prompt": "assets/Audio/vo_g3_prompt.ogg",
    "vo_g4_correct": "assets/Audio/vo_g4_correct.ogg",
    "vo_g4_hint1": "assets/Audio/vo_g4_hint1.ogg",
    "vo_g4_hint2": "assets/Audio/vo_g4_hint2.ogg",
    "vo_g4_hint3": "assets/Audio/vo_g4_hint3.ogg",
+   "vo_g4_opt1": "assets/Audio/vo_g4_opt1.ogg",
+   "vo_g4_opt2": "assets/Audio/vo_g4_opt2.ogg",
+   "vo_g4_opt3": "assets/Audio/vo_g4_opt3.ogg",
    "vo_g4_prompt": "assets/Audio/vo_g4_prompt.ogg",
    "vo_g5_correct": "assets/Audio/vo_g5_correct.ogg",
    "vo_g5_hint1": "assets/Audio/vo_g5_hint1.ogg",
    "vo_g5_hint2": "assets/Audio/vo_g5_hint2.ogg",
    "vo_g5_hint3": "assets/Audio/vo_g5_hint3.ogg",
+   "vo_g5_opt1": "assets/Audio/vo_g5_opt1.ogg",
+   "vo_g5_opt2": "assets/Audio/vo_g5_opt2.ogg",
+   "vo_g5_opt3": "assets/Audio/vo_g5_opt3.ogg",
    "vo_g5_prompt": "assets/Audio/vo_g5_prompt.ogg",
    "vo_g6_correct": "assets/Audio/vo_g6_correct.ogg",
    "vo_g6_hint1": "assets/Audio/vo_g6_hint1.ogg",
    "vo_g6_hint2": "assets/Audio/vo_g6_hint2.ogg",
    "vo_g6_hint3": "assets/Audio/vo_g6_hint3.ogg",
+   "vo_g6_opt1": "assets/Audio/vo_g6_opt1.ogg",
+   "vo_g6_opt2": "assets/Audio/vo_g6_opt2.ogg",
+   "vo_g6_opt3": "assets/Audio/vo_g6_opt3.ogg",
    "vo_g6_prompt": "assets/Audio/vo_g6_prompt.ogg",
    "vo_landing": "assets/Audio/vo_landing.ogg",
    "vo_ld_kahan": "assets/Audio/vo_ld_kahan.ogg",
@@ -6353,6 +6454,9 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
    "vo_t1_c1": "assets/Audio/vo_t1_c1.ogg",
    "vo_t1_c2": "assets/Audio/vo_t1_c2.ogg",
    "vo_t1_prompt": "assets/Audio/vo_t1_prompt.ogg",
+   "vo_t1_q1_opt1": "assets/Audio/vo_t1_q1_opt1.ogg",
+   "vo_t1_q1_opt2": "assets/Audio/vo_t1_q1_opt2.ogg",
+   "vo_t1_q1_opt3": "assets/Audio/vo_t1_q1_opt3.ogg",
    "vo_t1_rule": "assets/Audio/vo_t1_rule.ogg",
    "vo_t2_a1": "assets/Audio/vo_t2_a1.ogg",
    "vo_t2_a2": "assets/Audio/vo_t2_a2.ogg",
@@ -6360,11 +6464,16 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
    "vo_t2_o2": "assets/Audio/vo_t2_o2.ogg",
    "vo_t2_prompt": "assets/Audio/vo_t2_prompt.ogg",
    "vo_t2_q1": "assets/Audio/vo_t2_q1.ogg",
+   "vo_t2_q1_opt1": "assets/Audio/vo_t2_q1_opt1.ogg",
+   "vo_t2_q1_opt2": "assets/Audio/vo_t2_q1_opt2.ogg",
+   "vo_t2_q1_opt3": "assets/Audio/vo_t2_q1_opt3.ogg",
    "vo_t2_q2": "assets/Audio/vo_t2_q2.ogg",
    "vo_t3_a1": "assets/Audio/vo_t3_a1.ogg",
    "vo_t3_o2": "assets/Audio/vo_t3_o2.ogg",
    "vo_t3_prompt": "assets/Audio/vo_t3_prompt.ogg",
    "vo_t3_q1": "assets/Audio/vo_t3_q1.ogg",
+   "vo_t3_q1_opt1": "assets/Audio/vo_t3_q1_opt1.ogg",
+   "vo_t3_q1_opt2": "assets/Audio/vo_t3_q1_opt2.ogg",
    "vo_t3_summary": "assets/Audio/vo_t3_summary.ogg",
    "vo_try_again": "assets/Audio/vo_try_again.ogg",
    "sfx_celebrate": "assets/Audio/sfx_celebrate.ogg",
@@ -6452,6 +6561,34 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
    "vo_cel_prompt": "बहुत बढ़िया, दोस्त! आपने कमाल कर दिया!",
    "vo_t3_o2": "कपड़ों को भीगने से बचाने के लिए, कपड़ों को धूप में सुखाने के लिए।",
    "vo_t2_o2": "धूप खिली है, बारिश होने वाली है या सर्दी हो रही है?",
+   "vo_t1_q1_opt1": "फूल",
+   "vo_t1_q1_opt2": "कपड़े",
+   "vo_t1_q1_opt3": "पतंग",
+   "vo_t2_q1_opt1": "धूप खिली है",
+   "vo_t2_q1_opt2": "बारिश होने वाली है",
+   "vo_t2_q1_opt3": "सर्दी हो रही है",
+   "vo_t3_q1_opt1": "कपड़ों को भीगने से बचाने के लिए।",
+   "vo_t3_q1_opt2": "कपड़ों को धूप में सुखाने के लिए।",
+   "vo_g1_opt1": "कुर्सी",
+   "vo_g1_opt2": "गमला",
+   "vo_g1_opt3": "खिड़की",
+   "vo_g2_opt1": "फुटबॉल",
+   "vo_g2_opt2": "किताब",
+   "vo_g2_opt3": "रस्सी",
+   "vo_g3_opt1": "फुटबॉल खेलने के लिए।",
+   "vo_g3_opt2": "बिखरी मिट्टी साफ़ करने के लिए।",
+   "vo_g3_opt3": "पौधों को पानी देने के लिए।",
+   "vo_g4_opt1": "छत पर",
+   "vo_g4_opt2": "पेड़ की डाल पर",
+   "vo_g4_opt3": "झाड़ी में",
+   "vo_g5_opt1": "बल्ला",
+   "vo_g5_opt2": "डंडा",
+   "vo_g5_opt3": "चरखी",
+   "vo_g6_opt1": "खुश",
+   "vo_g6_opt2": "उदास",
+   "vo_g6_opt3": "रोता हुआ",
+   "vo_g1_hint2_tail": "देखिए, इनमें से क्या टूटा हुआ दिख रहा है?",
+   "vo_g2_hint2_tail": "इनमें से कौन-सी चीज़ आपको गमले के पास दिख रही है?",
    "vo_pt_guided": "चलिए, साथ में करें!"
   },
   "image": {
@@ -6475,6 +6612,7 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
     "prompt": "vo_t2_prompt"
    },
    "data": {
+    "auto_next": true,
     "auto": true,
     "demo": [
      {
@@ -6511,7 +6649,12 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
         2.47
        ]
       ],
-      "tap": true
+      "tap": true,
+      "audio_opt_each": [
+       "vo_t1_q1_opt1",
+       "vo_t1_q1_opt2",
+       "vo_t1_q1_opt3"
+      ]
      }
     ],
     "img": "scn_kapde_layers",
@@ -6528,6 +6671,7 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
    "prompt_hi": "",
    "audio": {},
    "data": {
+    "auto_next": true,
     "auto": true,
     "demo": [
      {
@@ -6564,7 +6708,12 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
         4.29
        ]
       ],
-      "tap": true
+      "tap": true,
+      "audio_opt_each": [
+       "vo_t2_q1_opt1",
+       "vo_t2_q1_opt2",
+       "vo_t2_q1_opt3"
+      ]
      }
     ],
     "img": "scn_kapde_layers",
@@ -6584,6 +6733,7 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
     "summary": "vo_t3_summary"
    },
    "data": {
+    "auto_next": true,
     "auto": true,
     "demo": [
      {
@@ -6615,7 +6765,11 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
         4.84
        ]
       ],
-      "tap": true
+      "tap": true,
+      "audio_opt_each": [
+       "vo_t3_q1_opt1",
+       "vo_t3_q1_opt2"
+      ]
      }
     ],
     "img": "scn_kapde_layers",
@@ -6671,22 +6825,27 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
     "prompt": "vo_g1_prompt",
     "hint1": "vo_g1_hint1",
     "hint2": "vo_g1_hint2",
+    "hint2_tail": "vo_g1_hint2_tail",
     "hint3": "vo_g1_hint3",
     "correct": "vo_g1_correct"
    },
    "data": {
+    "auto_next": true,
     "mode": "pick",
     "kind": "देखकर",
     "q": "आँगन में कौन-सी वस्तु टूटी हुई है?",
     "options": [
      {
-      "t": "कुर्सी"
+      "t": "कुर्सी",
+      "audio": "vo_g1_opt1"
      },
      {
-      "t": "गमला"
+      "t": "गमला",
+      "audio": "vo_g1_opt2"
      },
      {
-      "t": "खिड़की"
+      "t": "खिड़की",
+      "audio": "vo_g1_opt3"
      }
     ],
     "answer": "गमला",
@@ -6700,8 +6859,7 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
     },
     "hint3_hand": true,
     "img": "scn_gamla",
-    "emoji": "🪴",
-    "auto_next": true
+    "emoji": "🪴"
    }
   },
   {
@@ -6714,6 +6872,7 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
     "prompt": "vo_g2_prompt",
     "hint1": "vo_g2_hint1",
     "hint2": "vo_g2_hint2",
+    "hint2_tail": "vo_g2_hint2_tail",
     "hint3": "vo_g2_hint3",
     "correct": "vo_g2_correct"
    },
@@ -6723,13 +6882,16 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
     "q": "टूटे हुए गमले के पास क्या है?",
     "options": [
      {
-      "t": "फुटबॉल"
+      "t": "फुटबॉल",
+      "audio": "vo_g2_opt1"
      },
      {
-      "t": "किताब"
+      "t": "किताब",
+      "audio": "vo_g2_opt2"
      },
      {
-      "t": "रस्सी"
+      "t": "रस्सी",
+      "audio": "vo_g2_opt3"
      }
     ],
     "answer": "फुटबॉल",
@@ -6766,13 +6928,16 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
     "q": "दूसरा बच्चा झाड़ू लेकर क्यों आ रहा है?",
     "options": [
      {
-      "t": "फुटबॉल खेलने के लिए।"
+      "t": "फुटबॉल खेलने के लिए।",
+      "audio": "vo_g3_opt1"
      },
      {
-      "t": "बिखरी मिट्टी साफ़ करने के लिए।"
+      "t": "बिखरी मिट्टी साफ़ करने के लिए।",
+      "audio": "vo_g3_opt2"
      },
      {
-      "t": "पौधों को पानी देने के लिए।"
+      "t": "पौधों को पानी देने के लिए।",
+      "audio": "vo_g3_opt3"
      }
     ],
     "answer": "बिखरी मिट्टी साफ़ करने के लिए।",
@@ -6810,13 +6975,16 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
     "q": "पतंग कहाँ फँसी हुई है?",
     "options": [
      {
-      "t": "छत पर"
+      "t": "छत पर",
+      "audio": "vo_g4_opt1"
      },
      {
-      "t": "पेड़ की डाल पर"
+      "t": "पेड़ की डाल पर",
+      "audio": "vo_g4_opt2"
      },
      {
-      "t": "झाड़ी में"
+      "t": "झाड़ी में",
+      "audio": "vo_g4_opt3"
      }
     ],
     "answer": "पेड़ की डाल पर",
@@ -6853,13 +7021,16 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
     "q": "बच्चे ने हाथ में क्या पकड़ा हुआ है?",
     "options": [
      {
-      "t": "बल्ला"
+      "t": "बल्ला",
+      "audio": "vo_g5_opt1"
      },
      {
-      "t": "डंडा"
+      "t": "डंडा",
+      "audio": "vo_g5_opt2"
      },
      {
-      "t": "चरखी"
+      "t": "चरखी",
+      "audio": "vo_g5_opt3"
      }
     ],
     "answer": "चरखी",
@@ -6896,13 +7067,16 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
     "q": "चित्र में बच्चा कैसा दिख रहा है?",
     "options": [
      {
-      "t": "खुश"
+      "t": "खुश",
+      "audio": "vo_g6_opt1"
      },
      {
-      "t": "उदास"
+      "t": "उदास",
+      "audio": "vo_g6_opt2"
      },
      {
-      "t": "रोता हुआ"
+      "t": "रोता हुआ",
+      "audio": "vo_g6_opt3"
      }
     ],
     "answer": "उदास",
@@ -6917,50 +7091,6 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
     "hint3_hand": true,
     "img": "scn_patang_ped",
     "emoji": "😟",
-    "auto_next": true
-   }
-  },
-  {
-   "id": "G6D",
-   "phase": "guided",
-   "eis": "symbolic",
-   "type": "PIC_QA",
-   "prompt_hi": "चित्र में बच्चा कैसा दिख रहा है?",
-   "audio": {
-    "prompt": "vo_g6_prompt",
-    "hint1": "vo_g6_hint1",
-    "hint2": "vo_g6_hint2",
-    "hint3": "vo_g6_hint3",
-    "correct": "vo_g6_correct"
-   },
-   "data": {
-    "mode": "pick",
-    "kind": "सोचकर",
-    "q": "चित्र में बच्चा कैसा दिख रहा है?",
-    "options": [
-     {
-      "t": "खुश"
-     },
-     {
-      "t": "उदास"
-     },
-     {
-      "t": "रोता हुआ"
-     }
-    ],
-    "answer": "उदास",
-    "clue": {
-     "x": 42,
-     "y": 55,
-     "r": 6.2,
-     "stickers": [
-      "charkhi-pakadta-ladka"
-     ]
-    },
-    "hint3_hand": true,
-    "img": "scn_patang_ped",
-    "emoji": "😟",
-    "layout": "picture_centre",
     "auto_next": true
    }
   },
@@ -6972,7 +7102,7 @@ body.vh-names #sgBtn{ visibility:hidden !important; opacity:0 !important; pointe
    "prompt_hi": "आइए अब चित्र देखकर इन प्रश्नों के उत्तर दीजिए और चित्र पहेली सुलझाइए।",
    "audio": {},
    "data": {
-    "src": "Swiftee_Chitra_Jasoos/index.html?v=d3d299551e9e",
+    "src": "Swiftee_Chitra_Jasoos/index.html?v=c599361ed8ce",
     "auto_next": true
    }
   },
@@ -7185,6 +7315,14 @@ function _fitSkyHole(){
     if(on) lastOn = now;
     const busy = on || (lastOn && now - lastOn < 1200);   // 1.2 s bridges the pause between a line and the mic nudge
     if(document.body && document.body.classList.contains("hi03-vo") !== !!busy) document.body.classList.toggle("hi03-vo", !!busy);
+    /* [HI03] QA 2026-12-14 BUG_01 (बिन्दु): title speaker - Play stays grey from the tap until the replayed line has ended */
+    if(window.__hi03CoverSpk){
+      if(on) window.__hi03CoverHeard = true;
+      const wait = !window.__hi03CoverHeard && now - window.__hi03CoverSpk < 6000;
+      if(!(wait || on || (window.__hi03CoverHeard && lastOn && now - lastOn < 600)) || !document.body.classList.contains("is-start"))
+        window.__hi03CoverSpk = 0;
+    }
+    if(document.body) document.body.classList.toggle("hi03-coverspk", !!window.__hi03CoverSpk);
     /* [HI03] user 2026-12-09 «baki screen mai pehle next button aata hai gray, VO khatam hone se pehle»: आगे is marked
        once it has been shown in colour (no voice line on); until then a line keeps it hidden, not grey. A new page
        starts it unmarked again (the button is made inactive on every mount). */
@@ -7557,11 +7695,11 @@ function _chainMs(srcs, gapMs){
    no reason to fetch it again and the reviewer keeps hearing the previous take. __AUDIO_V is
    stamped by the builder from the CONTENT of the audio folder, so it changes exactly when a clip
    changes and not otherwise - a fresh URL on every build would defeat caching for no reason. */
-var __AUDIO_V = "de64a052fe52";
+var __AUDIO_V = "0a5227a18032";
 /* [S05] THE LESSON'S PICTURES ARE VERSIONED TOO. They are replaced under the SAME names (obj_bandar.webp
    …), and a browser that had the old file kept drawing it. The builder stamps this from the content of
    assets/Images, so a changed picture gets a new address; unchanged, the cache still works. */
-var __IMG_V = "dcbaa27f2c6b172cae9a0aa7ab6ddedacc151886848433bf";
+var __IMG_V = "dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf";
 const _iv = (u)=> (/^__IMG/.test(__IMG_V) ? u : u + "?v=" + __IMG_V);
 function _av(src){
   if(typeof src !== "string" || src.indexOf("assets/Audio/") < 0) return src;
@@ -20297,6 +20435,27 @@ if(document.fonts && document.fonts.load){
     host.classList.toggle("hint-locked", !!on);
     state.revealing = !!on;
   }
+  /* 2026-12-28 «handnudge thoda sa upar - option ke word ko overlap na kare, but word se touch ho, har screen mein»: on an
+     answer card (.pq-opt) the engine puts the hand below the whole card; here its fingertip comes up to just touch the
+     bottom of the card's WORD (centred under it), never over it. Every other mechanic keeps the engine's placement. */
+  (function hookHand(){
+    if(typeof _placeNudge !== "function"){ setTimeout(hookHand, 50); return; }
+    if(_placeNudge.__pq) return;
+    const base = _placeNudge;
+    const placed = function(el, nh){
+      base(el, nh);
+      const card = el && el.closest && el.closest(".pq-opt"), word = card && card.querySelector(".pq-ot");
+      if(!word) return;
+      const stage = document.querySelector(".slide-stage"); if(!stage) return;
+      const sw = stage.getBoundingClientRect(), wr = word.getBoundingClientRect();
+      const scale = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--scale")) || 1;
+      nh.style.left = ((wr.left - sw.left) / scale + wr.width / scale / 2 - 48) + "px";
+      nh.style.top = ((wr.bottom - sw.top) / scale - 15) + "px";   /* 2026-12-28 «halka sa niche»: 5px lower */     /* the hand art has ~14px of air above its fingertip: the tip meets the word's lowest stroke */
+    };
+    placed.__pq = true;
+    try{ _placeNudge = placed; }catch(e){}
+    try{ window._placeNudge = placed; }catch(e){}
+  })();
   function revealHand(el, slide){
     if(!el || !slide) return;
     if(slide.data && slide.data.hint3_hand === false) return;
@@ -20652,16 +20811,11 @@ if(document.fonts && document.fonts.load){
   function picSound(key){ if(key) kPlay("sfx_scn_" + key.replace(/^scn_/, ""), .32); }
   const STICKER_SCENES = {
     scn_kapde_layers: {
-      folder:"kapde", backdrop:"scn_kapde_terrace_bent_tree_tall",
-      /* 2026-12-22 «image ki height badhao, length nahi, stretched nahi lagni chahiye»: the backdrop has 174px more of
-         its own sky on top (1672x941 -> 1672x1115, 3:2), and every piece moves down by that band - nothing stretches */
-      padTop:174 / 1115,
+      folder:"kapde", backdrop:"scn_kapde_terrace_bent_tree",
       pieces:[
-        // 2026-12-18 «thode badal aur dikhao»: two more dark clouds (same clue name, so all of them light together)
-        // 2026-12-22 «clouds thoda aur upar»: lifted 9 into the added sky band (y < 0 = above the original art)
-        ["chhote-baadal", "काले बादल", 15, -8, 22, 14],
-        ["chhote-baadal", "काले बादल", 77, -7, 21, 13.5],
-        ["chhote-baadal", "काले बादल", 40, -6, 45, 24],
+        ["chhote-baadal", "काले बादल", 15, 1, 22, 14],
+        ["chhote-baadal", "काले बादल", 77, 2, 21, 13.5],
+        ["chhote-baadal", "काले बादल", 40, 3, 45, 24],
         ["kapdon-ki-tokri", "टोकरी में बेतरतीब रखे कपड़े", 59, 72, 23, 24, "tokri-bikhre-kapde"],
         ["ladka", "आसमान की ओर इशारा करता लड़का", 13.88, 40.67, 15.13, 57.11],
         ["ladki", "लाल पोशाक में लड़की", 4.25, 52.67, 14.75, 47.33],
@@ -20711,8 +20865,7 @@ if(document.fonts && document.fonts.load){
       img.className = "pic-scene-sticker";
       img.alt = alt;
       img.dataset.sticker = name;
-      const pt = scene.padTop || 0;
-      Object.assign(img.style, {left:x + "%", top:(pt * 100 + y * (1 - pt)) + "%", width:w + "%", height:(h * (1 - pt)) + "%"});
+      Object.assign(img.style, {left:x + "%", top:y + "%", width:w + "%", height:h + "%"});
       img.src = _iv("assets/Stickers/" + scene.folder + "/" + (file || name) + ".webp");
       frame.appendChild(img);
       if(scene.kite && name === "uncha-ped") tree = img;
@@ -20835,7 +20988,7 @@ if(document.fonts && document.fonts.load){
     state.ownsAudio = true; state.demoRunning = true; setNavActive(false); mood("teach");
     let finished = false;
     const alive = ()=> state.idx === mine && !finished;
-    const all = [A(slide, "prompt")].concat(...d.demo.map(it => [clip(it.audio_q), clip(it.audio_opts), clip(it.audio_a)].filter(Boolean))).concat([A(slide, "summary")]).filter(Boolean);
+    const all = [A(slide, "prompt")].concat(...d.demo.map(it => [clip(it.audio_q)].concat(it.audio_opt_each ? it.audio_opt_each.map(clip) : [clip(it.audio_opts)], [clip(it.audio_a)]).filter(Boolean))).concat([A(slide, "summary")]).filter(Boolean);
     const done = ()=>{
       if(finished || state.idx !== mine) return; finished = true; state.demoRunning = false;
       const last = cards[cards.length - 1]; showOnly(last); cards.forEach(c =>{ c.classList.remove("is-on"); markRight(c); });
@@ -20891,7 +21044,7 @@ if(document.fonts && document.fonts.load){
         catch(e){ setTimeout(fire, 400); }
         setTimeout(fire, 3600);                       /* never wait longer than this */
       };
-      pqKaraoke(clip(it.audio_q), pqWords(c.querySelector(".pq-qt")), ()=> afterQ(()=>{ stopOptWords = pqKaraoke(it.options ? clip(it.audio_opts) : null, ospans, ()=>{
+      const afterOpts = ()=>{
         if(tapped) return;
         if(it.options) optEls.forEach(pqShowOpt);
         if(!alive()) return;
@@ -20901,8 +21054,28 @@ if(document.fonts && document.fonts.load){
           const nudge = ()=>{ if(alive() && a.classList.contains("pq-tapme") && typeof pointNudgeAt === "function") pointNudgeAt(a); };
           nudge(); again = setInterval(()=>{ if(!a.classList.contains("pq-tapme") || !alive()){ clearInterval(again); return; } nudge(); }, 6000);
         } else setTimeout(answerIt, 900);
-      }, k =>{ if(tapped) return; pqShowOpt(owner[k]); if(owner[k] === a) armTap(); },
-        it.opt_marks, owner.map(o => optEls.indexOf(o))); }));
+      };
+      /* 2026-12-23 «option ki VO alag alag lagao»: every option has its own studio clip - it pops in and its words
+         light while its own clip plays, then the next one. Without those clips: the old single options clip. */
+      const each = it.options && Array.isArray(it.audio_opt_each) && it.audio_opt_each.length === optEls.length ? it.audio_opt_each : null;
+      const readOpts = ()=>{
+        if(!each){
+          stopOptWords = pqKaraoke(it.options ? clip(it.audio_opts) : null, ospans, afterOpts,
+            k =>{ if(tapped) return; pqShowOpt(owner[k]); if(owner[k] === a) armTap(); },
+            it.opt_marks, owner.map(o => optEls.indexOf(o)));
+          return;
+        }
+        const one = (j)=>{
+          if(tapped || !alive()) return;
+          if(j === optEls.length){ stopOptWords = null; afterOpts(); return; }
+          const o = optEls[j];
+          pqShowOpt(o); if(o === a) armTap();
+          stopOptWords = pqKaraoke(clip(each[j]), ospans.filter((_, i)=> owner[i] === o), ()=>{
+            if(tapped || !alive()) return; setTimeout(()=> one(j + 1), 250); });
+        };
+        one(0);
+      };
+      pqKaraoke(clip(it.audio_q), pqWords(c.querySelector(".pq-qt")), ()=> afterQ(readOpts));
     };
     say(A(slide, "prompt"), ()=>{
       if(!alive()) return;
@@ -20939,11 +21112,15 @@ if(document.fonts && document.fonts.load){
     if(d.options.some(o => o.t.length > 14)) opts.classList.add("pq-long");
     /* G6D (2026-12-16): the question is in the instruction box on top, the picture is big in the middle and the
        options are in a row under it */
-    const centred = d.layout === "picture_centre";
+    /* 2026-12-28 «picture upar ... layout yeh hoga» (Image_Above_Designs): every G screen now has G6D's layout - the
+       question in the box on top (with its देखकर/सोचकर tag), the picture big in the middle, the options in a row under it */
+    const centred = true;
+    const pt = $("promptText");
+    if(pt){ if(d.q) pt.textContent = d.q; pt.__w = null; }   /* a fresh text: never reuse the word spans of the last screen */
     if(centred){ wrap.className = "pq-stage pq-centre"; wrap.appendChild(pic); wrap.appendChild(opts); }
     else { col.appendChild(q); wrap.appendChild(pic); wrap.appendChild(col); wrap.appendChild(opts); }
     host.appendChild(wrap);
-    let ring = null;
+    let ring = null, walkOff = null, walkTok = 0;   /* hint 2's option-by-option reading: its word lighting, and a token a tap bumps */
     /* 2026-12-18 «guided ke kisi bhi question mein picture mein kuch highlight nahi karna»: no hint lights the picture */
     const showRing = ()=>{};
     const hints = makeHints(slide, {
@@ -20963,7 +21140,23 @@ if(document.fonts && document.fonts.load){
           d.options.forEach(o =>{ const b = btns.find(x => x.__o === o); if(!b) return;
             pqWords(b.querySelector(".pq-ot")).forEach(w =>{ spans.push(w); owner.push(b); }); });
           const light = (b)=> btns.forEach(x => x.classList.toggle("pq-trying", x === b));
-          pqKaraoke(A(slide, "hint2"), spans, ()=>{ btns.forEach(x => x.classList.remove("pq-trying")); done(); }, (i)=> light(owner[i]));
+          const end = ()=>{ walkOff = null; btns.forEach(x => x.classList.remove("pq-trying")); done(); };
+          /* 2026-12-23 «option ki VO alag alag lagao»: each option is read from its own studio clip, the one being said
+             lit orange; G1/G2 then add the rest of their hint-2 line (cut from the studio hint-2 recording) */
+          if(d.options.every(o => o.audio)){
+            const tok = ++walkTok, list = d.options.map(o => btns.find(x => x.__o === o)).filter(Boolean);
+            const tail = ()=>{ if(tok !== walkTok) return; btns.forEach(x => x.classList.remove("pq-trying"));
+              const t = A(slide, "hint2_tail"); if(t) say(t, ()=>{ if(tok === walkTok) end(); }); else end(); };
+            const one = (j)=>{
+              if(tok !== walkTok) return;
+              if(j === list.length){ tail(); return; }
+              const b = list[j]; light(b);
+              walkOff = pqKaraoke(clip(b.__o.audio), spans.filter((_, i)=> owner[i] === b),
+                ()=>{ if(tok === walkTok) setTimeout(()=> one(j + 1), 220); });
+            };
+            one(0); return;
+          }
+          walkOff = pqKaraoke(A(slide, "hint2"), spans, end, (i)=> light(owner[i]));
         };
         if(why) say(clip(why), walk); else walk(); },
       reveal: (k, el, done)=>{ mood("hint"); showRing();
@@ -20976,6 +21169,7 @@ if(document.fonts && document.fonts.load){
     btns.forEach(b => b.addEventListener("click", ()=>{
       if(state.idx !== mine || state.revealing || wrap.classList.contains("pq-solved") || b.classList.contains("pq-off")) return;
       /* a hint still speaking stops here - its voice and its option-by-option reading - and this tap counts */
+      walkTok++; if(walkOff){ walkOff(); walkOff = null; }
       if(hints.cut()) btns.forEach(x => x.classList.remove("pq-trying"));
       hints.touch(); sfxTap();
       /* 2026-12-17 «right answer ka mechanics reference file se lo» (बिन्दु और चंद्र बिन्दु, opt-cell):
@@ -21120,21 +21314,16 @@ if(document.fonts && document.fonts.load){
     }
   };
   function picCoverTitle(title, text){
-    const ns = "http://www.w3.org/2000/svg";
-    const svg = document.createElementNS(ns, "svg");
-    svg.setAttribute("class", "pq-cover-title");
-    svg.setAttribute("viewBox", "0 0 560 120");
-    svg.setAttribute("width", "560");
-    svg.setAttribute("height", "120");
-    svg.setAttribute("aria-hidden", "true");
-    const label = document.createElementNS(ns, "text");
-    label.setAttribute("x", "280");
-    label.setAttribute("y", "91");
-    label.setAttribute("text-anchor", "middle");
-    label.textContent = text;
-    svg.appendChild(label);
-    title.setAttribute("aria-label", text);
-    title.replaceChildren(svg);
+    /* 2026-12-28 «title mujhe aisa chahiye» (Viram-Chihn cover): the blank cream-and-gold feather banner
+       (assets/UI/title_banner_wide_crest.webp) is a picture and «चित्र प्रश्न» is LIVE navy text on it with a white
+       outline. Each word is its own .hi03-tw piece, so the engine's arch builder leaves it alone. */
+    title.classList.add("pq-cover-live");
+    /* Baloo 2 draws श्न as the old stacked ligature, which a child does not read as «श्न»: a zero-width joiner after the
+       virama asks for the half श् + न, as on the old title art */
+    text = text.replace(/श्न/g, "श्\u200dन");
+    title.replaceChildren(...text.trim().split(/\s+/).flatMap((w, i)=>{
+      const sp = document.createElement("span"); sp.className = "hi03-tw pq-ct-w"; sp.textContent = w;
+      return i ? [document.createTextNode(" "), sp] : [sp]; }));
   }
 
   /* Each bird lands before its question tag appears. */
@@ -23734,10 +23923,120 @@ window.__afterCover = function(fn){
     setTimeout(poll, 200);
   })();
 };
-/* [2026-12-15] title screen = Viram-Chihn repo: no loading bar before ▶ and no grey ▶ on the speaker (बिन्दु's extras removed) */
+/* [HI03 2026-12-14] THE WHOLE LESSON IS DOWNLOADED BEFORE ▶ APPEARS.
+   The cover shows a loading bar where the play button sits; ▶ pops in only at 100 %. The list is
+   written in by _tools/stamp_preload.py from the files actually in the bundle: [exact URL, bytes] -
+   the SAME addresses the lesson asks for (the `?v=` stamps included), or the warm-up would miss.
+   · byte-accurate: each file is read through a stream reader; its size from disk, corrected by the
+     server's Content-Length; the bar never moves backwards
+   · smallest first, 5 at a time, so the cover's own pictures are never stuck behind big ones
+   · NOTHING blocks: a failed, refused (file://) or stalled transfer (15 s without a byte) counts
+     as done, and the lesson simply fetches that file itself later, from its normal address
+   · "loaded" means local: voice clips are decoded into the engine's own buffer cache under the
+     exact URL play() uses; pictures are decoded and held in memory; the music's <audio> gets a
+     blob: URL (window.__hi03Local), with a one-time fallback to the file if the blob ever fails.
+   Browser support: WebP + Ogg (Vorbis) - Chrome, Edge, Firefox, Safari 14.1+ / iOS 14.5+.    [Chitra Prashn 2026-12-24] «bindu wali file jaisa»: ported back; the build writes the list (_tools/build_skill).
+*/
+const _HI03_PRE = [["assets/Audio/bgm_lesson.ogg?v=0a5227a18032",173451],["assets/Audio/sfx_balloon_up.ogg?v=0a5227a18032",26071],["assets/Audio/sfx_celebrate.ogg?v=0a5227a18032",5939],["assets/Audio/sfx_correct.ogg?v=0a5227a18032",3069],["assets/Audio/sfx_cute_correct.ogg?v=0a5227a18032",97064],["assets/Audio/sfx_cute_pop.ogg?v=0a5227a18032",14156],["assets/Audio/sfx_cute_sparkle.ogg?v=0a5227a18032",66194],["assets/Audio/sfx_cute_tap.ogg?v=0a5227a18032",30032],["assets/Audio/sfx_fb_correct.ogg?v=0a5227a18032",24614],["assets/Audio/sfx_fb_incorrect.ogg?v=0a5227a18032",15178],["assets/Audio/sfx_k_bloom.ogg?v=0a5227a18032",90008],["assets/Audio/sfx_k_correct.ogg?v=0a5227a18032",83834],["assets/Audio/sfx_k_fall.ogg?v=0a5227a18032",48554],["assets/Audio/sfx_k_fanfare.ogg?v=0a5227a18032",132344],["assets/Audio/sfx_k_flap.ogg?v=0a5227a18032",7090],["assets/Audio/sfx_k_grow.ogg?v=0a5227a18032",28268],["assets/Audio/sfx_k_join.ogg?v=0a5227a18032",52964],["assets/Audio/sfx_k_land.ogg?v=0a5227a18032",44144],["assets/Audio/sfx_k_leaf.ogg?v=0a5227a18032",35324],["assets/Audio/sfx_k_pop.ogg?v=0a5227a18032",10628],["assets/Audio/sfx_k_sparkle.ogg?v=0a5227a18032",63988],["assets/Audio/sfx_k_step.ogg?v=0a5227a18032",21212],["assets/Audio/sfx_k_tap.ogg?v=0a5227a18032",19448],["assets/Audio/sfx_k_whoosh.ogg?v=0a5227a18032",44144],["assets/Audio/sfx_k_wrong.ogg?v=0a5227a18032",44144],["assets/Audio/sfx_k_zip.ogg?v=0a5227a18032",21212],["assets/Audio/sfx_next_button.ogg?v=0a5227a18032",5099],["assets/Audio/sfx_play_button.ogg?v=0a5227a18032",7797],["assets/Audio/sfx_pop.ogg?v=0a5227a18032",793],["assets/Audio/sfx_scn_t1_mausam.ogg?v=0a5227a18032",211724],["assets/Audio/sfx_scn_t2_baadal.ogg?v=0a5227a18032",229364],["assets/Audio/sfx_scn_t3_baarish.ogg?v=0a5227a18032",247002],["assets/Audio/sfx_tap.ogg?v=0a5227a18032",621],["assets/Audio/sfx_train_move.ogg?v=0a5227a18032",115278],["assets/Audio/sfx_whistle.ogg?v=0a5227a18032",52878],["assets/Audio/sfx_whoosh.ogg?v=0a5227a18032",22384],["assets/Audio/sfx_wrong.ogg?v=0a5227a18032",1599],["assets/Audio/vo_cel_prompt.ogg?v=0a5227a18032",167118],["assets/Audio/vo_g1_correct.ogg?v=0a5227a18032",192078],["assets/Audio/vo_g1_hint1.ogg?v=0a5227a18032",101838],["assets/Audio/vo_g1_hint2.ogg?v=0a5227a18032",282318],["assets/Audio/vo_g1_hint2_tail.ogg?v=0a5227a18032",129198],["assets/Audio/vo_g1_hint3.ogg?v=0a5227a18032",253518],["assets/Audio/vo_g1_opt1.ogg?v=0a5227a18032",44190],["assets/Audio/vo_g1_opt2.ogg?v=0a5227a18032",47598],["assets/Audio/vo_g1_opt3.ogg?v=0a5227a18032",43086],["assets/Audio/vo_g1_prompt.ogg?v=0a5227a18032",205518],["assets/Audio/vo_g2_correct.ogg?v=0a5227a18032",205518],["assets/Audio/vo_g2_hint1.ogg?v=0a5227a18032",99918],["assets/Audio/vo_g2_hint2.ogg?v=0a5227a18032",330318],["assets/Audio/vo_g2_hint2_tail.ogg?v=0a5227a18032",158238],["assets/Audio/vo_g2_hint3.ogg?v=0a5227a18032",228558],["assets/Audio/vo_g2_opt1.ogg?v=0a5227a18032",54462],["assets/Audio/vo_g2_opt2.ogg?v=0a5227a18032",50526],["assets/Audio/vo_g2_opt3.ogg?v=0a5227a18032",47022],["assets/Audio/vo_g2_prompt.ogg?v=0a5227a18032",192078],["assets/Audio/vo_g3_correct.ogg?v=0a5227a18032",176718],["assets/Audio/vo_g3_hint1.ogg?v=0a5227a18032",192078],["assets/Audio/vo_g3_hint2.ogg?v=0a5227a18032",307278],["assets/Audio/vo_g3_hint3.ogg?v=0a5227a18032",266958],["assets/Audio/vo_g3_opt1.ogg?v=0a5227a18032",88926],["assets/Audio/vo_g3_opt2.ogg?v=0a5227a18032",115998],["assets/Audio/vo_g3_opt3.ogg?v=0a5227a18032",102990],["assets/Audio/vo_g3_prompt.ogg?v=0a5227a18032",205518],["assets/Audio/vo_g4_correct.ogg?v=0a5227a18032",215118],["assets/Audio/vo_g4_hint1.ogg?v=0a5227a18032",101838],["assets/Audio/vo_g4_hint2.ogg?v=0a5227a18032",180558],["assets/Audio/vo_g4_hint3.ogg?v=0a5227a18032",286158],["assets/Audio/vo_g4_opt1.ogg?v=0a5227a18032",55902],["assets/Audio/vo_g4_opt2.ogg?v=0a5227a18032",79614],["assets/Audio/vo_g4_opt3.ogg?v=0a5227a18032",61374],["assets/Audio/vo_g4_prompt.ogg?v=0a5227a18032",161358],["assets/Audio/vo_g5_correct.ogg?v=0a5227a18032",199758],["assets/Audio/vo_g5_hint1.ogg?v=0a5227a18032",101838],["assets/Audio/vo_g5_hint2.ogg?v=0a5227a18032",178638],["assets/Audio/vo_g5_hint3.ogg?v=0a5227a18032",297678],["assets/Audio/vo_g5_opt1.ogg?v=0a5227a18032",43662],["assets/Audio/vo_g5_opt2.ogg?v=0a5227a18032",48702],["assets/Audio/vo_g5_opt3.ogg?v=0a5227a18032",48366],["assets/Audio/vo_g5_prompt.ogg?v=0a5227a18032",197838],["assets/Audio/vo_g6_correct.ogg?v=0a5227a18032",197838],["assets/Audio/vo_g6_hint1.ogg?v=0a5227a18032",96078],["assets/Audio/vo_g6_hint2.ogg?v=0a5227a18032",174798],["assets/Audio/vo_g6_hint3.ogg?v=0a5227a18032",280398],["assets/Audio/vo_g6_opt1.ogg?v=0a5227a18032",51150],["assets/Audio/vo_g6_opt2.ogg?v=0a5227a18032",50526],["assets/Audio/vo_g6_opt3.ogg?v=0a5227a18032",64782],["assets/Audio/vo_g6_prompt.ogg?v=0a5227a18032",132558],["assets/Audio/vo_landing.ogg?v=0a5227a18032",291918],["assets/Audio/vo_ld_kahan.ogg?v=0a5227a18032",55758],["assets/Audio/vo_ld_kaun.ogg?v=0a5227a18032",48078],["assets/Audio/vo_ld_kya.ogg?v=0a5227a18032",55758],["assets/Audio/vo_ld_kyon.ogg?v=0a5227a18032",42318],["assets/Audio/vo_nav_nudge.ogg?v=0a5227a18032",19396],["assets/Audio/vo_pt_guided.ogg?v=0a5227a18032",19538],["assets/Audio/vo_pt_practice.ogg?v=0a5227a18032",9256],["assets/Audio/vo_pt_tutorial.ogg?v=0a5227a18032",19273],["assets/Audio/vo_t1_c1.ogg?v=0a5227a18032",355278],["assets/Audio/vo_t1_c2.ogg?v=0a5227a18032",309198],["assets/Audio/vo_t1_prompt.ogg?v=0a5227a18032",226638],["assets/Audio/vo_t1_q1_opt1.ogg?v=0a5227a18032",61518],["assets/Audio/vo_t1_q1_opt2.ogg?v=0a5227a18032",44046],["assets/Audio/vo_t1_q1_opt3.ogg?v=0a5227a18032",49614],["assets/Audio/vo_t1_rule.ogg?v=0a5227a18032",263118],["assets/Audio/vo_t2_a1.ogg?v=0a5227a18032",311118],["assets/Audio/vo_t2_a2.ogg?v=0a5227a18032",541518],["assets/Audio/vo_t2_o1.ogg?v=0a5227a18032",138318],["assets/Audio/vo_t2_o2.ogg?v=0a5227a18032",222798],["assets/Audio/vo_t2_prompt.ogg?v=0a5227a18032",121038],["assets/Audio/vo_t2_q1.ogg?v=0a5227a18032",215118],["assets/Audio/vo_t2_q1_opt1.ogg?v=0a5227a18032",80958],["assets/Audio/vo_t2_q1_opt2.ogg?v=0a5227a18032",90942],["assets/Audio/vo_t2_q1_opt3.ogg?v=0a5227a18032",78030],["assets/Audio/vo_t2_q2.ogg?v=0a5227a18032",195918],["assets/Audio/vo_t3_a1.ogg?v=0a5227a18032",132558],["assets/Audio/vo_t3_o2.ogg?v=0a5227a18032",251598],["assets/Audio/vo_t3_prompt.ogg?v=0a5227a18032",126798],["assets/Audio/vo_t3_q1.ogg?v=0a5227a18032",157518],["assets/Audio/vo_t3_q1_opt1.ogg?v=0a5227a18032",119886],["assets/Audio/vo_t3_q1_opt2.ogg?v=0a5227a18032",114606],["assets/Audio/vo_t3_summary.ogg?v=0a5227a18032",738318],["assets/Audio/vo_try_again.ogg?v=0a5227a18032",15460],["assets/Images/bg_sky.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",85276],["assets/Images/ld_kahan.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",98478],["assets/Images/ld_kaun.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",107202],["assets/Images/ld_kya.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",108624],["assets/Images/ld_kyon.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",95122],["assets/Images/obj_aankh.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",53790],["assets/Images/obj_icecream.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",43158],["assets/Images/obj_kitab.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",62198],["assets/Images/obj_soch.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",57606],["assets/Images/obj_topi.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",38400],["assets/Images/play_btn.svg?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",2645],["assets/Images/play_btn_disabled.svg?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",2655],["assets/Images/scn_gamla.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",403830],["assets/Images/scn_gamla_backdrop.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",188748],["assets/Images/scn_icecream.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",139832],["assets/Images/scn_kapde.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",395174],["assets/Images/scn_kapde_layers.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",469868],["assets/Images/scn_kapde_terrace_bent_tree.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",133502],["assets/Images/scn_patang_maidan.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",104256],["assets/Images/scn_patang_ped.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",298894],["assets/UI/bgdeco_spark.svg",220],["assets/UI/bgdeco_star.svg",391],["assets/UI/bgdeco_star_o.svg",448],["assets/UI/end_screen.webp",50224],["assets/UI/landing-courtyard-gold-flight.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",80284],["assets/UI/landing-courtyard-gold.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",73946],["assets/UI/landing-courtyard-teal-flight.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",85278],["assets/UI/landing-courtyard-teal.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",82214],["assets/UI/landing-courtyard-tree.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",336866],["assets/UI/landing-courtyard-violet-flight.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",82772],["assets/UI/landing-courtyard-violet.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",79850],["assets/UI/landing-khaprail-close.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",69302],["assets/UI/landing-quiet-meadow.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",23970],["assets/UI/landing-roof-kahan.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",38918],["assets/UI/landing-roof-kaun.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",42380],["assets/UI/landing-roof-kya.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",41746],["assets/UI/landing-roof-kyon.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",38252],["assets/UI/loader.webp",251232],["assets/UI/mascot.webp",8006],["assets/UI/mic.svg",5309],["assets/UI/mic_button.svg",1460],["assets/UI/new_landing_swiftee_still.webp",160914],["assets/UI/nudge_hand_new.svg",6860],["assets/UI/peeking.webp",1316927],["assets/UI/peeking_talk_up.webp",1561680],["assets/UI/start_card.webp",1024],["assets/UI/start_mascot.webp",18020],["assets/UI/startnew_bg.webp",52978],["assets/UI/startnew_bg_plain.webp",37614],["assets/UI/sw_anim_rest.webp",8816],["assets/UI/sw_head_talking.webp",37384],["assets/UI/sw_lg_celebrating_still.webp",152152],["assets/UI/sw_lg_hint_still.webp",123860],["assets/UI/title_banner_wide_crest.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",302052],["assets/UI/celebration/cel_idle.webp",651146],["assets/UI/celebration/cel_shabaash.webp",684852],["assets/UI/celebration/cel_talk.webp",650742],["assets/Stickers/park/football.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",61110],["assets/Stickers/park/ped.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",179960],["assets/Stickers/park/slide.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",158210],["assets/Stickers/patang/baadal.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",63690],["assets/Stickers/patang/charkhi-pakadta-ladka.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",48498],["assets/Stickers/patang/charkhi.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",92298],["assets/Stickers/patang/dor.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",3596],["assets/Stickers/patang/ghana-ped.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",163538],["assets/Stickers/patang/ladka-manjha-pakadta.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",98548],["assets/Stickers/patang/manjha.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",3708],["assets/Stickers/patang/patang-muda-kona.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",46602],["assets/Stickers/patang/patang.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",88592],["assets/Stickers/patang/uncha-ped.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",129046],["assets/Stickers/kapde/baadal.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",104724],["assets/Stickers/kapde/baingani-kurta.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",15054],["assets/Stickers/kapde/chhote-baadal.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",207922],["assets/Stickers/kapde/kapdon-ki-tokri.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",289502],["assets/Stickers/kapde/ladka.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",31768],["assets/Stickers/kapde/ladki.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",32228],["assets/Stickers/kapde/maa.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",86728],["assets/Stickers/kapde/neeli-shirt.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",16494],["assets/Stickers/kapde/ped.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",9484],["assets/Stickers/kapde/peeli-shirt.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",14980],["assets/Stickers/kapde/tokri-bikhre-kapde.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",109918],["assets/Stickers/gamla/football.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",77356],["assets/Stickers/gamla/gamla.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",150552],["assets/Stickers/gamla/gira-paudha.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",172736],["assets/Stickers/gamla/ladka-saaf-haath.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",63346],["assets/Stickers/gamla/ladka.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",123926],["assets/Stickers/gamla/ladki-dustpan.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",240492],["assets/Stickers/gamla/ladki-jhadu-khadi.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",88416],["assets/Stickers/gamla/mitti.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",93766],["assets/Stickers/gamla/toota-gamla-gira-hua.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",57026],["assets/Stickers/gamla/toota-gamla.webp?v=dcbaa27f2c6b453a91f7a91bab6ddedacc151886848433bf",145942]];
+window.__hi03Blobs = window.__hi03Blobs || {};
+window.__hi03Local = (u)=> (window.__hi03Blobs && window.__hi03Blobs[u]) || u;
+function _hi03Preload(){
+  const list = Array.isArray(_HI03_PRE) ? _HI03_PRE.slice() : null;
+  if(!list || !list.length || !window.fetch) return;
+  const body = document.body, btn = $("sgBtn"), card = btn && btn.parentNode;
+  body.classList.add("hi03-loading");
+  /* the bar sits exactly where ▶ will appear */
+  const bar = document.createElement("div");
+  bar.className = "hi03-load"; bar.setAttribute("role", "progressbar");
+  bar.setAttribute("aria-label", "लोड हो रहा है"); bar.setAttribute("aria-valuemin", "0"); bar.setAttribute("aria-valuemax", "100");
+  bar.innerHTML = '<div class="hi03-load-track"><div class="hi03-load-fill"></div></div><div class="hi03-load-txt">0%</div>';
+  if(card) card.appendChild(bar);
+  try{ const cs = getComputedStyle(btn), b0 = parseFloat(cs.bottom);   /* centred on where ▶ will be */
+        if(isFinite(b0)) bar.style.bottom = (b0 + Math.max(0, (btn.offsetHeight - bar.offsetHeight) / 2)) + "px"; }catch(e){}
+  const fill = bar.querySelector(".hi03-load-fill"), txt = bar.querySelector(".hi03-load-txt");
+  /* a press on ▶ (mouse, touch, keyboard, or a script calling click()) does nothing until the end */
+  const guard = (e)=>{ if(!body.classList.contains("hi03-loading")) return;
+    if(e.target && e.target.closest && e.target.closest("#sgBtn")){ e.stopImmediatePropagation(); e.preventDefault(); } };
+  ["click", "pointerdown", "keydown"].forEach(t => document.addEventListener(t, guard, true));
+  if(btn) btn.addEventListener("click", guard, true);
+
+  let total = 0; list.forEach(x => total += x[1]);
+  const got = new Map();               // url -> bytes counted so far (capped at its expected size)
+  const want = new Map(list.map(x => [x[0], x[1]]));
+  let shown = 0, finished = false;
+  const paint = ()=>{
+    let sum = 0; got.forEach(v => sum += v);
+    const pct = Math.min(100, Math.floor(sum / Math.max(1, total) * 100));
+    if(pct > shown){ shown = pct; fill.style.width = pct + "%"; txt.textContent = pct + "%"; bar.setAttribute("aria-valuenow", pct); }
+  };
+  const done = ()=>{
+    if(finished) return; finished = true;
+    fill.style.width = "100%"; txt.textContent = "100%"; bar.setAttribute("aria-valuenow", 100);
+    setTimeout(()=>{
+      bar.classList.add("hi03-load-out");
+      body.classList.remove("hi03-loading");
+      window.__hi03Preloaded = true;
+      /* ▶ was already ready behind the bar: its pop-in sound comes now, with it */
+      if(btn && btn.classList.contains("lt-play-shown") && !btn.disabled && typeof playSfx === "function"
+         && body.classList.contains("is-start")) playSfx("sfx_pop");
+      setTimeout(()=> bar.remove(), 400);
+    }, 250);
+  };
+  const audioCtx = ()=>{ try{ return _voiceContext(); }catch(e){ return null; } };
+  const one = (url, size)=> new Promise(resolve => {
+    const fin = ()=>{ got.set(url, want.get(url)); paint(); resolve(); };   /* success OR failure: counted as done */
+    let ac = null, stall = 0;
+    try{ ac = new AbortController(); }catch(e){}
+    const arm = ()=>{ clearTimeout(stall); stall = setTimeout(()=>{ try{ ac && ac.abort(); }catch(e){} fin(); }, 15000); };
+    arm();
+    fetch(url, { cache:"force-cache", signal: ac ? ac.signal : undefined }).then(async r => {
+      if(!r.ok) throw new Error(r.status);
+      const cl = +r.headers.get("Content-Length");
+      if(cl > 0 && cl !== size){ total += cl - size; want.set(url, cl); size = cl; }   /* the server knows best */
+      let buf;
+      if(r.body && r.body.getReader){
+        const rd = r.body.getReader(), parts = []; let n = 0;
+        for(;;){ const { done:end, value } = await rd.read(); if(end) break;
+          parts.push(value); n += value.length; got.set(url, Math.min(n, size)); paint(); arm(); }
+        buf = new Uint8Array(n); let o = 0; parts.forEach(p => { buf.set(p, o); o += p.length; });
+      } else buf = new Uint8Array(await r.arrayBuffer());
+      clearTimeout(stall);
+      const type = r.headers.get("Content-Type") || "";
+      const path = url.split("?")[0];
+      if(/\.ogg$/i.test(path)){
+        /* voice and effects: decoded into the engine's cache under this exact URL (play() looks it up there) */
+        const c = audioCtx();
+        if(c && typeof _voiceBuffers !== "undefined" && !_voiceBuffers.has(url))
+          c.decodeAudioData(buf.buffer.slice(0)).then(b => _voiceBuffers.set(url, b), ()=>{});
+        /* long tracks are played by an <audio> element: hand it the bytes already here */
+        if(/bgm_/i.test(path)) window.__hi03Blobs[url] = URL.createObjectURL(new Blob([buf], { type: type || "audio/ogg" }));
+      } else if(/\.(webp|png|jpe?g|svg|gif)$/i.test(path)){
+        /* pictures: decoded and held, so every <img>/CSS use of this URL paints from memory */
+        const im = new Image(); im.decoding = "async"; im.src = url;
+        (window.__hi03Pin = window.__hi03Pin || []).push(im);
+        if(im.decode) im.decode().catch(()=>{});
+      }
+      fin();
+    }).catch(()=>{ clearTimeout(stall); fin(); });
+  });
+  /* smallest first, five at a time */
+  list.sort((a, b)=> a[1] - b[1]);
+  let next = 0, live = 0;
+  const pump = ()=>{
+    while(live < 5 && next < list.length){
+      const [u, s] = list[next++]; live++;
+      one(u, s).then(()=>{ live--; if(next >= list.length && live === 0) done(); else pump(); });
+    }
+  };
+  pump();
+  /* belt and braces: whatever happens, the child is never kept off ▶ for good */
+  setTimeout(()=>{ if(!finished) done(); }, 240000);
+}
+/* [2026-12-24] title screen = बिन्दु और चंद्र बिन्दु again: the loading bar before ▶, and ▶ grey while the speaker's line plays */
 function boot(){
   // god-mode visual theme (opt-in via CARD.theme) — warms the whole stage; scoped CSS under .thm-*
   if(CARD.theme) $("stage").classList.add("thm-" + CARD.theme);
+  try{ _hi03Preload(); }catch(e){ document.body.classList.remove("hi03-loading"); }   /* [HI03 2026-12-14] loading bar */
   window.__afterCover(()=>{
     warmCardAudio();      // [31x] fetch+DECODE every clip into memory; first-slide clips prioritised
     warmCardImages();     // [31q] fetch+decode all art now, while the landing screen is up
@@ -23945,6 +24244,8 @@ function boot(){
      the speaker keeps its normal look (no grey), and an explicit replay after that still replays at once. */
   const sgVo = $("sgVo"); if(sgVo) sgVo.onclick = (e)=>{ e.stopPropagation();
     if(typeof window.landingTrainReady === "function" && !window.__ltReady) return;
+    /* [HI03] QA 2026-12-14 BUG_01: the title's speaker greys the Play button until its line is over */
+    window.__hi03CoverSpk = performance.now(); window.__hi03CoverHeard = false;
     playLanding(true); };   /* true = an explicit replay never waits for the train */
   // ---- [engine JS] r4/P2 boot loader: loader.gif until assets warm, then it dismisses ITSELF into
   // the landing (NO tap gate). DUAL auto-dismiss (window 'load' OR a 2.5s watchdog — never strand the
