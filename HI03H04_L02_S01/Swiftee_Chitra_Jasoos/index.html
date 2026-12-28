@@ -47,6 +47,7 @@ html,body{ margin:0; height:100%; overflow:hidden; background:#dbb98e; font-fami
 .sentence #opts{ grid-column:2; grid-row:2; gap:10px; }
 #sentenceBlank{ display:inline-block; min-width:114px; min-height:43px; vertical-align:middle;
   padding:0 9px; border:3px dashed #359b99; border-radius:12px; background:#f3fbfb; }
+#qtext #sentenceBlank{ min-width:150px; height:1.1em; margin:0 8px; vertical-align:-.15em; box-sizing:border-box; }
 #sentenceBlank.filled{ border-style:solid; background:#eef9ef; color:#176335; }
 .sentence .opt{ display:flex; align-items:center; justify-content:center; gap:12px; font-size:30px; min-height:64px; padding:6px 16px; }
 .sentence .opt img{ width:44px; height:44px; object-fit:contain; pointer-events:none; }
@@ -141,6 +142,10 @@ html,body{ margin:0; height:100%; overflow:hidden; background:#dbb98e; font-fami
   animation:okPop .45s cubic-bezier(.3,1.4,.5,1); }
 @keyframes okPop{ 0%{ transform:scale(1); } 45%{ transform:scale(1.08); } 100%{ transform:scale(1); } }
 .opt.away{ animation:optAway .9s cubic-bezier(.5,0,.75,.6) forwards; pointer-events:none; }
+/* 2026-12-28 «game mein bhi grey out, disable ho»: the right answer is chosen -> the other options stay in place, faded and
+   grey, and cannot be pressed (as the lesson screens; was: float away) */
+.opt.out{ opacity:.35 !important; filter:grayscale(.9) !important; pointer-events:none !important; animation:none !important;
+  transform:none !important; transition:opacity .25s ease, filter .25s ease; }
 @keyframes optAway{ to{ transform:translateY(-60px); opacity:0; } }
 #clueHint{ margin-top:16px; text-align:center; font:800 26px/1.3 var(--font); color:#6b4a12; background:#FFF6DD; border:3px dashed #FFC21A; border-radius:20px; padding:10px; }
 
@@ -182,7 +187,8 @@ html,body{ margin:0; height:100%; overflow:hidden; background:#dbb98e; font-fami
 .pc.open{ opacity:.25; pointer-events:none; }
 .pc.got{ pointer-events:none; }
 #board.done .pc{ filter:none; }
-#world.assembling #right{ top:calc(var(--stage-top) + 104px); transform:translateX(-50%) scale(.9); }
+/* 2026-12-28 «text nahi hai to upar itni jagah kyon, bada karo»: no strip above, so the board fills the height, centred */
+#world.assembling #right{ top:calc(var(--stage-top) + 19px); transform:translateX(-50%) scale(1.04); }
 #assemblyHelp{ position:absolute; top:calc(var(--stage-top) + 31px); left:50%; translate:-50% 0;
   width:max-content; max-width:94%; padding:8px 26px; border-radius:16px; background:#fff5e3;
   color:var(--navy); font:800 29px/1.3 var(--font); text-align:center; }
@@ -332,6 +338,9 @@ const VO = {"start": "आइए अब चित्र देखकर इन �
 const ART = ["a1_balloon", "a2_cat_on_table", "a3_cooking", "b1_hurt_knee", "b2_sleepy_boy", "b3_cold_weather", "b4_wet_floor", "bg_game_desk", "bg_puzzle_table", "magnifier", "obj_icecream", "obj_kitab", "obj_topi", "piece_badge", "puzzle_park", "puzzle_park_sme", "puzzle_picture", "puzzle_picture_anim", "puzzle_tray", "question-a1-balloon", "question-a2-billi", "question-a3-khana", "question-b1-chot", "question-b2-neend", "question-b3-sardi", "question-b4-geela-farsh", "question-g7-icecream", "scn_g_baal", "scn_g_baal_anim", "scn_g_gila_farsh", "scn_g_gila_farsh_anim", "scn_g_patang", "scn_g_patang_anim", "scn_g_raat", "scn_g_raat_anim", "scn_g_rasoi", "scn_g_rasoi_anim", "scn_g_sardi", "scn_g_sardi_anim", "scn_g_tuta", "scn_g_tuta_anim", "scn_icecream", "sw_celebrate", "sw_celebrate_anim", "sw_hint", "sw_hint_anim", "sw_neutral", "sw_talking", "sw_tryagain", "sw_tryagain_anim", "sw_wave", "swiftee_detective", "swiftee_detective_cheer_anim", "swiftee_detective_idle_anim", "swiftee_detective_think_anim", "title_sticker"];
 const CLIPS = ["A1_h1", "A1_h2", "A1_h3", "A1_opt1", "A1_opt2", "A1_opt3", "A1_q", "A2_h1", "A2_h2", "A2_h3", "A2_opt1", "A2_opt2", "A2_opt3", "A2_q", "A3_h1", "A3_h2", "A3_h3", "A3_opt1", "A3_opt2", "A3_opt3", "A3_q", "B1_h1", "B1_h2", "B1_h3", "B1_opt1", "B1_opt2", "B1_opt3", "B1_q", "B2_h1", "B2_h2", "B2_h3", "B2_opt1", "B2_opt2", "B2_opt3", "B2_q", "B3_h1", "B3_h2", "B3_h3", "B3_opt1", "B3_opt2", "B3_opt3", "B3_q", "B4_h1", "B4_h2", "B4_h3", "B4_opt1", "B4_opt2", "B4_opt3", "B4_q", "G7_correct", "G7_h1", "G7_h2", "G7_h3", "G7_q", "break", "end_notyet", "end_win", "pick", "praise1", "praise2", "praise3", "praise4", "puzzle_done", "start", "start_go", "why_lit", "why_own"];
 const Q = new URLSearchParams(location.search), REVIEW = Q.has("review"), EMBED = window.parent !== window;
+/* 2026-12-28 «dev mode pe video se pehle ki screen chahiye»: ?jump=assemble (the lesson's dev menu) skips the questions -
+   every piece comes open and the swap-the-pieces screen starts at once */
+const JUMP_ASSEMBLE = Q.get("jump") === "assemble";
 const $ = id => document.getElementById(id);
 const world = $("world");
 
@@ -628,7 +637,8 @@ function renderSentence(it){
 function render(){
   const it = ORDER[idx]; misses = 0; revealed = false; busy = true; $("hand").style.display = "none";
   if(REVIEW) $("rvN").textContent = (idx + 1) + " / " + ORDER.length + " · " + it.id;
-  $("questionBody").classList.toggle("sentence", !!it.sentence);
+  /* 2026-12-28: the sentence piece uses the same layout as the other pieces (question on top, no option pictures) */
+  $("questionBody").classList.remove("sentence");
   $("prompt").textContent = it.sentence?.prompt || (it.t === "clue" ? "चित्र में सुराग चुनिए।" : "सही उत्तर चुनिए।");
   if(it.sentence) renderSentence(it);
   else $("qtext").innerHTML = it.q.split(/\s+/).map(w => '<span class="qw">' + w + "</span>").join(" ");
@@ -658,7 +668,7 @@ function render(){
   const o = $("opts");
   o.classList.toggle("long", it.t === "pick" && it.opts.some(x => x.t.length > 12));
   if(it.t === "pick") o.innerHTML = it.opts.map((x, i)=> '<button type="button" class="opt wait" data-i="' + i + '">' +
-    (x.picture ? '<img src="' + art(x.picture) + '" alt="" draggable="false">' : "") + x.t + "</button>").join("");
+    (x.picture && !it.sentence ? '<img src="' + art(x.picture) + '" alt="" draggable="false">' : "") + x.t + "</button>").join("");
   else o.innerHTML = '<div id="clueHint">🔍 चित्र में सुराग पर टैप कीजिए।</div>';
   document.querySelectorAll(".opt, .spot").forEach(b => b.onclick = (e)=>{ e.stopPropagation(); answer(+b.dataset.i, b); });
   itemStart = Date.now(); sfx("sfx_gm_whoosh", .35);
@@ -728,7 +738,7 @@ function answer(i, el){
     busy = true; $("hand").style.display = "none"; record(it, misses === 0);
     if(it.t === "pick"){
       el.classList.remove("glow", "trying"); el.classList.add("right");
-      document.querySelectorAll(".opt").forEach(o => { if(o !== el){ o.classList.remove("trying"); o.classList.add("away"); } });
+      document.querySelectorAll(".opt").forEach(o => { if(o !== el){ o.classList.remove("trying"); o.classList.add("out"); o.disabled = true; } });
       if(it.sentence){
         const blank = $("sentenceBlank");
         blank.textContent = it.ans;
@@ -810,7 +820,7 @@ function assemblePuzzle(){
   boardReady = false;
   const board = $("board"), help = $("assemblyHelp");
   world.classList.add("assembling");
-  help.hidden = false;
+  help.hidden = true;                                   /* 2026-12-28 «ya text nhi chahiye»: only the voice */
   $("prompt").textContent = help.textContent;
   say(help.textContent);
   let selected = null, drag = null, finished = false;
@@ -1019,10 +1029,13 @@ async function begin(){
   $("titleRoom").hidden = true;
   title.classList.add("hidden");
   $("prompt").focus({preventScroll:true});
-  say("start_go");
-  await wait(4200);
+  if(!JUMP_ASSEMBLE){ say("start_go"); await wait(4200); }
   await breakApart();
   boardReady = true;
+  if(JUMP_ASSEMBLE){
+    pcs.forEach(p =>{ p.classList.remove("q", "open", "ask"); p.classList.add("got"); p.onclick = null; });
+    idx = ORDER.length; assemblePuzzle(); return;
+  }
   $("prompt").textContent = BOARD_PROMPT;
   busy = false;
   say("break");
@@ -1031,7 +1044,19 @@ async function begin(){
   const qs = [...$("board").querySelectorAll(".pc.q")].map(p =>{ const r = p.querySelector(".qbadge")?.getBoundingClientRect() || p.getBoundingClientRect(); return {p, r}; });
   qs.sort((a, b)=> (Math.round(a.r.top / 40) - Math.round(b.r.top / 40)) || (a.r.left - b.r.left));
   const first = qs.length ? qs[0].p : null;   /* the piece that is top-left on screen */
-  if(first){ pointAt(first.querySelector(".qbadge") || first); $("hand").classList.add("nudge"); }
+  /* 2026-12-28 «jab VO aaye "koi prashn chuniye" tabhi aaye hand nudge, first wale mein hi»: the hand waits for the words
+     «कोई भी प्रश्न वाला टुकड़ा चुनिए» - 3.18 s into vo_gm_break (measured from its pauses) - and does not come at all
+     if a piece has already been tapped */
+  const SAY_PICK = 3.15, clip = cur;
+  const tapped = ()=> !!$("board").querySelector(".pc.open, .pc.got") || !!openSlot;
+  const show = ()=>{ if(!first || tapped() || !boardReady) return; pointAt(first.querySelector(".qbadge") || first); $("hand").classList.add("nudge"); };
+  if(clip){
+    const t0 = Date.now();
+    const iv = setInterval(()=>{
+      if(tapped()){ clearInterval(iv); return; }
+      if(cur !== clip || clip.ended || clip.currentTime >= SAY_PICK || Date.now() - t0 > 9000){ clearInterval(iv); show(); }
+    }, 40);
+  } else setTimeout(show, SAY_PICK * 1000);
 }
 $("again").onclick = begin;
 window.addEventListener("load", () => setTimeout(begin, 2400), {once:true});

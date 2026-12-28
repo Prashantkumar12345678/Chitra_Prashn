@@ -6144,6 +6144,18 @@ body.hi03-loading #sgBtn{ visibility:hidden !important; opacity:0 !important; po
   filter:drop-shadow(2.2px 0 0 #fff) drop-shadow(-2.2px 0 0 #fff) drop-shadow(0 2.2px 0 #fff) drop-shadow(0 -2.2px 0 #fff)
          drop-shadow(0 2px 3px rgba(7,42,106,.25)) !important;
 }
+/* 2026-12-28 as Viram-Chihn: the title speaker stays grey from the greeting until the last name is said (no blue blink in the gaps) */
+body.vh-spk-hold .sg-vo{ pointer-events:none !important; opacity:.45; filter:grayscale(.75); }
+/* sound blocked after a fresh load: only the background until the first tap; Swiftee and a softly pulsing speaker invite it */
+#startGate.vt-locked .sg-btn, #startGate.vt-locked .sg-title, #startGate.vt-locked .sg-acell{ visibility:hidden !important; }
+#startGate.vt-locked .sg-vo{ opacity:1 !important; filter:none !important; pointer-events:auto !important; animation:vtSpkPulse 1.3s ease-in-out infinite !important; }
+@keyframes vtSpkPulse{ 0%,100%{ transform:scale(1); filter:drop-shadow(0 0 0 rgba(255,214,64,0)); } 50%{ transform:scale(1.14); filter:drop-shadow(0 0 14px rgba(255,214,64,.95)); } }
+#startGate.vt-pending .sg-btn{ visibility:hidden !important; }
+#startGate.vt-pending .sg-title{ visibility:hidden !important; }   /* no flash of the title before a sound-blocked cover locks */
+/* 2026-12-28 «sahi answer hone par other option grey out ya disable ho jaaye» (as Viram-Chihn): the right answer is chosen ->
+   every other option stays where it is, faded and grey, and cannot be pressed. G1-G6 (.pq-out) and T1-T3 (.pq-dim). */
+.pq-stage .pq-opt.pq-out, .pq-demo .pq-opt.pq-dim{ opacity:.35 !important; filter:grayscale(.9) !important; pointer-events:none !important;
+  animation:none !important; transform:none !important; scale:none !important; transition:opacity .25s ease, filter .25s ease; }
 
 /* == TRAIN STYLES :: END == */
 </style>
@@ -7102,7 +7114,7 @@ body.hi03-loading #sgBtn{ visibility:hidden !important; opacity:0 !important; po
    "prompt_hi": "आइए अब चित्र देखकर इन प्रश्नों के उत्तर दीजिए और चित्र पहेली सुलझाइए।",
    "audio": {},
    "data": {
-    "src": "Swiftee_Chitra_Jasoos/index.html?v=c599361ed8ce",
+    "src": "Swiftee_Chitra_Jasoos/index.html?v=8cfb6b3d5606",
     "auto_next": true
    }
   },
@@ -21179,7 +21191,8 @@ if(document.fonts && document.fonts.load){
       if(b.__o.t === d.answer){
         b.classList.remove("pq-glow", "pq-trying"); b.classList.add("pq-right"); chSpark(b);
         if(typeof stopNudge === "function") stopNudge();
-        btns.forEach(x => { if(x !== b){ x.classList.remove("pq-trying"); x.classList.add("pq-away"); } });
+        /* 2026-12-28 «sahi answer hone par other option grey out ya disable ho jaaye»: the others stay in place, grey and locked (was: float away) */
+        btns.forEach(x => { if(x !== b){ x.classList.remove("pq-trying", "pq-glow", "pq-off"); x.classList.add("pq-out"); x.disabled = true; } });
         SwiftPAL.emit("pic_qa_item", { slide_id: slide.id, kind: d.kind, first_try: hints.total() === 0 });
         solved(slide, hints, wrap, A(slide, "correct"));
       } else {
@@ -21280,7 +21293,10 @@ if(document.fonts && document.fonts.load){
       const d = slide.data || {};
       const wrap = chEl("div", "mg-stage");
       const frame = chEl("iframe", "mg-frame");
-      frame.src = d.src; frame.title = slide.prompt_hi || "game";
+      let src = d.src;
+      /* 2026-12-28 dev menu «GAME · video से पहले»: open the game straight at the swap-the-pieces screen */
+      if(window.__pqGameJump){ src += (src.indexOf("?") < 0 ? "?" : "&") + "jump=" + window.__pqGameJump; window.__pqGameJump = null; }
+      frame.src = src; frame.title = slide.prompt_hi || "game";
       frame.setAttribute("allow", "autoplay; fullscreen");
       frame.allowFullscreen = true;
       wrap.appendChild(frame); host.appendChild(wrap);
@@ -21383,6 +21399,11 @@ if(document.fonts && document.fonts.load){
       started = true; queuedReplay = false; }, true));
     const isLanding = ()=>!started && gate && !gate.classList.contains("hidden") && document.body.classList.contains("is-start");
     let greetingPlayed = false, running = false, reciting = false, queuedReplay = false, namesFailsafe = 0;
+    /* 2026-12-28 as Viram-Chihn («speaker ek second ke liye blue hota hai next VO ke beech»): from the greeting until the last
+       name is said, the speaker stays grey and cannot be pressed - also in the short gaps between the lines */
+    let holdFailsafe = 0;
+    const spkHold = (on)=>{ document.body.classList.toggle("vh-spk-hold", !!on); clearTimeout(holdFailsafe);
+      if(on) holdFailsafe = setTimeout(()=> document.body.classList.remove("vh-spk-hold"), 30000); };
     /* Play may come up now: drop the hold and nudge the button so the engine's «Play appears» watcher (and its pop) runs */
     const releasePlay = ()=>{ clearTimeout(namesFailsafe);
       if(!document.body.classList.contains("vh-names")) return;
@@ -21413,6 +21434,7 @@ if(document.fonts && document.fonts.load){
           el.classList.add("vh-complete");
           running = false;
           reciting = false;
+          if(!queuedReplay) spkHold(false);
           if(queuedReplay){ queuedReplay = false; run(true); }
           else if(withVoice || !greetingPlayed) releasePlay();
           return;
@@ -21448,8 +21470,8 @@ if(document.fonts && document.fonts.load){
       if(vo.classList.contains("playing") && !document.getElementById("sgBtn").classList.contains("lt-play-shown")
          && hero.cells.some(x => x.audio)){ document.body.classList.add("vh-names"); clearTimeout(namesFailsafe);
         namesFailsafe = setTimeout(releasePlay, 30000); }
-      if(vo.classList.contains("playing")) greetingPlayed = true;
-      else if(greetingPlayed){ greetingPlayed = false; setTimeout(()=>run(true), 140); }
+      if(vo.classList.contains("playing")){ greetingPlayed = true; if(isLanding() && hero.cells.some(x => x.audio)) spkHold(true); }
+      else if(greetingPlayed){ greetingPlayed = false; setTimeout(()=>{ run(true); if(!running) spkHold(false); }, 140); }
     }).observe(vo, {attributes:true, attributeFilter:["class"]});
 
     const waitLoaded = (n)=>{
@@ -21457,13 +21479,65 @@ if(document.fonts && document.fonts.load){
         /* as विराम चिह्न: the birds wait for their names (the greeting is followed by run(true)); only if no voice has
            started at all - sound blocked - do they come in silently, so the roof is never left empty */
         const silentAfter = hero.cells.some(x => x.audio) ? 15000 : 900;
-        setTimeout(()=>{
+        (function silent(ms){ setTimeout(()=>{
+          if(window.__vtLockedWait){ silent(1000); return; }   /* sound blocked: the birds wait for the first tap and their names */
           if(!running && !greetingPlayed && !cells[0].classList.contains("vh-in")) run(false);
-        }, silentAfter);
+        }, ms); })(silentAfter);
       } else setTimeout(()=>waitLoaded(n + 1), 100);
     };
     waitLoaded(0);
+    soundLockWatch(gate);
     return true;
+  }
+  /* 2026-12-28 as Viram-Chihn («refresh ke baad bina tap ke kuch na dikhe»): when the browser blocks sound (a fresh load,
+     no tap yet) the engine would show ▶ at once with no greeting and no birds. Instead the cover shows only its
+     background and a softly pulsing speaker; the first tap starts the greeting, and title, birds and ▶ come with it
+     (▶ only after the greeting and the names, with its pop). Watching stops as soon as any voice has sounded. */
+  function soundLockWatch(gateEl){
+    if(!gateEl || soundLockWatch.on) return; soundLockWatch.on = true;
+    const sounding = ()=>{ try { return !!isPlaying; } catch(e){ return false; } };
+    let lockedAt = 0, locked = false;
+    /* ▶ stays hidden until we know whether sound works - no flash of ▶ before the cover locks */
+    gateEl.classList.add("vt-pending");
+    const settle = ()=> gateEl.classList.remove("vt-pending");
+    setTimeout(settle, 20000);                                          /* never hide ▶ for ever */
+    (function wait(){
+      if(gateEl.classList.contains("hidden") || !document.body.classList.contains("is-start")){ settle(); return; }
+      const shown = document.body.classList.contains("loaded");
+      if(shown && (sounding() || document.body.classList.contains("vh-names"))){ settle(); return; }   /* sound works: nothing to do */
+      const btn = document.getElementById("sgBtn");
+      if(shown && btn && !btn.disabled && !btn.classList.contains("sg-waiting") && !document.body.classList.contains("vh-names")){
+        if(!lockedAt) lockedAt = Date.now();
+        else if(Date.now() - lockedAt > 400 && !locked){
+          locked = true; window.__vtLockedWait = true; gateEl.classList.add("vt-locked"); settle();
+          btn.classList.remove("lt-play-shown", "idle-pulse");          /* ▶ has not really been seen: it comes up after the greeting and names */
+          const onTap = (e)=>{ ["pointerdown", "keydown"].forEach(ev => window.removeEventListener(ev, onTap, true));
+            /* the engine's own first-tap handler already starts the greeting: a tap on the pulsing speaker must not start it twice */
+            if(e && e.target && e.target.closest && e.target.closest("#sgVo")){
+              const eat = (c)=>{ if(c.target.closest && c.target.closest("#sgVo")){ c.stopImmediatePropagation(); c.preventDefault(); } window.removeEventListener("click", eat, true); };
+              window.addEventListener("click", eat, true); setTimeout(()=> window.removeEventListener("click", eat, true), 1500); }
+            setTimeout(()=>{ window.__vtLockedWait = false; gateEl.classList.remove("vt-locked"); }, 0);
+            let held = false;
+            const stop = ()=>{ ob.disconnect(); bodyOb.disconnect(); };
+            const chk = ()=>{
+              if(btn.classList.contains("lt-play-shown")){ stop(); return; }
+              const waiting = btn.disabled || btn.classList.contains("sg-waiting") || document.body.classList.contains("vh-names");
+              if(waiting){ held = true; return; }
+              if(!held) return;
+              stop(); btn.classList.add("lt-play-shown");
+              if(typeof playSfx === "function" && document.body.classList.contains("is-start")) playSfx("sfx_pop"); };
+            const ob = new MutationObserver(chk), bodyOb = new MutationObserver(chk);
+            ob.observe(btn, { attributes:true, attributeFilter:["class", "disabled"] });
+            bodyOb.observe(document.body, { attributes:true, attributeFilter:["class"] });
+            setTimeout(chk, 0);
+            /* no voice within 4 s of the tap (sound still blocked): show ▶ anyway, so the child is never stuck */
+            setTimeout(()=>{ if(!btn.classList.contains("lt-play-shown") && !sounding() && !document.body.classList.contains("vh-names")){ stop(); btn.classList.add("lt-play-shown"); } }, 4000); };
+          ["pointerdown", "keydown"].forEach(ev => window.addEventListener(ev, onTap, true));
+          return;
+        }
+      } else lockedAt = 0;
+      setTimeout(wait, 50);
+    })();
   }
   (function tryLabels(n){ if(!vhLandingLabels() && n < 120) setTimeout(()=>tryLabels(n + 1), 40); })(0);
 
@@ -21493,6 +21567,28 @@ if(document.fonts && document.fonts.load){
     };
  }), 0);
   })();
+
+/* 2026-12-28 «dev mode pe ek video se pehle ki screen chahiye»: one more entry in the ?dev slide menu, right after GAME,
+   that opens the puzzle game at the swap-the-pieces screen (the one before the video). Dev only - children never see it. */
+(function pqDevAssemble(){
+  let tries = 0;
+  const add = ()=>{
+    const sel = document.querySelector("#devNav .dev-nav-sel");
+    if(!sel){ if(++tries < 100) setTimeout(add, 200); return; }
+    if(sel.querySelector('option[value="pq-assemble"]')) return;
+    const gi = CARD.slides.findIndex(s => s.type === "GAME_FRAME"); if(gi < 0) return;
+    const o = document.createElement("option"); o.value = "pq-assemble";
+    o.textContent = (gi + 1) + "b. GAME · video से पहले (टुकड़े जोड़ो)";
+    const after = sel.options[gi]; after.after(o);
+    sel.addEventListener("change", (e)=>{
+      if(sel.value !== "pq-assemble") return;
+      e.stopImmediatePropagation();
+      window.__pqGameJump = "assemble";
+      sel.value = String(gi); sel.onchange();
+    }, true);
+  };
+  if(new URLSearchParams(location.search).has("dev") || new URLSearchParams(location.search).has("nav")) setTimeout(add, 300);
+})();
 
 /* == HI03 MODULES :: END == */
 
@@ -24036,7 +24132,8 @@ function _hi03Preload(){
 function boot(){
   // god-mode visual theme (opt-in via CARD.theme) — warms the whole stage; scoped CSS under .thm-*
   if(CARD.theme) $("stage").classList.add("thm-" + CARD.theme);
-  try{ _hi03Preload(); }catch(e){ document.body.classList.remove("hi03-loading"); }   /* [HI03 2026-12-14] loading bar */
+  /* 2026-12-28 «loading bar bhi aisa nahi aana chahiye» (as Viram-Chihn): no बिन्दु loading bar - only the white boot loader.
+     _hi03Preload() is left in the file, not called. */
   window.__afterCover(()=>{
     warmCardAudio();      // [31x] fetch+DECODE every clip into memory; first-slide clips prioritised
     warmCardImages();     // [31q] fetch+decode all art now, while the landing screen is up
