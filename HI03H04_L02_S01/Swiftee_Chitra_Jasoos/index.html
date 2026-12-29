@@ -121,7 +121,7 @@ html,body{ margin:0; height:100%; overflow:hidden; background:#dbb98e; font-fami
   transition:transform .15s, opacity .3s, color .15s; animation:optIn .32s ease-out both; }
 #opts.long .opt{ font-size:38px; line-height:1.25; padding:8px 18px; }   /* 2026-12-29 «in options ka text size bada karo, jo baaki options ka hai»: same 38px as the short options (was 28px) */
 @keyframes optIn{ from{ transform:translateY(30px); opacity:0; } }
-@media (hover:hover){ .opt:hover{ color:#FF8A00; } }
+/* 2026-12-29 «hover karne par option orangish highlight nahi hona chahiye»: no hover colour (was .opt:hover orange) */
 .opt:active{ transform:scale(1.04); color:#FF8A00; }
 .opt.right{ background:#FFF6E6; border-color:#FFB547; color:#B55A00; animation:pop .55s cubic-bezier(.34,1.56,.64,1); }
 @keyframes pop{ 40%{ transform:scale(1.08); } }
@@ -222,8 +222,62 @@ html,body{ margin:0; height:100%; overflow:hidden; background:#dbb98e; font-fami
   background-position:center; background-size:100% 750px; background-repeat:no-repeat; }
 #world.at-title #right{ transform:translate(-50%, 473px) scale(.32); }
 #gameTitle{ overflow:hidden; background:none; backdrop-filter:none; pointer-events:none; }
-#gameTitleLogo{ position:absolute; top:calc(var(--stage-top) + 95px); left:50%; transform:translateX(-50%); margin:0; }
-#gameTitleLogo img{ display:block; width:550px; height:auto; filter:drop-shadow(0 8px 16px #17425733); }
+@property --title-scan-x{
+  syntax:"<length>";
+  inherits:true;
+  initial-value:0px;
+}
+#gameTitleLogo{ position:absolute; top:calc(var(--stage-top) + 95px); left:50%; transform:translateX(-50%);
+  width:550px; height:193px; margin:0; filter:drop-shadow(0 8px 16px #17425733); }
+.title-layer{ position:absolute; display:block; height:auto; }
+.title-word{ top:28px; z-index:1; }
+.title-word-first{ left:0; width:201px; }
+.title-word-second{ left:201px; width:286px; }
+.title-piece-yellow{ top:0; left:187px; width:105px; }
+.title-piece-blue{ top:7px; left:265px; width:117px; }
+.title-magnifier{ position:absolute; z-index:2; left:415px; top:48px; width:135px;
+  transform:translateX(var(--title-scan-x)); }
+.title-magnifier > img{ display:block; width:100%; height:auto; }
+.title-lens{ position:absolute; left:19px; top:22px; width:61px; height:61px; overflow:hidden;
+  border-radius:50%; background:#ade4f7; }
+.title-lens-art{ position:absolute; left:-434px; top:-42px; width:487px; height:171px;
+  transform:translateX(calc(-1 * var(--title-scan-x))) scale(1.12);
+  transform-origin:calc(465px + var(--title-scan-x)) 73px; }
+.title-lens-art img{ top:0; }
+.title-lens::after{ content:""; position:absolute; inset:0; opacity:.36;
+  background:url("assets/Art/title_magnifier.webp") -19px -22px / 135px auto no-repeat; }
+@media (prefers-reduced-motion:no-preference){
+  #gameTitleLogo:not(.title-entrance){ visibility:hidden; }
+  .title-entrance{ --title-word-time:.52s; }
+  .title-entrance .title-word{ animation:titleWord var(--title-word-time) cubic-bezier(.22,.8,.28,1) both; }
+  .title-word.title-word-first{ --title-entry-x:-110px; }
+  .title-word.title-word-second{ --title-entry-x:110px; }
+  .title-entrance .title-magnifier{ animation:titleMagnifier 1.55s calc(var(--title-word-time) + .15s) ease-in-out both; }
+  .title-entrance .title-piece-yellow{ --title-entry-turn:-44deg;
+    animation:titlePiece .52s calc(var(--title-word-time) + 1.76s) ease-out both; }
+  .title-entrance .title-piece-blue{ --title-entry-turn:47deg;
+    animation:titlePiece .52s calc(var(--title-word-time) + 2.38s) ease-out both; }
+  /* 2026-12-29 every part gets its own sound: «जासूस» comes .3s after «चित्र», so the two word sounds are heard apart;
+     the magnifier and the pieces move .3s later with it */
+  .title-entrance .title-word.title-word-second{ animation-delay:.3s; }
+  .title-entrance .title-magnifier{ animation-delay:calc(var(--title-word-time) + .45s); }
+  .title-entrance .title-piece-yellow{ animation-delay:calc(var(--title-word-time) + 2.06s); }
+  .title-entrance .title-piece-blue{ animation-delay:calc(var(--title-word-time) + 2.68s); }
+}
+@keyframes titleWord{
+  from{ opacity:0; transform:translateX(var(--title-entry-x)); }
+  to{ opacity:1; transform:translateX(0); }
+}
+@keyframes titlePiece{
+  0%{ opacity:0; transform:translateY(-88px) rotate(var(--title-entry-turn)); }
+  68%{ opacity:1; transform:translateY(4px) rotate(3deg); }
+  86%{ transform:translateY(-3px) rotate(-2deg); }
+}
+@keyframes titleMagnifier{
+  0%{ opacity:0; --title-scan-x:-489px; }
+  15%{ opacity:1; }
+  100%{ opacity:1; --title-scan-x:0px; }
+}
 #finale{ background:#142515; backdrop-filter:none; }
 #finaleImg, #finaleVideo{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
 #finaleVideo{ background:#142515; }
@@ -307,7 +361,19 @@ html,body{ margin:0; height:100%; overflow:hidden; background:#dbb98e; font-fami
   </section>
   <img id="hand" alt="">
   <section class="over" id="gameTitle" aria-labelledby="gameTitleLogo">
-    <h1 id="gameTitleLogo"><img src="assets/Art/title_sticker.webp" alt="चित्र जासूस"></h1>
+    <h1 id="gameTitleLogo" aria-label="चित्र जासूस">
+      <img class="title-layer title-piece-yellow" src="assets/Art/title_piece_yellow.webp" alt="">
+      <img class="title-layer title-piece-blue" src="assets/Art/title_piece_blue.webp" alt="">
+      <img class="title-layer title-word title-word-first" src="assets/Art/title_word_chitra.webp" alt="">
+      <img class="title-layer title-word title-word-second" src="assets/Art/title_word_jasoos.webp" alt="">
+      <span class="title-magnifier" aria-hidden="true">
+        <img src="assets/Art/title_magnifier.webp" alt="">
+        <span class="title-lens"><span class="title-lens-art">
+          <img class="title-layer title-word-first" src="assets/Art/title_word_chitra.webp" alt="">
+          <img class="title-layer title-word-second" src="assets/Art/title_word_jasoos.webp" alt="">
+        </span></span>
+      </span>
+    </h1>
   </section>
   <section class="over hidden" id="finale" aria-label="पहेली पूरी!">
     <img id="finaleImg" alt="बगीचे में खेलते बच्चे">
@@ -333,10 +399,10 @@ const ITEMS = [{"id": "A1", "picture": "a1_balloon", "strand": "A", "t": "pick",
 const STRANDS = {"A": "सीधे प्रश्न", "B": "क्यों / कैसा", "S": "वाक्य पूरा कीजिए"};
 const STRAND_ORDER = ["A", "B", "S"];
 const REPLAY = {"A": "G1, G2, G4, G5", "B": "T3, G3, G6", "S": "T3, G3, G6"};
-const PRAISE = ["praise1", "praise2", "praise3", "praise4"];
-const VO = {"start": "आइए अब चित्र देखकर इन प्रश्नों के उत्तर दीजिए और चित्र पहेली सुलझाइए। पहले पूरा चित्र ध्यान से देखिए।", "start_go": "यह चित्र ध्यान से देखिए।", "break": "अरे! चित्र टुकड़ों में बँट गया! कोई भी प्रश्न वाला टुकड़ा चुनिए।", "pick": "अब अगला टुकड़ा चुनिए।", "praise1": "शाबाश! एक टुकड़ा मिला!", "praise2": "बहुत बढ़िया, जासूस!", "praise3": "वाह, बिलकुल सही!", "praise4": "सही! पहेली बनती जा रही है।", "why_own": "यह आप अपने मन से सोच रहे हैं। चित्र में इसका कोई सुराग नहीं है।", "why_lit": "यह चित्र में दिखता है, पर यह इस प्रश्न का उत्तर नहीं है।", "assemble": "टुकड़ों की जगह बदलकर चित्र पूरा कीजिए।", "puzzle_done": "वाह! पहेली पूरी हो गई! आपने पूरा चित्र वापस जोड़ दिया!", "end_win": "आपने हर प्रश्न का उत्तर पहली बार में ही चित्र से ढूँढ लिया। आप सच्चे चित्र जासूस हैं!", "end_notyet": "बहुत अच्छी कोशिश! आपने पहेली पूरी कर ली। चलिए, थोड़ा और अभ्यास करते हैं।", "A1_q": "चित्र देखिए। बच्चे के हाथ में क्या है?", "A1_h1": "बच्चे के हाथ में देखिए।", "A1_h2": "पतंग, गुब्बारा, चिड़िया।", "A1_h3": "बच्चे के हाथ में गुब्बारा है। यह सही उत्तर है, इस पर टैप कीजिए।", "A1_opt1": "पतंग", "A1_opt2": "गुब्बारा", "A1_opt3": "चिड़िया", "A2_q": "चित्र देखिए। मेज़ के ऊपर कौन बैठा है?", "A2_h1": "मेज़ के ऊपर ध्यान से देखिए।", "A2_h2": "कुत्ता, बिल्ली, गिलहरी।", "A2_h3": "मेज़ के ऊपर बिल्ली बैठी है। यह सही उत्तर है, इस पर टैप कीजिए।", "A2_opt1": "कुत्ता", "A2_opt2": "बिल्ली", "A2_opt3": "गिलहरी", "A3_q": "चित्र देखिए। माँ क्या बना रही है?", "A3_h1": "ध्यान से देखिए, माँ कहाँ खड़ी हैं?", "A3_h2": "खिलौना, पतंग, खाना।", "A3_h3": "माँ खाना बना रही हैं। यह सही उत्तर है, इस पर टैप कीजिए।", "A3_opt1": "खिलौना", "A3_opt2": "पतंग", "A3_opt3": "खाना", "B1_q": "चित्र में लड़की क्यों रो रही है?", "B1_h1": "लड़की के घुटने को देखिए।", "B1_h2": "उसे चोट लगी है। उसे भूख लगी है। उसे नींद आ रही है।", "B1_h3": "लड़की को चोट लगी है। यह सही उत्तर है, इस पर टैप कीजिए।", "B1_opt1": "उसे चोट लगी है।", "B1_opt2": "उसे भूख लगी है।", "B1_opt3": "उसे नींद आ रही है।", "B2_q": "चित्र देखकर बताइए, बच्चे के बारे में कौन-सी बात सही है?", "B2_h1": "चित्र में बच्चे का चेहरा देखिए।", "B2_h2": "वह गुस्से में है। उसे नींद आ रही है। वह पढ़ रहा है।", "B2_h3": "बच्चे को नींद आ रही है। यह सही उत्तर है, इस पर टैप कीजिए।", "B2_opt1": "वह गुस्से में है।", "B2_opt2": "उसे नींद आ रही है।", "B2_opt3": "वह पढ़ रहा है।", "B3_q": "चित्र देखिए और बताइए, बच्चों ने स्वेटर क्यों पहने हैं?", "B3_h1": "चित्र को ध्यान से देखिए।", "B3_h2": "बहुत धूप हो रही है। बहुत बरसात हो रही है। बहुत ठंड हो रही है।", "B3_h3": "बहुत ठंड हो रही है। यह सही उत्तर है, इस पर टैप कीजिए।", "B3_opt1": "बहुत धूप हो रही है।", "B3_opt2": "बहुत बरसात हो रही है।", "B3_opt3": "बहुत ठंड हो रही है।", "B4_q": "चित्र देखिए और बताइए, अध्यापिका बच्चे को क्यों रोक रही होंगी?", "B4_h1": "फर्श को ध्यान से देखिए।", "B4_h2": "बच्चे के जूते गंदे हो सकते हैं। बच्चा गीले फर्श पर फिसल सकता है।", "B4_h3": "बच्चा गीले फर्श पर फिसल सकता है। यह सही उत्तर है, इस पर टैप कीजिए।", "B4_opt1": "बच्चे के जूते गंदे हो सकते हैं।", "B4_opt2": "बच्चा गीले फर्श पर फिसल सकता है।", "G7_q": "सही शब्द चुनकर वाक्य पूरा कीजिए।", "G7_h1": "फिर से देखिए। सही शब्द चुनकर वाक्य पूरा कीजिए।", "G7_h2": "बच्ची उदास है क्योंकि उसकी आइसक्रीम गिर गई।", "G7_h3": "चित्र में बच्ची की आइसक्रीम ज़मीन पर गिरी है। यह सही उत्तर है, इस पर टैप कीजिए।", "G7_correct": "शाबाश! बच्ची उदास है क्योंकि उसकी आइसक्रीम गिर गई।"};
-const ART = ["a1_balloon", "a2_cat_on_table", "a3_cooking", "b1_hurt_knee", "b2_sleepy_boy", "b3_cold_weather", "b4_wet_floor", "bg_game_desk", "bg_puzzle_table", "magnifier", "obj_icecream", "obj_kitab", "obj_topi", "piece_badge", "puzzle_park", "puzzle_park_sme", "puzzle_picture", "puzzle_picture_anim", "puzzle_tray", "question-a1-balloon", "question-a2-billi", "question-a3-khana", "question-b1-chot", "question-b2-neend", "question-b3-sardi", "question-b4-geela-farsh", "question-g7-icecream", "scn_g_baal", "scn_g_baal_anim", "scn_g_gila_farsh", "scn_g_gila_farsh_anim", "scn_g_patang", "scn_g_patang_anim", "scn_g_raat", "scn_g_raat_anim", "scn_g_rasoi", "scn_g_rasoi_anim", "scn_g_sardi", "scn_g_sardi_anim", "scn_g_tuta", "scn_g_tuta_anim", "scn_icecream", "sw_celebrate", "sw_celebrate_anim", "sw_hint", "sw_hint_anim", "sw_neutral", "sw_talking", "sw_tryagain", "sw_tryagain_anim", "sw_wave", "swiftee_detective", "swiftee_detective_cheer_anim", "swiftee_detective_idle_anim", "swiftee_detective_think_anim", "title_sticker"];
-const CLIPS = ["A1_h1", "A1_h2", "A1_h3", "A1_opt1", "A1_opt2", "A1_opt3", "A1_q", "A2_h1", "A2_h2", "A2_h3", "A2_opt1", "A2_opt2", "A2_opt3", "A2_q", "A3_h1", "A3_h2", "A3_h3", "A3_opt1", "A3_opt2", "A3_opt3", "A3_q", "B1_h1", "B1_h2", "B1_h3", "B1_opt1", "B1_opt2", "B1_opt3", "B1_q", "B2_h1", "B2_h2", "B2_h3", "B2_opt1", "B2_opt2", "B2_opt3", "B2_q", "B3_h1", "B3_h2", "B3_h3", "B3_opt1", "B3_opt2", "B3_opt3", "B3_q", "B4_h1", "B4_h2", "B4_h3", "B4_opt1", "B4_opt2", "B4_q", "G7_correct", "G7_h1", "G7_h2", "G7_h3", "G7_q", "assemble", "break", "end_notyet", "end_win", "pick", "praise1", "praise2", "praise3", "praise4", "puzzle_done", "start", "start_go", "why_lit", "why_own"];
+const PRAISE = ["praise1", "praise3", "praise4"];
+const VO = {"title": "चित्र जासूस", "start": "आइए अब चित्र देखकर इन प्रश्नों के उत्तर दीजिए और चित्र पहेली सुलझाइए। पहले पूरा चित्र ध्यान से देखिए।", "start_go": "यह चित्र ध्यान से देखिए।", "break": "अरे! चित्र टुकड़ों में बँट गया! कोई भी प्रश्न वाला टुकड़ा चुनिए।", "pick": "अब अगला टुकड़ा चुनिए।", "praise1": "शाबाश! एक टुकड़ा मिला!", "praise2": "बहुत बढ़िया, जासूस!", "praise3": "वाह, बिलकुल सही!", "praise4": "सही! पहेली बनती जा रही है।", "why_own": "यह आप अपने मन से सोच रहे हैं। चित्र में इसका कोई सुराग नहीं है।", "why_lit": "यह चित्र में दिखता है, पर यह इस प्रश्न का उत्तर नहीं है।", "assemble": "टुकड़ों की जगह बदलकर चित्र पूरा कीजिए।", "puzzle_done": "वाह! पहेली पूरी हो गई! आपने पूरा चित्र वापस जोड़ दिया!", "end_win": "आपने हर प्रश्न का उत्तर पहली बार में ही चित्र से ढूँढ लिया। आप सच्चे चित्र जासूस हैं!", "end_notyet": "बहुत अच्छी कोशिश! आपने पहेली पूरी कर ली। चलिए, थोड़ा और अभ्यास करते हैं।", "A1_q": "चित्र देखिए। बच्चे के हाथ में क्या है?", "A1_h1": "बच्चे के हाथ में देखिए।", "A1_h2": "पतंग, गुब्बारा, चिड़िया।", "A1_h3": "बच्चे के हाथ में गुब्बारा है। यह सही उत्तर है, इस पर टैप कीजिए।", "A1_opt1": "पतंग", "A1_opt2": "गुब्बारा", "A1_opt3": "चिड़िया", "A2_q": "चित्र देखिए। मेज़ के ऊपर कौन बैठा है?", "A2_h1": "मेज़ के ऊपर ध्यान से देखिए।", "A2_h2": "कुत्ता, बिल्ली, गिलहरी।", "A2_h3": "मेज़ के ऊपर बिल्ली बैठी है। यह सही उत्तर है, इस पर टैप कीजिए।", "A2_opt1": "कुत्ता", "A2_opt2": "बिल्ली", "A2_opt3": "गिलहरी", "A3_q": "चित्र देखिए। माँ क्या बना रही है?", "A3_h1": "ध्यान से देखिए, माँ कहाँ खड़ी हैं?", "A3_h2": "खिलौना, पतंग, खाना।", "A3_h3": "माँ खाना बना रही हैं। यह सही उत्तर है, इस पर टैप कीजिए।", "A3_opt1": "खिलौना", "A3_opt2": "पतंग", "A3_opt3": "खाना", "B1_q": "चित्र में लड़की क्यों रो रही है?", "B1_h1": "लड़की के घुटने को देखिए।", "B1_h2": "उसे चोट लगी है। उसे भूख लगी है। उसे नींद आ रही है।", "B1_h3": "लड़की को चोट लगी है। यह सही उत्तर है, इस पर टैप कीजिए।", "B1_opt1": "उसे चोट लगी है।", "B1_opt2": "उसे भूख लगी है।", "B1_opt3": "उसे नींद आ रही है।", "B2_q": "चित्र देखकर बताइए, बच्चे के बारे में कौन-सी बात सही है?", "B2_h1": "चित्र में बच्चे का चेहरा देखिए।", "B2_h2": "वह गुस्से में है। उसे नींद आ रही है। वह पढ़ रहा है।", "B2_h3": "बच्चे को नींद आ रही है। यह सही उत्तर है, इस पर टैप कीजिए।", "B2_opt1": "वह गुस्से में है।", "B2_opt2": "उसे नींद आ रही है।", "B2_opt3": "वह पढ़ रहा है।", "B3_q": "चित्र देखिए और बताइए, बच्चों ने स्वेटर क्यों पहने हैं?", "B3_h1": "चित्र को ध्यान से देखिए।", "B3_h2": "बहुत धूप हो रही है। बहुत बरसात हो रही है। बहुत ठंड हो रही है।", "B3_h3": "बहुत ठंड हो रही है। यह सही उत्तर है, इस पर टैप कीजिए।", "B3_opt1": "बहुत धूप हो रही है।", "B3_opt2": "बहुत बरसात हो रही है।", "B3_opt3": "बहुत ठंड हो रही है।", "B4_q": "चित्र देखिए और बताइए, अध्यापिका बच्चे को क्यों रोक रही होंगी?", "B4_h1": "फर्श को ध्यान से देखिए।", "B4_h2": "बच्चे के जूते गंदे हो सकते हैं। बच्चा गीले फर्श पर फिसल सकता है।", "B4_h3": "बच्चा गीले फर्श पर फिसल सकता है। यह सही उत्तर है, इस पर टैप कीजिए।", "B4_opt1": "बच्चे के जूते गंदे हो सकते हैं।", "B4_opt2": "बच्चा गीले फर्श पर फिसल सकता है।", "G7_q": "सही शब्द चुनकर वाक्य पूरा कीजिए।", "G7_h1": "फिर से देखिए। सही शब्द चुनकर वाक्य पूरा कीजिए।", "G7_h2": "बच्ची उदास है क्योंकि उसकी आइसक्रीम गिर गई।", "G7_h3": "चित्र में बच्ची की आइसक्रीम ज़मीन पर गिरी है। यह सही उत्तर है, इस पर टैप कीजिए।", "G7_correct": "शाबाश! बच्ची उदास है क्योंकि उसकी आइसक्रीम गिर गई।"};
+const ART = ["a1_balloon", "a2_cat_on_table", "a3_cooking", "b1_hurt_knee", "b2_sleepy_boy", "b3_cold_weather", "b4_wet_floor", "bg_game_desk", "bg_puzzle_table", "magnifier", "obj_icecream", "obj_kitab", "obj_topi", "piece_badge", "puzzle_park", "puzzle_park_sme", "puzzle_picture", "puzzle_picture_anim", "puzzle_tray", "question-a1-balloon", "question-a2-billi", "question-a3-khana", "question-b1-chot", "question-b2-neend", "question-b3-sardi", "question-b4-geela-farsh", "question-g7-icecream", "scn_g_baal", "scn_g_baal_anim", "scn_g_gila_farsh", "scn_g_gila_farsh_anim", "scn_g_patang", "scn_g_patang_anim", "scn_g_raat", "scn_g_raat_anim", "scn_g_rasoi", "scn_g_rasoi_anim", "scn_g_sardi", "scn_g_sardi_anim", "scn_g_tuta", "scn_g_tuta_anim", "scn_icecream", "sw_celebrate", "sw_celebrate_anim", "sw_hint", "sw_hint_anim", "sw_neutral", "sw_talking", "sw_tryagain", "sw_tryagain_anim", "sw_wave", "swiftee_detective", "swiftee_detective_cheer_anim", "swiftee_detective_idle_anim", "swiftee_detective_think_anim", "title_magnifier", "title_piece_blue", "title_piece_yellow", "title_sticker", "title_word_chitra", "title_word_jasoos"];
+const CLIPS = ["A1_h1", "A1_h2", "A1_h3", "A1_opt1", "A1_opt2", "A1_opt3", "A1_q", "A2_h1", "A2_h2", "A2_h3", "A2_opt1", "A2_opt2", "A2_opt3", "A2_q", "A3_h1", "A3_h2", "A3_h3", "A3_opt1", "A3_opt2", "A3_opt3", "A3_q", "B1_h1", "B1_h2", "B1_h3", "B1_opt1", "B1_opt2", "B1_opt3", "B1_q", "B2_h1", "B2_h2", "B2_h3", "B2_opt1", "B2_opt2", "B2_opt3", "B2_q", "B3_h1", "B3_h2", "B3_h3", "B3_opt1", "B3_opt2", "B3_opt3", "B3_q", "B4_h1", "B4_h2", "B4_h3", "B4_opt1", "B4_opt2", "B4_q", "G7_correct", "G7_h1", "G7_h2", "G7_h3", "G7_q", "assemble", "break", "end_notyet", "end_win", "pick", "praise1", "praise2", "praise3", "praise4", "puzzle_done", "start", "start_go", "title", "why_lit", "why_own"];
 const Q = new URLSearchParams(location.search), REVIEW = Q.has("review"), EMBED = window.parent !== window;
 /* 2026-12-28 «dev mode pe video se pehle ki screen chahiye»: ?jump=assemble (the lesson's dev menu) skips the questions -
    every piece comes open and the swap-the-pieces screen starts at once */
@@ -753,7 +819,8 @@ function answer(i, el){
     sfx("sfx_gm_correct", .6);
     const next = ()=> setTimeout(advance, 500);
     if(it.sentence) say(it.id + "_correct", next);
-    else if(misses === 0 && !revealed) say(PRAISE[(Math.random() * PRAISE.length) | 0], next); else setTimeout(advance, 1700);
+    /* 2026-12-29 «correct answer par shabash wala VO nahi hai»: the praise is said on every right answer, after a miss too */
+    else say(PRAISE[(Math.random() * PRAISE.length) | 0], next);
     return;
   }
   misses++; (WR.get(it) || WR.set(it, []).get(it)).push(i);
@@ -1062,7 +1129,41 @@ async function begin(){
   } else setTimeout(show, SAY_PICK * 1000);
 }
 $("again").onclick = begin;
-window.addEventListener("load", () => setTimeout(begin, 2400), {once:true});
+/* The studio title VO follows the magnifier sweep and both piece snaps. */
+window.addEventListener("load", async () => {
+  if(JUMP_ASSEMBLE){ setTimeout(begin, 300); return; }
+  const logo = $("gameTitleLogo");
+  /* 2026-12-29 «har alag element ka alag sfx»: each part's sound starts with its own entrance */
+  const TITLE_SFX = [["title-word-first", "sfx_gm_title_word1", .55], ["title-word-second", "sfx_gm_title_word2", .55],
+    ["title-magnifier", "sfx_gm_title_lens", .45], ["title-piece-yellow", "sfx_gm_title_piece1", .6], ["title-piece-blue", "sfx_gm_title_piece2", .6]];
+  logo.addEventListener("animationstart", e =>{
+    const hit = TITLE_SFX.find(([cls]) => e.target.classList.contains(cls) && !e.target.closest(".title-lens"));
+    if(hit) sfx(hit[1], hit[2]);
+  });
+  logo.classList.add("title-entrance");
+  const drops = logo.getAnimations({subtree:true}).filter(animation => animation.animationName === "titlePiece");
+  if(drops.length){
+    await Promise.all(drops.map(animation => animation.finished.catch(()=> {})));   /* their pop is in sfx_gm_title_piece* */
+    await wait(360); // Leave room for the final 300 ms snap before the VO.
+  }
+  const silentHold = reduceMotion.matches ? 2400 : 450;
+  if(muted || !CLIPS.includes("title")){ setTimeout(begin, silentHold); return; }
+  let gone = false;
+  const go = delay =>{
+    if(gone) return;
+    gone = true;
+    clearTimeout(failsafe);
+    stopVoice();
+    setTimeout(begin, delay);
+  };
+  const failsafe = setTimeout(()=> go(250), 12000);
+  try{
+    const a = new Audio(AUD("vo_gm_title")); cur = a;
+    a.onended = ()=> go(250);
+    a.onerror = ()=> go(silentHold);
+    a.play().catch(()=> go(silentHold));
+  }catch(e){ go(silentHold); }
+}, {once:true});
 
 /* ---------------------------------------------------------------- review toolbar (?review) */
 if(REVIEW){

@@ -6137,7 +6137,7 @@ body.hi03-loading #sgBtn{ visibility:hidden !important; opacity:0 !important; po
 #startGate.vh-roof-cover .sg-title.pq-cover-live{
   width:472px; height:145px; margin:26px auto 0; flex:0 0 auto; box-sizing:border-box; padding:12px 6px 18px 0;
   display:flex; align-items:center; justify-content:center; gap:.36em; overflow:visible;
-  background:url("assets/UI/title_banner_wide_crest.webp?v=65dc1373f25b5d15743de18cab6ddedacc15070831ea802b") center / 100% 100% no-repeat !important;
+  background:url("assets/UI/title_banner_wide_crest.webp?v=65dc1373f25b5d15743de18cab6ddedacc15070831ea802b") center / 440px 132px no-repeat !important;
   font-family:'Baloo 2','Noto Sans Devanagari',sans-serif !important; font-weight:800 !important;
   font-size:80px !important; line-height:1 !important; letter-spacing:0 !important;
   color:transparent !important; -webkit-text-stroke:0 !important; text-shadow:none !important; transform:none !important;
@@ -6168,6 +6168,12 @@ body.vh-spk-hold .sg-vo{ pointer-events:none !important; opacity:.45; filter:gra
    (slide in from the right) and played it again. An option that has buzzed once keeps still - only the buzz, the right
    answer and the glow animate it from then on. */
 .pq-stage .pq-opt.pq-seen:not(.pq-shake):not(.pq-right):not(.pq-glow):not(.pq-away){ animation:none !important; }
+/* 2026-12-29 «hint mai one by one word highlight ho»: Hint 2 reads each option - the option still grows a little, but
+   only the word being spoken turns orange (not the whole option) */
+.pq-stage .pq-opt.pq-trying .pq-ot{ color:var(--pq-navy); }
+.pq-stage .pq-opt.pq-trying .pq-ot .pq-w.ch-saying{ color:var(--pq-hi); }
+/* 2026-12-29 «G1 se G6 tak image 10px upar aur options bhi 10px upar» */
+.pq-centre .pq-scene, .pq-centre .pq-opts{ translate:0 -10px; }
 
 /* == TRAIN STYLES :: END == */
 </style>
@@ -6641,7 +6647,7 @@ body.vh-spk-hold .sg-vo{ pointer-events:none !important; opacity:.45; filter:gra
     "demo": [
      {
       "kind": "देखकर",
-      "q": "चित्र देखकर बताइए कि माँ तार से क्या उतार रही हैं?",
+      "q": "माँ तार से क्या उतार रही हैं?",
       "a": "कपड़े",
       "clue": {
        "x": 63,
@@ -6820,9 +6826,9 @@ body.vh-spk-hold .sg-vo{ pointer-events:none !important; opacity:.45; filter:gra
       "emoji": "👁️",
       "audio": "vo_t1_c1",
       "marks": [
-       4.65,
-       5.61,
-       6.59
+       4.5,
+       5.5,
+       6.5
       ]
      },
      {
@@ -6831,7 +6837,12 @@ body.vh-spk-hold .sg-vo{ pointer-events:none !important; opacity:.45; filter:gra
       "img": "obj_soch",
       "emoji": "🤔",
       "audio": "vo_t1_c2",
-      "marks": []
+      "marks": [
+       7.9,
+       9.5,
+       9.9,
+       10.3
+      ]
      }
     ],
     "rule": "उत्तर हमेशा चित्र को देखकर दीजिए, अपने मन से नहीं।",
@@ -7126,7 +7137,7 @@ body.vh-spk-hold .sg-vo{ pointer-events:none !important; opacity:.45; filter:gra
    "prompt_hi": "आइए अब चित्र देखकर इन प्रश्नों के उत्तर दीजिए और चित्र पहेली सुलझाइए।",
    "audio": {},
    "data": {
-    "src": "Swiftee_Chitra_Jasoos/index.html?v=b16348a02193",
+    "src": "Swiftee_Chitra_Jasoos/index.html?v=2bd5613f4b2c",
     "auto_next": true
    }
   },
@@ -21115,8 +21126,9 @@ if(document.fonts && document.fonts.load){
     hints.stop(); wrap.classList.add("pq-solved");
     sfxCorrect(); if(typeof confettiCannon === "function") confettiCannon(); mood("celebrate");
     const go = ()=> setTimeout(()=> navOn(slide, ()=> completeSlide(hints.total() === 0)), 500);
-    if(hints.revealed()) setTimeout(go, 900);            /* after Hint 3 the item celebrates in silence */
-    else say(line, go);
+    /* 2026-12-29 «teesre hint ke baad bhi agar sahi kare to shabash aana chahiye»: the «शाबाश! …» line after Hint 3 too
+       (was: silence after Hint 3) */
+    say(line, go);
   }
 
   /* ---- G1 G2 G4 G6 G7: the picture on the left, the question and three answers on the right */
