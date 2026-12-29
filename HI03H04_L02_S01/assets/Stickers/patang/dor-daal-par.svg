@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+  <defs>
+    <!-- Breaks between turns hide the portions that pass behind the branch. -->
+    <path id="thread"
+      d="M524 671 C562 592 597 464 622 354 Q624 347 622 339
+         M630 336 Q634 341 632 350 Q631 357 628 356
+         M638 334 Q642 340 639 348
+         M639 332 Q644 315 650 298"/>
+  </defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#thread" stroke="#795227" stroke-opacity=".65" stroke-width="3.5"/>
+    <use href="#thread" stroke="#fff1c5" stroke-width="2.35"/>
+  </g>
+</svg>

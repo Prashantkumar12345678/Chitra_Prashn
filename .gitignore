@@ -10,3 +10,4 @@ _masters/
 .DS_Store
 Thumbs.db
 ~$*
+_backup_*/
